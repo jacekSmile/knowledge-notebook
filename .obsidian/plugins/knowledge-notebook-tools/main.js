@@ -4396,61 +4396,429 @@ function onlyScheduleCommentsChanged(before, after) {
 
 // plugin/src/language.ts
 var import_obsidian = require("obsidian");
-var OFFLINE_SOURCE = "https://raw.githubusercontent.com/matthewreagan/WebstersEnglishDictionary/master/dictionary.json";
-function safeWord(value) {
+
+// plugin/src/youdao.ts
+var asArray = (value) => value == null ? [] : Array.isArray(value) ? value : [value];
+function cleanDictionaryText(value) {
+  if (typeof value !== "string") return "";
+  return value.replace(/<[^>]+>/gu, "").replace(/we are pirates,?\s*these data are stolen from youdao\s*/giu, "").replace(/\s+/gu, " ").trim();
+}
+function safeEnglishWord(value) {
   return value.normalize("NFKC").trim().toLocaleLowerCase().replace(/[^a-z0-9' -]/gu, "").replace(/\s+/gu, " ").slice(0, 80);
 }
+function emptyData(word) {
+  return {
+    word,
+    ukPhonetic: "",
+    usPhonetic: "",
+    ukVoiceKey: "",
+    usVoiceKey: "",
+    meanings: [],
+    forms: [],
+    exams: [],
+    definitions: [],
+    etymology: [],
+    examples: [],
+    phrases: [],
+    synonyms: [],
+    comparisons: [],
+    webTranslations: [],
+    templates: [],
+    encyclopedia: [],
+    encyclopediaUrl: ""
+  };
+}
+function buildTemplates(word, definitions) {
+  if (!word) return [];
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+  const pattern = new RegExp(`\\b${escaped}(?:s|es|ed|ing|d)?\\b`, "giu");
+  const templates = /* @__PURE__ */ new Set();
+  for (const definition of definitions) {
+    for (const example of definition.examples) {
+      pattern.lastIndex = 0;
+      if (pattern.test(example.english)) templates.add(example.english.replace(pattern, "~"));
+    }
+  }
+  return [...templates].slice(0, 10);
+}
+function parseYoudaoJson(raw, fallbackWord) {
+  if (!raw || typeof raw !== "object") return null;
+  const data = raw;
+  const ecWord = asArray(data.ec?.word)[0] ?? asArray(data.simple?.word)[0];
+  const result = emptyData(fallbackWord);
+  if (ecWord) {
+    result.word = cleanDictionaryText(ecWord["return-phrase"]) || fallbackWord;
+    result.ukPhonetic = cleanDictionaryText(ecWord.ukphone) ? `/${cleanDictionaryText(ecWord.ukphone)}/` : "";
+    result.usPhonetic = cleanDictionaryText(ecWord.usphone) ? `/${cleanDictionaryText(ecWord.usphone)}/` : "";
+    result.ukVoiceKey = cleanDictionaryText(ecWord.ukspeech);
+    result.usVoiceKey = cleanDictionaryText(ecWord.usspeech);
+    result.meanings = asArray(ecWord.trs).map((item) => ({
+      partOfSpeech: cleanDictionaryText(item.pos),
+      chinese: cleanDictionaryText(item.tran)
+    })).filter((item) => item.partOfSpeech || item.chinese);
+    result.forms = asArray(ecWord.wfs).map((item) => ({
+      name: cleanDictionaryText(item.wf?.name),
+      value: cleanDictionaryText(item.wf?.value)
+    })).filter((item) => item.name && item.value);
+  }
+  result.exams = asArray(data.ec?.exam_type).map(cleanDictionaryText).filter(Boolean);
+  for (const group of asArray(data.ee?.word?.trs)) {
+    for (const definition of asArray(group.tr)) {
+      const examples = asArray(definition.examples).map((example) => ({
+        english: cleanDictionaryText(example),
+        chinese: "",
+        source: "WordNet",
+        sourceUrl: "",
+        voiceKey: ""
+      })).filter((example) => example.english);
+      const text = cleanDictionaryText(definition.tran);
+      if (text) result.definitions.push({
+        source: "WordNet",
+        partOfSpeech: cleanDictionaryText(group.pos),
+        definition: text,
+        chinese: "",
+        examples
+      });
+    }
+  }
+  for (const collection of asArray(data.collins?.collins_entries)) {
+    for (const entry of asArray(collection.entries?.entry)) {
+      for (const definition of asArray(entry.tran_entry)) {
+        const text = cleanDictionaryText(definition.tran);
+        if (!text) continue;
+        const match = text.match(/^(.*?)([一-鿿][一-鿿，；、（）()]*)$/u);
+        result.definitions.push({
+          source: "Collins",
+          partOfSpeech: cleanDictionaryText(definition.pos_entry?.pos),
+          definition: (match?.[1] ?? text).trim(),
+          chinese: (match?.[2] ?? "").trim(),
+          examples: asArray(definition.exam_sents?.sent).map((example) => ({
+            english: cleanDictionaryText(example.eng_sent),
+            chinese: cleanDictionaryText(example.chn_sent),
+            source: "Collins",
+            sourceUrl: "",
+            voiceKey: ""
+          })).filter((example) => example.english)
+        });
+      }
+    }
+  }
+  result.etymology = asArray(data.etym?.etyms?.zh).map((item) => ({
+    meaning: cleanDictionaryText(item.desc),
+    analysis: cleanDictionaryText(item.value)
+  })).filter((item) => item.meaning || item.analysis);
+  for (const item of asArray(data.blng_sents_part?.["sentence-pair"])) {
+    const example = {
+      english: cleanDictionaryText(item["sentence-eng"] ?? item.sentence),
+      chinese: cleanDictionaryText(item["sentence-translation"]),
+      source: cleanDictionaryText(item.source),
+      sourceUrl: typeof item.url === "string" && item.url.startsWith("http") ? item.url : "",
+      voiceKey: cleanVoiceKey(item["sentence-speech"])
+    };
+    if (example.english) result.examples.push(example);
+  }
+  for (const item of asArray(data.auth_sents_part?.sent)) {
+    const example = {
+      english: cleanDictionaryText(item.foreign),
+      chinese: "",
+      source: cleanDictionaryText(item.source),
+      sourceUrl: typeof item.url === "string" && item.url.startsWith("http") ? item.url : "",
+      voiceKey: cleanVoiceKey(item.speech)
+    };
+    if (example.english) result.examples.push(example);
+  }
+  result.phrases = asArray(data.phrs?.phrs).map((item) => ({
+    phrase: cleanDictionaryText(item.headword),
+    chinese: cleanDictionaryText(item.translation)
+  })).filter((item) => item.phrase);
+  result.synonyms = asArray(data.syno?.synos).map((item) => ({
+    partOfSpeech: cleanDictionaryText(item.pos),
+    chinese: cleanDictionaryText(item.tran),
+    words: asArray(item.ws).map(cleanDictionaryText).filter(Boolean)
+  })).filter((item) => item.words.length > 0);
+  result.comparisons = asArray(data.discriminate?.data).map((item) => ({
+    headwords: asArray(item.headwords).map(cleanDictionaryText).filter(Boolean),
+    usages: asArray(item.usages).map((usage) => ({
+      word: cleanDictionaryText(usage.headword),
+      usage: cleanDictionaryText(usage.usage)
+    })).filter((usage) => usage.word || usage.usage)
+  })).filter((item) => item.headwords.length > 0 || item.usages.length > 0);
+  result.webTranslations = asArray(data.web_trans?.["web-translation"]).map((item) => ({
+    term: cleanDictionaryText(item.key),
+    values: asArray(item.trans).map((translation) => cleanDictionaryText(translation.value)).filter(Boolean)
+  })).filter((item) => item.term);
+  result.encyclopedia = asArray(data.wikipedia_digest?.summarys).map((item) => cleanDictionaryText(item.summary)).filter(Boolean);
+  result.encyclopediaUrl = typeof data.wikipedia_digest?.source?.url === "string" ? data.wikipedia_digest.source.url : "";
+  result.templates = buildTemplates(result.word, result.definitions);
+  return isUsefulYoudaoData(result) ? result : null;
+}
+function parseYoudaoPage(html, word) {
+  if (!html || typeof DOMParser === "undefined") return null;
+  const documentNode = new DOMParser().parseFromString(html, "text/html");
+  const result = emptyData(word);
+  const phonetics = [...documentNode.querySelectorAll(".phonetic")].map((element) => cleanDictionaryText(element.textContent)).filter(Boolean);
+  result.ukPhonetic = phonetics[0] ?? "";
+  result.usPhonetic = phonetics[1] ?? phonetics[0] ?? "";
+  result.ukVoiceKey = `${word}&type=1`;
+  result.usVoiceKey = `${word}&type=2`;
+  for (const item of documentNode.querySelectorAll(".word-exp")) {
+    const partOfSpeech = cleanDictionaryText(item.querySelector(".pos")?.textContent);
+    const chinese = cleanDictionaryText(item.querySelector(".trans")?.textContent ?? item.textContent);
+    if (partOfSpeech || chinese) result.meanings.push({ partOfSpeech, chinese });
+  }
+  for (const item of documentNode.querySelectorAll(".word-wfs-cell")) {
+    const name2 = cleanDictionaryText(item.querySelector(".grey,.wfs-name")?.textContent);
+    const value = cleanDictionaryText(item.querySelector(".wordLine")?.textContent);
+    if (name2 && value) result.forms.push({ name: name2, value });
+  }
+  return isUsefulYoudaoData(result) ? result : null;
+}
+function isUsefulYoudaoData(data) {
+  return data.meanings.length > 0 || data.definitions.length > 0 || Boolean(data.ukPhonetic || data.usPhonetic);
+}
+function cleanVoiceKey(value) {
+  if (typeof value !== "string") return "";
+  return value.replace(/we are pirates[^+]*\+/giu, "").replace(/[\r\n]/gu, "").trim().slice(0, 1800);
+}
+function youdaoWordVoiceUrl(word, kind, key = "") {
+  const cleanedKey = cleanVoiceKey(key);
+  if (cleanedKey) {
+    const [audio = word, ...parameters] = cleanedKey.split("&");
+    const tail = parameters.filter((part) => /^(?:type=[12]|le=[a-z]+)$/iu.test(part)).join("&");
+    return `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(audio)}${tail ? `&${tail}` : ""}`;
+  }
+  return `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(word)}&type=${kind === "uk" ? "1" : "2"}`;
+}
+function youdaoSentenceVoiceUrl(key) {
+  const cleaned = cleanVoiceKey(key);
+  if (!cleaned || /^(?:https?:|\/\/)/iu.test(cleaned)) return "";
+  return `https://dict.youdao.com/dictvoice?audio=${cleaned}`;
+}
+function markdownText(value) {
+  return value.replace(/\|/gu, "\\|").replace(/[\r\n]+/gu, " ").trim();
+}
+function yamlString(value) {
+  return `"${value.replace(/\\/gu, "\\\\").replace(/"/gu, '\\"')}"`;
+}
+function firstChineseMeaning(data) {
+  const text = data.meanings.map((item) => item.chinese).find(Boolean) ?? "";
+  return text.replace(/^[a-z]+\.\s*/iu, "").split(/[；;，,]/u)[0]?.trim() ?? "";
+}
+function buildYoudaoWordMarkdown(data, sourceUrl, audio, date) {
+  const word = safeEnglishWord(data.word);
+  const chineseAnswer = data.meanings.map((item) => item.chinese).filter(Boolean).join("\uFF1B") || "\u8BF7\u586B\u5199\u51C6\u786E\u4E2D\u6587\u91CA\u4E49\u3002";
+  const lines = [
+    "---",
+    "type: word",
+    "aliases:",
+    `  - ${yamlString(firstChineseMeaning(data) || word)}`,
+    `word: ${yamlString(word)}`,
+    `pos: ${yamlString(data.meanings.map((item) => item.partOfSpeech).filter(Boolean).join(" "))}`,
+    `exam: ${yamlString(data.exams.join(" "))}`,
+    "cefr:",
+    "status: new",
+    `created: ${date}`,
+    `source: ${yamlString(sourceUrl)}`,
+    "tags:",
+    "  - english/vocabulary",
+    "  - flashcards",
+    "---",
+    "",
+    `# ${word}`,
+    "",
+    "## Pronunciation",
+    "",
+    "| \u82F1\u97F3 | \u7F8E\u97F3 |",
+    "| --- | --- |",
+    `| ${markdownText(data.ukPhonetic) || "-"} | ${markdownText(data.usPhonetic) || "-"} |`,
+    ""
+  ];
+  if (audio.uk) lines.push(`- \u82F1\u97F3\uFF1A![[${audio.uk}]]`);
+  if (audio.us) lines.push(`- \u7F8E\u97F3\uFF1A![[${audio.us}]]`);
+  if (audio.uk || audio.us) lines.push("");
+  if (data.meanings.length > 0) {
+    lines.push("## Meanings", "", "| \u8BCD\u6027 | \u4E2D\u6587\u91CA\u4E49 |", "| --- | --- |");
+    for (const item of data.meanings) lines.push(`| ${markdownText(item.partOfSpeech) || "-"} | ${markdownText(item.chinese)} |`);
+    lines.push("");
+  }
+  if (data.forms.length > 0) {
+    lines.push("## Forms", "", "| \u5F62\u6001 | \u62FC\u5199 |", "| --- | --- |");
+    for (const item of data.forms) lines.push(`| ${markdownText(item.name)} | ${markdownText(item.value)} |`);
+    lines.push("");
+  }
+  if (data.etymology.length > 0) {
+    lines.push("## Etymology", "");
+    for (const item of data.etymology) lines.push(`- **${markdownText(item.meaning)}**${item.analysis ? `\uFF1A${markdownText(item.analysis)}` : ""}`);
+    lines.push("");
+  }
+  if (data.definitions.length > 0) {
+    lines.push("## English definitions", "");
+    for (const item of data.definitions.slice(0, 12)) {
+      lines.push(`- ${item.partOfSpeech ? `*${markdownText(item.partOfSpeech)}* ` : ""}${markdownText(item.definition)}${item.chinese ? `\u3000${markdownText(item.chinese)}` : ""}`);
+      for (const example of item.examples.slice(0, 2)) {
+        lines.push(`  - ${markdownText(example.english)}`);
+        if (example.chinese) lines.push(`    - ${markdownText(example.chinese)}`);
+      }
+    }
+    lines.push("");
+  }
+  if (data.examples.length > 0) {
+    lines.push("## Examples", "");
+    data.examples.slice(0, 8).forEach((example, index) => {
+      lines.push(`> ${markdownText(example.english)}`);
+      if (example.chinese) lines.push(`> ${markdownText(example.chinese)}`);
+      const metadata = [];
+      const audioPath = audio.examples[index];
+      if (audioPath) metadata.push(`![[${audioPath}]]`);
+      if (example.source) metadata.push(example.sourceUrl ? `[${markdownText(example.source)}](${example.sourceUrl})` : markdownText(example.source));
+      if (metadata.length > 0) lines.push(`> ${metadata.join("\u3000")}`);
+      lines.push(">");
+    });
+    lines.push("");
+  }
+  if (data.phrases.length > 0) {
+    lines.push("## Phrases", "", "| \u642D\u914D | \u4E2D\u6587 |", "| --- | --- |");
+    for (const item of data.phrases.slice(0, 15)) lines.push(`| ${markdownText(item.phrase)} | ${markdownText(item.chinese)} |`);
+    lines.push("");
+  }
+  if (data.templates.length > 0) {
+    lines.push("## Sentence patterns", "", ...data.templates.map((item) => `- ${markdownText(item)}`), "");
+  }
+  if (data.comparisons.length > 0) {
+    lines.push("## Comparisons", "");
+    for (const group of data.comparisons) {
+      if (group.headwords.length > 0) lines.push(`**${group.headwords.map(markdownText).join(" / ")}**`, "");
+      for (const usage of group.usages) lines.push(`- \`${markdownText(usage.word)}\`\uFF1A${markdownText(usage.usage)}`);
+      lines.push("");
+    }
+  }
+  if (data.synonyms.length > 0) {
+    lines.push("## Synonyms", "");
+    for (const item of data.synonyms.slice(0, 8)) lines.push(`- ${item.partOfSpeech ? `*${markdownText(item.partOfSpeech)}* ` : ""}${markdownText(item.chinese)}\uFF1A${item.words.map(markdownText).join(", ")}`);
+    lines.push("");
+  }
+  if (data.webTranslations.length > 0) {
+    lines.push("## Web translations", "");
+    for (const item of data.webTranslations.slice(0, 5)) lines.push(`- **${markdownText(item.term)}**\uFF1A${item.values.map(markdownText).join("\uFF1B")}`);
+    lines.push("");
+  }
+  lines.push(
+    "## Recall cards",
+    "",
+    "```kn-quiz",
+    "type: text",
+    "question: \u6839\u636E\u4E2D\u6587\u91CA\u4E49\u5199\u51FA\u82F1\u6587\u5355\u8BCD\u3002",
+    `answer: ${word}`,
+    "case_sensitive: false",
+    `ignore_characters: "-\u2019'"`,
+    "```",
+    "",
+    `${word} \u7684\u4E2D\u6587\u542B\u4E49\u662F\u4EC0\u4E48\uFF1F`,
+    "?",
+    chineseAnswer,
+    ""
+  );
+  return `${lines.join("\n").replace(/\n{3,}/gu, "\n\n").trimEnd()}
+`;
+}
+
+// plugin/src/language.ts
+var YOUDAO_PAGE_DOMAIN = "www.youdao.com";
+var YOUDAO_AUDIO_DOMAIN = "dict.youdao.com";
+var AUDIO_ROOT = "07 Attachments/Audio";
+var REQUEST_HEADERS = {
+  Accept: "application/json,text/html;q=0.9,*/*;q=0.8",
+  "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
+  Referer: "https://www.youdao.com/"
+};
 function assertDomain(url, expected) {
   const actual = new URL(url).hostname.toLocaleLowerCase();
   if (actual !== expected.toLocaleLowerCase()) throw new Error(`\u57DF\u540D ${actual} \u672A\u83B7\u51C6\uFF1B\u5F53\u524D\u8BB8\u53EF\u4E3A ${expected}\u3002`);
+}
+function sourceLabel(result) {
+  return result.cached ? "\u6709\u9053\u8BCD\u5178 \xB7 \u7F13\u5B58" : result.source === "youdao-page" ? "\u6709\u9053\u8BCD\u5178 \xB7 \u9875\u9762" : "\u6709\u9053\u8BCD\u5178";
+}
+function safeAudioName(word) {
+  return word.replace(/[^a-z0-9'-]+/giu, "-").replace(/^-+|-+$/gu, "").toLocaleLowerCase();
+}
+function section(root, title) {
+  const element = root.createEl("section", { cls: "kn-language__section" });
+  element.createEl("h3", { text: title });
+  return element;
 }
 var LanguageService = class {
   constructor(app, settings) {
     this.app = app;
     this.settings = settings;
+    this.transientPlayer = null;
+    this.transientUrls = /* @__PURE__ */ new Set();
+    this.audioSession = 0;
     this.cacheRoot = (0, import_obsidian.normalizePath)(`${app.vault.configDir}/plugins/knowledge-notebook-tools/device-cache`);
-    this.cachePath = (0, import_obsidian.normalizePath)(`${this.cacheRoot}/dictionary-cache.json`);
-    this.offlinePath = (0, import_obsidian.normalizePath)(`${this.cacheRoot}/webster-1913.json`);
+    this.cachePath = (0, import_obsidian.normalizePath)(`${this.cacheRoot}/youdao-cache-v2.json`);
   }
   async ensureCache() {
     if (!await this.app.vault.adapter.exists(this.cacheRoot)) await this.app.vault.adapter.mkdir(this.cacheRoot);
   }
   async loadCache() {
     try {
-      return JSON.parse(await this.app.vault.adapter.read(this.cachePath));
+      const parsed = JSON.parse(await this.app.vault.adapter.read(this.cachePath));
+      if (parsed.version === 2 && parsed.entries && typeof parsed.entries === "object") return parsed;
     } catch {
-      return { version: 1, entries: {} };
     }
+    return { version: 2, entries: {} };
+  }
+  async request(url, binary = false) {
+    let finalError;
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      if (attempt > 0) await new Promise((resolve) => window.setTimeout(resolve, 350 * 2 ** attempt));
+      try {
+        const response = await (0, import_obsidian.requestUrl)({ url, method: "GET", headers: REQUEST_HEADERS, throw: false });
+        if (response.status >= 200 && response.status < 300 && (!binary || response.arrayBuffer.byteLength >= 512)) return response;
+        finalError = new Error(`HTTP ${response.status}`);
+        if (binary && (response.status === 404 || response.status === 500)) break;
+      } catch (error) {
+        finalError = error;
+      }
+    }
+    throw new Error(finalError instanceof Error ? finalError.message : "\u7F51\u7EDC\u8BF7\u6C42\u5931\u8D25\u3002");
+  }
+  async storeLookup(word, result) {
+    const cache = await this.loadCache();
+    cache.entries[word] = { fetchedAt: (/* @__PURE__ */ new Date()).toISOString(), result };
+    await this.ensureCache();
+    await this.app.vault.adapter.write(this.cachePath, JSON.stringify(cache));
   }
   async lookup(wordInput) {
-    const word = safeWord(wordInput);
+    const word = safeEnglishWord(wordInput);
     if (!word) throw new Error("\u8BF7\u8F93\u5165\u82F1\u6587\u5355\u8BCD\u3002");
     const cache = await this.loadCache();
     const existing = cache.entries[word];
-    if (existing) return { entries: existing.data, source: existing.source, cached: true };
-    if (await this.app.vault.adapter.exists(this.offlinePath)) {
-      try {
-        const offline = JSON.parse(await this.app.vault.adapter.read(this.offlinePath));
-        const definition = offline[word];
-        if (definition) {
-          return {
-            entries: [{ word, meanings: [{ partOfSpeech: "Webster 1913", definitions: [{ definition }] }], sourceUrls: [OFFLINE_SOURCE] }],
-            source: "Webster's Unabridged Dictionary 1913\uFF08\u672C\u673A\u79BB\u7EBF\u526F\u672C\uFF09",
-            cached: true
-          };
-        }
-      } catch {
+    if (existing) return { ...existing.result, cached: true };
+    const sourceUrl = `https://${YOUDAO_PAGE_DOMAIN}/result?word=${encodeURIComponent(word)}&lang=en`;
+    const apiUrl = `https://${this.settings.dictionaryDomain}/jsonapi_s?doctype=json&jsonversion=4&q=${encodeURIComponent(word)}`;
+    assertDomain(apiUrl, this.settings.dictionaryDomain);
+    try {
+      const response = await this.request(apiUrl);
+      const data = parseYoudaoJson(response.json, word);
+      if (data) {
+        const stored = { data, source: "youdao-api", sourceUrl };
+        await this.storeLookup(word, stored);
+        return { ...stored, cached: false };
       }
+    } catch {
     }
-    const url = `https://${this.settings.dictionaryDomain}/api/v2/entries/en/${encodeURIComponent(word)}`;
-    assertDomain(url, this.settings.dictionaryDomain);
-    const response = await (0, import_obsidian.requestUrl)({ url, method: "GET", throw: false });
-    if (response.status !== 200 || !Array.isArray(response.json)) throw new Error(`\u67E5\u8BCD\u5931\u8D25\uFF08HTTP ${response.status}\uFF09\u3002`);
-    const entries = response.json;
-    cache.entries[word] = { fetchedAt: (/* @__PURE__ */ new Date()).toISOString(), source: url, data: entries };
-    await this.ensureCache();
-    await this.app.vault.adapter.write(this.cachePath, JSON.stringify(cache));
-    return { entries, source: url, cached: false };
+    assertDomain(sourceUrl, YOUDAO_PAGE_DOMAIN);
+    try {
+      const response = await this.request(sourceUrl);
+      const data = parseYoudaoPage(response.text, word);
+      if (data) {
+        const stored = { data, source: "youdao-page", sourceUrl };
+        await this.storeLookup(word, stored);
+        return { ...stored, cached: false };
+      }
+    } catch {
+    }
+    throw new Error("\u6709\u9053\u8BCD\u5178\u67E5\u8BE2\u5931\u8D25\u3002");
   }
   async translate(text, from = "auto", to = "zh-CN") {
     const cleaned = text.trim();
@@ -4466,66 +4834,90 @@ var LanguageService = class {
     decoder.innerHTML = translated;
     return { text: decoder.value, source: url };
   }
-  async playAudio(entry) {
-    const audio = entry.phonetics?.find((item) => item.audio)?.audio;
-    if (!audio) throw new Error("\u6765\u6E90\u6CA1\u6709\u63D0\u4F9B\u53D1\u97F3\u97F3\u9891\u3002");
-    const url = audio.startsWith("//") ? `https:${audio}` : audio;
-    const host = new URL(url).hostname;
-    if (!host.endsWith("dictionaryapi.dev")) throw new Error(`\u97F3\u9891\u57DF\u540D ${host} \u672A\u5728\u67E5\u8BCD\u6765\u6E90\u8BB8\u53EF\u8303\u56F4\u5185\u3002`);
-    const response = await (0, import_obsidian.requestUrl)({ url, method: "GET", throw: false });
-    if (response.status !== 200) throw new Error(`\u97F3\u9891\u4E0B\u8F7D\u5931\u8D25\uFF08HTTP ${response.status}\uFF09\u3002`);
+  async playAudio(url) {
+    assertDomain(url, YOUDAO_AUDIO_DOMAIN);
+    this.releaseTransientAudio();
+    const session = this.audioSession;
+    const response = await this.request(url, true);
+    if (session !== this.audioSession) return;
     const objectUrl = URL.createObjectURL(new Blob([response.arrayBuffer], { type: "audio/mpeg" }));
+    this.transientUrls.add(objectUrl);
     const player = new Audio(objectUrl);
-    player.addEventListener("ended", () => URL.revokeObjectURL(objectUrl), { once: true });
-    await player.play();
+    this.transientPlayer = player;
+    const release = () => {
+      URL.revokeObjectURL(objectUrl);
+      this.transientUrls.delete(objectUrl);
+      if (this.transientPlayer === player) this.transientPlayer = null;
+    };
+    player.addEventListener("ended", release, { once: true });
+    player.addEventListener("error", release, { once: true });
+    try {
+      await player.play();
+    } catch (error) {
+      release();
+      throw error;
+    }
+  }
+  releaseTransientAudio() {
+    this.audioSession += 1;
+    this.transientPlayer?.pause();
+    this.transientPlayer = null;
+    for (const url of this.transientUrls) URL.revokeObjectURL(url);
+    this.transientUrls.clear();
+  }
+  async preparePersistentAudio(word, data) {
+    const stem = safeAudioName(word);
+    const saved = { uk: "", us: "", examples: [] };
+    const staged = [];
+    const prepare = async (url, path) => {
+      if (await this.app.vault.adapter.exists(path)) return path;
+      try {
+        assertDomain(url, YOUDAO_AUDIO_DOMAIN);
+        const response = await this.request(url, true);
+        staged.push({ path, buffer: response.arrayBuffer });
+        return path;
+      } catch {
+        return "";
+      }
+    };
+    saved.uk = await prepare(youdaoWordVoiceUrl(word, "uk", data.ukVoiceKey), (0, import_obsidian.normalizePath)(`${AUDIO_ROOT}/${stem}.uk.mp3`));
+    saved.us = await prepare(youdaoWordVoiceUrl(word, "us", data.usVoiceKey), (0, import_obsidian.normalizePath)(`${AUDIO_ROOT}/${stem}.us.mp3`));
+    for (const [index, example] of data.examples.slice(0, 8).entries()) {
+      const url = youdaoSentenceVoiceUrl(example.voiceKey);
+      saved.examples.push(url ? await prepare(url, (0, import_obsidian.normalizePath)(`${AUDIO_ROOT}/${stem}.sent${index + 1}.mp3`)) : "");
+    }
+    return { saved, staged };
   }
   async saveWord(wordInput, result) {
-    const word = safeWord(wordInput);
+    const word = safeEnglishWord(wordInput || result.data.word);
+    if (!word) throw new Error("\u82F1\u6587\u5355\u8BCD\u65E0\u6548\u3002");
     const path = (0, import_obsidian.normalizePath)(`03 English/Vocabulary/${word.replace(/\s+/gu, "-")}.md`);
     if (await this.app.vault.adapter.exists(path)) throw new Error(`\u7B14\u8BB0\u5DF2\u5B58\u5728\uFF1A${path}`);
-    const entry = result.entries[0] ?? {};
-    const definitions = (entry.meanings ?? []).flatMap(
-      (meaning) => (meaning.definitions ?? []).slice(0, 3).map(
-        (definition) => `- **${meaning.partOfSpeech ?? "definition"}**\uFF1A${definition.definition ?? ""}${definition.example ? `
-  - Example: ${definition.example}` : ""}`
-      )
-    );
-    const phonetic = entry.phonetic ?? entry.phonetics?.find((item) => item.text)?.text ?? "";
-    const content2 = `---
-aliases:
-  - ${word}
-tags:
-  - english/vocabulary
-source: "${result.source.replace(/"/gu, "'")}"
-created: ${(/* @__PURE__ */ new Date()).toISOString().slice(0, 10)}
----
-
-# ${word}
-
-## Pronunciation
-
-${phonetic || "\uFF08\u6765\u6E90\u672A\u63D0\u4F9B\uFF09"}
-
-## Meanings
-
-${definitions.join("\n") || "- \uFF08\u6765\u6E90\u672A\u63D0\u4F9B\u91CA\u4E49\uFF09"}
-
-## Recall card
-
-${word} \u7684\u4E2D\u6587\u542B\u4E49\u6216\u89E3\u91CA\u662F\u4EC0\u4E48\uFF1F
-?
-${definitions[0]?.replace(/^- /u, "") || "\u8BF7\u8865\u5145\u7B54\u6848\u3002"}
-`;
-    await this.app.vault.create(path, content2);
-    return path;
-  }
-  async downloadOfflineDictionary() {
-    assertDomain(OFFLINE_SOURCE, this.settings.offlineDictionaryDomain);
-    const response = await (0, import_obsidian.requestUrl)({ url: OFFLINE_SOURCE, method: "GET", throw: false });
-    if (response.status !== 200 || !response.text.trim().startsWith("{")) throw new Error(`\u79BB\u7EBF\u8BCD\u5178\u4E0B\u8F7D\u5931\u8D25\uFF08HTTP ${response.status}\uFF09\u3002`);
-    JSON.parse(response.text);
-    await this.ensureCache();
-    await this.app.vault.adapter.write(this.offlinePath, response.text);
+    const { saved, staged } = await this.preparePersistentAudio(word, result.data);
+    const createdAudio = [];
+    try {
+      if (!await this.app.vault.adapter.exists(AUDIO_ROOT)) await this.app.vault.adapter.mkdir(AUDIO_ROOT);
+      for (const item of staged) {
+        await this.app.vault.createBinary(item.path, item.buffer);
+        createdAudio.push(item.path);
+      }
+      const content2 = buildYoudaoWordMarkdown(
+        { ...result.data, word },
+        result.sourceUrl,
+        saved,
+        (/* @__PURE__ */ new Date()).toISOString().slice(0, 10)
+      );
+      await this.app.vault.create(path, content2);
+      return path;
+    } catch (error) {
+      for (const audioPath of createdAudio.reverse()) {
+        try {
+          await this.app.vault.adapter.remove(audioPath);
+        } catch {
+        }
+      }
+      throw error;
+    }
   }
   async clearCache() {
     if (await this.app.vault.adapter.exists(this.cacheRoot)) {
@@ -4543,44 +4935,102 @@ var WordLookupModal = class extends import_obsidian.Modal {
   }
   onOpen() {
     this.contentEl.empty();
+    this.modalEl.addClass("kn-language-modal");
     this.contentEl.addClass("kn-language");
     this.contentEl.createEl("h2", { text: "\u82F1\u6587\u67E5\u8BCD" });
-    const input = this.contentEl.createEl("input", { type: "search", value: this.initial, attr: { placeholder: "\u8F93\u5165\u82F1\u6587\u5355\u8BCD", autocomplete: "off" } });
-    const lookup = this.contentEl.createEl("button", { text: "\u67E5\u8BCD" });
+    const search = this.contentEl.createDiv({ cls: "kn-language__search" });
+    const input = search.createEl("input", { type: "search", value: this.initial, attr: { placeholder: "\u82F1\u6587\u5355\u8BCD", autocomplete: "off", "aria-label": "\u82F1\u6587\u5355\u8BCD" } });
+    const lookup = search.createEl("button", { text: "\u67E5\u8BCD", cls: "mod-cta" });
     const output = this.contentEl.createDiv({ cls: "kn-language__result", attr: { "aria-live": "polite" } });
-    let current = null;
     const run = async () => {
-      output.setText("\u6B63\u5728\u67E5\u8BE2\u2026\u2026");
+      this.service.releaseTransientAudio();
+      lookup.disabled = true;
+      output.setText("\u67E5\u8BE2\u4E2D\u2026\u2026");
       try {
         const result = await this.service.lookup(input.value);
-        current = result;
         output.empty();
-        output.createEl("p", { text: result.cached ? "\u6765\u6E90\uFF1A\u672C\u673A\u7F13\u5B58" : `\u6765\u6E90\uFF1A${result.source}` });
-        for (const entry of result.entries) {
-          output.createEl("h3", { text: `${entry.word ?? input.value} ${entry.phonetic ?? ""}` });
-          for (const meaning of entry.meanings ?? []) {
-            output.createEl("h4", { text: meaning.partOfSpeech ?? "\u91CA\u4E49" });
-            const list = output.createEl("ol");
-            for (const definition of meaning.definitions?.slice(0, 5) ?? []) list.createEl("li", { text: definition.definition ?? "" });
+        const heading2 = output.createDiv({ cls: "kn-language__heading" });
+        heading2.createEl("h2", { text: result.data.word });
+        heading2.createSpan({ cls: "kn-language__source", text: sourceLabel(result) });
+        const phonetics = output.createDiv({ cls: "kn-language__phonetics" });
+        if (result.data.ukPhonetic) phonetics.createSpan({ text: `\u82F1 ${result.data.ukPhonetic}` });
+        if (result.data.usPhonetic) phonetics.createSpan({ text: `\u7F8E ${result.data.usPhonetic}` });
+        const actions = output.createDiv({ cls: "kn-quiz__actions kn-language__actions" });
+        const audioAction = (label, url) => {
+          actions.createEl("button", { text: label }).addEventListener("click", async () => {
+            try {
+              await this.service.playAudio(url);
+            } catch (error) {
+              new import_obsidian.Notice(error instanceof Error ? error.message : String(error), 7e3);
+            }
+          });
+        };
+        audioAction("\u82F1\u97F3", youdaoWordVoiceUrl(result.data.word, "uk", result.data.ukVoiceKey));
+        audioAction("\u7F8E\u97F3", youdaoWordVoiceUrl(result.data.word, "us", result.data.usVoiceKey));
+        const save = actions.createEl("button", { text: "\u4FDD\u5B58", cls: "mod-cta" });
+        save.addEventListener("click", async () => {
+          save.disabled = true;
+          try {
+            const path = await this.service.saveWord(input.value, result);
+            save.setText("\u5DF2\u4FDD\u5B58");
+            new import_obsidian.Notice(path, 6e3);
+          } catch (error) {
+            save.disabled = false;
+            new import_obsidian.Notice(error instanceof Error ? error.message : String(error), 7e3);
+          }
+        });
+        const sourceLink = actions.createEl("a", { text: "\u6709\u9053", cls: "kn-language__link", attr: { href: result.sourceUrl, target: "_blank", rel: "noopener" } });
+        if (result.data.meanings.length > 0) {
+          const meanings = section(output, "\u91CA\u4E49").createEl("ul");
+          for (const item of result.data.meanings) meanings.createEl("li", { text: `${item.partOfSpeech ? `${item.partOfSpeech} ` : ""}${item.chinese}` });
+        }
+        if (result.data.forms.length > 0) {
+          const forms = section(output, "\u53D8\u5F62").createDiv({ cls: "kn-language__chips" });
+          for (const item of result.data.forms) forms.createSpan({ text: `${item.name} ${item.value}` });
+        }
+        if (result.data.definitions.length > 0) {
+          const definitions = section(output, "\u82F1\u82F1\u91CA\u4E49").createEl("ol");
+          for (const item of result.data.definitions.slice(0, 12)) {
+            const row = definitions.createEl("li");
+            row.createSpan({ text: `${item.partOfSpeech ? `${item.partOfSpeech} ` : ""}${item.definition}${item.chinese ? `\u3000${item.chinese}` : ""}` });
           }
         }
-        const actions = output.createDiv({ cls: "kn-quiz__actions" });
-        actions.createEl("button", { text: "\u64AD\u653E\u53D1\u97F3" }).addEventListener("click", async () => {
-          try {
-            await this.service.playAudio(result.entries[0] ?? {});
-          } catch (error) {
-            new import_obsidian.Notice(error instanceof Error ? error.message : String(error), 7e3);
-          }
-        });
-        actions.createEl("button", { text: "\u4FDD\u5B58\u4E3A\u5355\u8BCD\u7B14\u8BB0" }).addEventListener("click", async () => {
-          try {
-            new import_obsidian.Notice(`\u5DF2\u4FDD\u5B58\uFF1A${await this.service.saveWord(input.value, result)}`, 7e3);
-          } catch (error) {
-            new import_obsidian.Notice(error instanceof Error ? error.message : String(error), 7e3);
-          }
-        });
+        if (result.data.examples.length > 0) {
+          const examples = section(output, "\u4F8B\u53E5").createDiv();
+          result.data.examples.slice(0, 8).forEach((item) => {
+            const row = examples.createDiv({ cls: "kn-language__example" });
+            row.createEl("p", { text: item.english });
+            if (item.chinese) row.createEl("p", { cls: "kn-language__translation", text: item.chinese });
+            const voiceUrl = youdaoSentenceVoiceUrl(item.voiceKey);
+            if (voiceUrl) row.createEl("button", { text: "\u64AD\u653E", cls: "kn-language__small-button" }).addEventListener("click", async () => {
+              try {
+                await this.service.playAudio(voiceUrl);
+              } catch (error) {
+                new import_obsidian.Notice(error instanceof Error ? error.message : String(error), 7e3);
+              }
+            });
+          });
+        }
+        if (result.data.phrases.length > 0) {
+          const phrases = section(output, "\u642D\u914D").createEl("ul");
+          for (const item of result.data.phrases.slice(0, 15)) phrases.createEl("li", { text: `${item.phrase}\u3000${item.chinese}` });
+        }
+        if (result.data.etymology.length > 0) {
+          const etymology = section(output, "\u8BCD\u6E90").createEl("ul");
+          for (const item of result.data.etymology) etymology.createEl("li", { text: `${item.meaning}${item.analysis ? `\uFF1A${item.analysis}` : ""}` });
+        }
+        if (result.data.synonyms.length > 0) {
+          const synonyms = section(output, "\u540C\u4E49\u8BCD").createEl("ul");
+          for (const item of result.data.synonyms.slice(0, 8)) synonyms.createEl("li", { text: `${item.partOfSpeech ? `${item.partOfSpeech} ` : ""}${item.chinese}\uFF1A${item.words.join(", ")}` });
+        }
+        if (result.data.comparisons.length > 0) {
+          const comparisons = section(output, "\u8FA8\u6790").createEl("ul");
+          for (const group of result.data.comparisons) for (const item of group.usages) comparisons.createEl("li", { text: `${item.word}\uFF1A${item.usage}` });
+        }
       } catch (error) {
         output.setText(error instanceof Error ? error.message : String(error));
+      } finally {
+        lookup.disabled = false;
       }
     };
     lookup.addEventListener("click", () => void run());
@@ -4588,6 +5038,10 @@ var WordLookupModal = class extends import_obsidian.Modal {
       if (event.key === "Enter") void run();
     });
     input.focus();
+  }
+  onClose() {
+    this.service.releaseTransientAudio();
+    this.contentEl.empty();
   }
 };
 
@@ -4615,7 +5069,7 @@ function normalizeEnglishFileName(input) {
   if (WINDOWS_RESERVED.test(value)) value = `note-${value}`;
   return value;
 }
-function yamlString(value) {
+function yamlString2(value) {
   return JSON.stringify(value.normalize("NFC").trim());
 }
 function applyNoteTemplate(template, fileTitle, chineseAlias, now = /* @__PURE__ */ new Date()) {
@@ -4623,7 +5077,7 @@ function applyNoteTemplate(template, fileTitle, chineseAlias, now = /* @__PURE__
   const chineseDate = `${now.getFullYear()}\u5E74${String(now.getMonth() + 1).padStart(2, "0")}\u6708${String(now.getDate()).padStart(2, "0")}\u65E5`;
   let output = template.split('<% tp.date.now("YYYY-MM-DD") %>').join(date).split('<% tp.date.now("YYYY\u5E74MM\u6708DD\u65E5") %>').join(chineseDate).split("<% tp.file.title %>").join(fileTitle);
   output = output.replace(/^aliases:\s*\n(?:[ \t]+-\s*\n)?/mu, `aliases:
-  - ${yamlString(chineseAlias)}
+  - ${yamlString2(chineseAlias)}
 `);
   return output.replace(/\r\n?/gu, "\n").replace(/\n*$/u, "\n");
 }
@@ -4636,37 +5090,38 @@ var ChineseTitleNoteModal = class extends import_obsidian2.Modal {
   }
   onOpen() {
     this.contentEl.empty();
+    this.modalEl.addClass("kn-note-creator-modal");
     this.contentEl.addClass("kn-note-creator");
     this.contentEl.createEl("h2", { text: "\u4E2D\u6587\u6807\u9898\u521B\u5EFA\u7B14\u8BB0" });
     const form = this.contentEl.createDiv({ cls: "kn-note-creator__form" });
     form.createEl("label", { text: "\u7B14\u8BB0\u7C7B\u578B", attr: { for: "kn-note-type" } });
     const type = form.createEl("select", { attr: { id: "kn-note-type" } });
-    for (const blueprint of NOTE_BLUEPRINTS) type.createEl("option", { text: `${blueprint.label} \xB7 ${blueprint.folder}`, value: blueprint.id });
-    form.createEl("label", { text: "\u5B8C\u6574\u4E2D\u6587\u6807\u9898", attr: { for: "kn-note-chinese" } });
+    for (const blueprint of NOTE_BLUEPRINTS) type.createEl("option", { text: blueprint.label, value: blueprint.id });
+    form.createEl("label", { text: "\u4E2D\u6587\u6807\u9898", attr: { for: "kn-note-chinese" } });
     const chinese = form.createEl("input", { type: "text", attr: { id: "kn-note-chinese", autocomplete: "off", placeholder: "\u4F8B\u5982\uFF1APython \u5BF9\u8C61\u6A21\u578B" } });
-    form.createEl("label", { text: "\u82F1\u6587\u6587\u4EF6\u540D\u9884\u89C8\uFF08\u53EF\u4FEE\u6539\uFF09", attr: { for: "kn-note-english" } });
+    form.createEl("label", { text: "\u82F1\u6587\u6587\u4EF6\u540D", attr: { for: "kn-note-english" } });
     const english = form.createEl("input", { type: "text", attr: { id: "kn-note-english", autocomplete: "off", spellcheck: "false", placeholder: "python-object-model" } });
     const destination = form.createEl("p", { cls: "kn-note-creator__destination" });
     const status = form.createEl("p", { cls: "kn-note-creator__status", attr: { "aria-live": "polite" } });
     const actions = form.createDiv({ cls: "kn-quiz__actions" });
-    const translate = actions.createEl("button", { text: "\u7FFB\u8BD1\u5E76\u751F\u6210\u6587\u4EF6\u540D" });
-    const create = actions.createEl("button", { text: "\u786E\u8BA4\u521B\u5EFA", cls: "mod-cta" });
+    const translate = actions.createEl("button", { text: "\u751F\u6210\u82F1\u6587\u6587\u4EF6\u540D" });
+    const create = actions.createEl("button", { text: "\u521B\u5EFA", cls: "mod-cta" });
     actions.createEl("button", { text: "\u53D6\u6D88" }).addEventListener("click", () => this.close());
     const selectedBlueprint = () => NOTE_BLUEPRINTS.find((item) => item.id === type.value) ?? NOTE_BLUEPRINTS[0];
     const updateDestination = () => {
       const filename = normalizeEnglishFileName(english.value) || "\u2026";
-      destination.setText(`\u76EE\u6807\uFF1A${selectedBlueprint().folder}/${filename}.md`);
+      destination.setText(`${selectedBlueprint().folder}/${filename}.md`);
     };
     const generate = async () => {
       const source = chinese.value.normalize("NFC").trim();
-      if (!source) throw new Error("\u8BF7\u5148\u8F93\u5165\u5B8C\u6574\u4E2D\u6587\u6807\u9898\u3002");
-      status.setText("\u6B63\u5728\u7FFB\u8BD1\uFF1B\u5C1A\u672A\u521B\u5EFA\u6587\u4EF6\u2026\u2026");
+      if (!source) throw new Error("\u4E2D\u6587\u6807\u9898\u4E0D\u80FD\u4E3A\u7A7A\u3002");
+      status.setText("\u7FFB\u8BD1\u4E2D\u2026\u2026");
       const translated = await this.language.translate(source, "zh-CN", "en");
       const filename = normalizeEnglishFileName(translated.text);
-      if (!filename) throw new Error("\u7FFB\u8BD1\u7ED3\u679C\u65E0\u6CD5\u751F\u6210\u5B89\u5168\u82F1\u6587\u6587\u4EF6\u540D\uFF0C\u8BF7\u624B\u5DE5\u586B\u5199\u82F1\u6587\u9884\u89C8\u3002");
+      if (!filename) throw new Error("\u65E0\u6CD5\u751F\u6210\u82F1\u6587\u6587\u4EF6\u540D\u3002");
       english.value = filename;
       updateDestination();
-      status.setText("\u82F1\u6587\u6587\u4EF6\u540D\u5DF2\u751F\u6210\u3002\u786E\u8BA4\u65E0\u8BEF\u540E\u70B9\u51FB\u201C\u786E\u8BA4\u521B\u5EFA\u201D\u3002");
+      status.setText("\u5DF2\u751F\u6210");
       return filename;
     };
     translate.addEventListener("click", async () => {
@@ -4700,8 +5155,7 @@ var ChineseTitleNoteModal = class extends import_obsidian2.Modal {
         const template = await this.app.vault.cachedRead(templateFile);
         const file = await this.app.vault.create(path, applyNoteTemplate(template, filename, alias));
         await this.app.workspace.getLeaf(true).openFile(file);
-        new import_obsidian2.Notice(`\u5DF2\u521B\u5EFA\uFF1A${path}
-\u4E2D\u6587 alias\uFF1A${alias}`, 7e3);
+        new import_obsidian2.Notice(`\u5DF2\u521B\u5EFA\uFF1A${path}`, 5e3);
         this.close();
       } catch (error) {
         status.setText(error instanceof Error ? error.message : String(error));
@@ -4831,7 +5285,6 @@ var QuizRenderChild = class extends import_obsidian3.MarkdownRenderChild {
       const evaluation = evaluateQuiz(this.definition, currentValue(), usedHint, revealed);
       result.empty();
       result.createEl("strong", { text: evaluation.correct ? "\u6B63\u786E\u3002" : "\u5C1A\u672A\u7B54\u5BF9\u3002" });
-      result.appendText(` \u5EFA\u8BAE\u5728\u4E0B\u65B9\u539F\u751F SRS \u6309\u94AE\u4E2D\u9009\u62E9 ${evaluation.recommendation}\u3002`);
       if (this.definition.explanation) result.createEl("p", { text: this.definition.explanation });
       check.focus();
     });
@@ -4841,7 +5294,7 @@ var QuizRenderChild = class extends import_obsidian3.MarkdownRenderChild {
     });
     reveal.addEventListener("click", () => {
       revealed = true;
-      result.setText(`\u7B54\u6848\uFF1A${expectedText()}\u3002\u663E\u793A\u7B54\u6848\u540E\u5EFA\u8BAE\u9009\u62E9 Again\u3002`);
+      result.setText(`\u7B54\u6848\uFF1A${expectedText()}\u3002`);
     });
   }
 };
@@ -4909,9 +5362,8 @@ var import_obsidian5 = require("obsidian");
 var DEFAULT_SETTINGS = {
   formatOnIdle: true,
   idleDelayMs: 1e3,
-  dictionaryDomain: "api.dictionaryapi.dev",
-  translationDomain: "api.mymemory.translated.net",
-  offlineDictionaryDomain: "raw.githubusercontent.com"
+  dictionaryDomain: "dict.youdao.com",
+  translationDomain: "api.mymemory.translated.net"
 };
 var KnowledgeNotebookSettingTab = class extends import_obsidian5.PluginSettingTab {
   constructor(app, plugin, settings, actions) {
@@ -4922,22 +5374,18 @@ var KnowledgeNotebookSettingTab = class extends import_obsidian5.PluginSettingTa
   display() {
     this.containerEl.empty();
     this.containerEl.createEl("h2", { text: "Knowledge Notebook Tools" });
-    this.containerEl.createEl("p", {
-      text: "\u89C4\u5219\u7248\u672C 1.1.0\u3002\u8054\u7F51\u529F\u80FD\u53EA\u4F1A\u5728\u4F60\u70B9\u51FB\u6807\u9898\u7FFB\u8BD1\u3001\u67E5\u8BCD\u3001\u7FFB\u8BD1\u3001\u64AD\u653E\u97F3\u9891\u6216\u4E0B\u8F7D\u79BB\u7EBF\u8BCD\u5178\u540E\u6267\u884C\u3002"
-    });
-    new import_obsidian5.Setting(this.containerEl).setName("\u505C\u6B62\u8F93\u5165\u540E\u81EA\u52A8\u683C\u5F0F\u5316").setDesc("\u53EA\u5904\u7406\u666E\u901A Markdown \u6587\u672C\u7684\u786E\u5B9A\u6027\u5C0F\u4FEE\u590D\uFF1B\u4FDD\u62A4 YAML\u3001\u4EE3\u7801\u3001\u94FE\u63A5\u3001\u5361\u7247\u548C SR \u6CE8\u91CA\u3002").addToggle((toggle) => toggle.setValue(this.settings.formatOnIdle).onChange(async (value) => {
+    new import_obsidian5.Setting(this.containerEl).setName("\u505C\u6B62\u8F93\u5165\u540E\u81EA\u52A8\u683C\u5F0F\u5316").setDesc("Markdown \u786E\u5B9A\u6027\u683C\u5F0F\u5316\u3002").addToggle((toggle) => toggle.setValue(this.settings.formatOnIdle).onChange(async (value) => {
       this.settings.formatOnIdle = value;
       await this.actions.save();
     }));
-    new import_obsidian5.Setting(this.containerEl).setName("\u53BB\u6296\u5EF6\u8FDF\uFF08\u6BEB\u79D2\uFF09").setDesc("\u63A8\u8350 1000\uFF1B\u6709\u6548\u8303\u56F4 500\u20135000\u3002").addText((text) => text.setValue(String(this.settings.idleDelayMs)).onChange(async (value) => {
+    new import_obsidian5.Setting(this.containerEl).setName("\u53BB\u6296\u5EF6\u8FDF\uFF08\u6BEB\u79D2\uFF09").setDesc("500\u20135000\u3002").addText((text) => text.setValue(String(this.settings.idleDelayMs)).onChange(async (value) => {
       const parsed = Number.parseInt(value, 10);
       if (Number.isFinite(parsed)) this.settings.idleDelayMs = Math.max(500, Math.min(5e3, parsed));
       await this.actions.save();
     }));
     for (const [name2, description, key] of [
-      ["\u67E5\u8BCD\u8BB8\u53EF\u57DF\u540D", "\u9ED8\u8BA4 Free Dictionary API\u3002", "dictionaryDomain"],
-      ["\u7FFB\u8BD1\u8BB8\u53EF\u57DF\u540D", "\u9ED8\u8BA4 MyMemory \u516C\u5171\u63A5\u53E3\uFF1B\u53EA\u53D1\u9001\u4F60\u4E3B\u52A8\u63D0\u4EA4\u7684\u6587\u5B57\u3002", "translationDomain"],
-      ["\u79BB\u7EBF\u8BCD\u5178\u8BB8\u53EF\u57DF\u540D", "\u9ED8\u8BA4 GitHub raw\uFF0C\u7528\u4E8E\u4E0B\u8F7D Webster 1913 \u516C\u7248\u8BCD\u5178\u3002", "offlineDictionaryDomain"]
+      ["\u6709\u9053\u6570\u636E\u57DF\u540D", "dict.youdao.com", "dictionaryDomain"],
+      ["\u7FFB\u8BD1\u57DF\u540D", "api.mymemory.translated.net", "translationDomain"]
     ]) {
       new import_obsidian5.Setting(this.containerEl).setName(name2).setDesc(description).addText(
         (text) => text.setValue(this.settings[key]).onChange(async (value) => {
@@ -4946,18 +5394,7 @@ var KnowledgeNotebookSettingTab = class extends import_obsidian5.PluginSettingTa
         })
       );
     }
-    new import_obsidian5.Setting(this.containerEl).setName("\u4E0B\u8F7D\u79BB\u7EBF Webster 1913 \u8BCD\u5178").setDesc("\u4EC5\u5F53\u524D\u8BBE\u5907\u4FDD\u5B58\uFF0C\u4E0D\u8FDB\u5165 Vault \u6216 Git\uFF1B\u6587\u4EF6\u8F83\u5927\u3002\u70B9\u51FB\u624D\u8054\u7F51\u3002").addButton((button) => button.setButtonText("\u4E0B\u8F7D").onClick(async () => {
-      button.setDisabled(true);
-      try {
-        await this.actions.downloadOfflineDictionary();
-        new import_obsidian5.Notice("\u79BB\u7EBF\u8BCD\u5178\u4E0B\u8F7D\u5B8C\u6210\u3002", 6e3);
-      } catch (error) {
-        new import_obsidian5.Notice(`\u4E0B\u8F7D\u5931\u8D25\uFF1A${error instanceof Error ? error.message : String(error)}`, 8e3);
-      } finally {
-        button.setDisabled(false);
-      }
-    }));
-    new import_obsidian5.Setting(this.containerEl).setName("\u6E05\u7A7A\u8BBE\u5907\u7F13\u5B58").setDesc("\u6E05\u9664\u67E5\u8BCD\u3001\u97F3\u9891\u548C\u79BB\u7EBF\u8BCD\u5178\u7F13\u5B58\uFF1B\u4E0D\u4F1A\u5220\u9664\u4EFB\u4F55 Markdown \u7B14\u8BB0\u3002").addButton((button) => button.setWarning().setButtonText("\u6E05\u7A7A\u7F13\u5B58").onClick(async () => {
+    new import_obsidian5.Setting(this.containerEl).setName("\u6E05\u7A7A\u8BBE\u5907\u7F13\u5B58").setDesc("\u6709\u9053\u67E5\u8BCD\u54CD\u5E94\u3002").addButton((button) => button.setWarning().setButtonText("\u6E05\u7A7A\u7F13\u5B58").onClick(async () => {
       await this.actions.clearDeviceCache();
       new import_obsidian5.Notice("\u8BBE\u5907\u7F13\u5B58\u5DF2\u6E05\u7A7A\u3002", 5e3);
     }));
@@ -4974,8 +5411,9 @@ var TranslationModal = class extends import_obsidian6.Modal {
   }
   onOpen() {
     this.contentEl.empty();
+    this.modalEl.addClass("kn-translation-modal");
+    this.contentEl.addClass("kn-translation");
     this.contentEl.createEl("h2", { text: "\u624B\u52A8\u7FFB\u8BD1" });
-    this.contentEl.createEl("p", { text: "\u53EA\u6709\u70B9\u51FB\u201C\u5F00\u59CB\u7FFB\u8BD1\u201D\u540E\uFF0C\u6240\u9009\u6587\u5B57\u624D\u4F1A\u53D1\u9001\u5230\u8BB8\u53EF\u57DF\u540D\u3002" });
     const target = this.contentEl.createEl("select", { attr: { "aria-label": "\u76EE\u6807\u8BED\u8A00" } });
     target.createEl("option", { text: "\u7FFB\u8BD1\u4E3A\u82F1\u6587", attr: { value: "en" } });
     target.createEl("option", { text: "\u7FFB\u8BD1\u4E3A\u4E2D\u6587", attr: { value: "zh-CN" } });
@@ -4994,7 +5432,7 @@ var TranslationModal = class extends import_obsidian6.Modal {
     });
     if (this.accept) actions.createEl("button", { text: "\u4F7F\u7528\u7ED3\u679C", cls: "mod-cta" }).addEventListener("click", () => {
       if (!translated) {
-        new import_obsidian6.Notice("\u8BF7\u5148\u5B8C\u6210\u7FFB\u8BD1\u3002", 3e3);
+        new import_obsidian6.Notice("\u65E0\u7FFB\u8BD1\u7ED3\u679C\u3002", 3e3);
         return;
       }
       this.accept?.(translated);
@@ -5017,6 +5455,10 @@ var KnowledgeNotebookTools = class extends import_obsidian6.Plugin {
   }
   async onload() {
     this.settings = { ...DEFAULT_SETTINGS, ...await this.loadData() ?? {} };
+    if (this.settings.dictionaryDomain === "api.dictionaryapi.dev") {
+      this.settings.dictionaryDomain = DEFAULT_SETTINGS.dictionaryDomain;
+      await this.saveData(this.settings);
+    }
     this.language = new LanguageService(this.app, this.settings);
     this.recovery = new RecoveryStore(this.app);
     this.status = this.addStatusBarItem();
@@ -5024,8 +5466,7 @@ var KnowledgeNotebookTools = class extends import_obsidian6.Plugin {
     this.status.setText("KN\uFF1A\u51C6\u5907\u5C31\u7EEA");
     this.addSettingTab(new KnowledgeNotebookSettingTab(this.app, this, this.settings, {
       save: async () => this.saveData(this.settings),
-      clearDeviceCache: async () => this.language.clearCache(),
-      downloadOfflineDictionary: async () => this.language.downloadOfflineDictionary()
+      clearDeviceCache: async () => this.language.clearCache()
     }));
     this.registerMarkdownCodeBlockProcessor("kn-quiz", (source, element, context) => {
       try {
@@ -5036,7 +5477,7 @@ var KnowledgeNotebookTools = class extends import_obsidian6.Plugin {
     });
     this.registerMarkdownCodeBlockProcessor("kn-answer", (source, element) => {
       const details = element.createEl("details", { cls: "kn-answer" });
-      details.createEl("summary", { text: "\u663E\u793A\u53C2\u8003\u7B54\u6848\uFF08\u663E\u793A\u540E\u5EFA\u8BAE\u9009\u62E9 Again\uFF09" });
+      details.createEl("summary", { text: "\u663E\u793A\u53C2\u8003\u7B54\u6848" });
       details.createEl("div", { text: source.trim() });
     });
     this.addCommand({ id: "format-current-note", name: "\u683C\u5F0F\u5316\u5F53\u524D\u7B14\u8BB0", editorCallback: (editor, view) => void this.formatEditor(editor, view.file) });

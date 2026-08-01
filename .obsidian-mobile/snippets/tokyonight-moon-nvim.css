@@ -582,8 +582,40 @@ body:not(.is-mobile) .cm-vim-mode:not(.cm-insertMode) .cm-cursorLayer .cm-cursor
     border: 1px solid color-mix(in srgb, var(--tn-teal) 30%, transparent);
     color: var(--tn-teal);
     font-size: 0.9em;
-    padding: 0 7px;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    min-height: 22px;
+    line-height: 1.2;
+    padding: 1px 6px;
     border-radius: 10px;
+    vertical-align: middle;
+}
+
+.metadata-property[data-property-type="multitext"] .multi-select-pill-content {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1.2;
+}
+
+.metadata-property[data-property-type="multitext"] .multi-select-pill-remove-button,
+.metadata-property[data-property-type="multitext"] .multi-select-pill .clickable-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    width: 1.1em;
+    height: 1.1em;
+    margin: 0 -2px 0 1px;
+    padding: 0;
+    line-height: 1;
+}
+
+.metadata-property[data-property-type="multitext"] .multi-select-pill-remove-button svg,
+.metadata-property[data-property-type="multitext"] .multi-select-pill .clickable-icon svg {
+    display: block;
+    width: 0.85em;
+    height: 0.85em;
 }
 
 /* aliases 用另一个颜色，和 tags 区分开 */

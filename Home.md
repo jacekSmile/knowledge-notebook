@@ -14,11 +14,13 @@ cssclasses:
 
 ## Navigation
 
-| | | |
-| --- | --- | --- |
-| [[Programming MOC\|编程]] | [[Research MOC\|论文研究]] | [[English MOC\|英语]] |
-| [[Projects MOC\|项目]] | [[Reference MOC\|参考资料]] | [[Blog MOC\|博客输出]] |
-| [[Review Hub\|复习]] | | |
+- [[Programming MOC|编程]]
+- [[Research MOC|论文研究]]
+- [[English MOC|英语]]
+- [[Projects MOC|项目]]
+- [[Reference MOC|参考资料]]
+- [[Blog MOC|博客输出]]
+- [[Review Hub|复习]]
 
 ## Recent journal
 
@@ -63,6 +65,9 @@ LIMIT 15
 TABLE WITHOUT ID file.link AS "笔记", aliases[0] AS "中文", file.mtime AS "修改时间"
 FROM -"06 Templates" AND -"99 Archive"
 WHERE file.name != "Home"
+  AND type != "moc"
+  AND type != "dashboard"
+  AND type != "system"
 SORT file.mtime DESC
 LIMIT 20
 ```

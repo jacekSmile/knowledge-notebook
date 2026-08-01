@@ -1,7 +1,9 @@
 import { readdir, readFile, stat } from "node:fs/promises";
 import { extname, relative, resolve, sep } from "node:path";
 
-const vault = resolve(import.meta.dirname, "..", "..");
+const vault = process.env.KNOWLEDGE_NOTEBOOK_VAULT_ROOT
+  ? resolve(process.env.KNOWLEDGE_NOTEBOOK_VAULT_ROOT)
+  : resolve(import.meta.dirname, "..", "..");
 const ignoredParts = new Set([".git", "node_modules", "build", "test-results", "playwright-report"]);
 const rel = (path) => relative(vault, path).split(sep).join("/");
 const runtimeIgnored = /^(?:\.obsidian(?:-mobile)?\/plugins\/knowledge-notebook-tools\/(?:device-cache|recovery)(?:\/|$)|\.obsidian(?:-mobile)?\/workspace(?:-mobile)?\.json$)/u;
@@ -53,6 +55,9 @@ const mobileTheme = await readFile(resolve(vault, ".obsidian-mobile/snippets/tok
 for (const requiredStyle of ["--kn-line-ratio: 94%;", "--kn-line-max: 90rem;", "body:not(.is-mobile) .status-bar", "width: 100%;"]) {
   if (!desktopTheme.includes(requiredStyle) || !mobileTheme.includes(requiredStyle)) throw new Error(`Tokyo Night layout rule missing: ${requiredStyle}`);
 }
+for (const pillStyle of [".multi-select-pill-content", ".multi-select-pill-remove-button", "align-items: center;"]) {
+  if (!desktopTheme.includes(pillStyle) || !mobileTheme.includes(pillStyle)) throw new Error(`metadata pill alignment rule missing: ${pillStyle}`);
+}
 
 const desktopSrs = JSON.parse(await readFile(resolve(vault, ".obsidian/plugins/obsidian-spaced-repetition/data.json"), "utf8"));
 const mobileSrs = JSON.parse(await readFile(resolve(vault, ".obsidian-mobile/plugins/obsidian-spaced-repetition/data.json"), "utf8"));
@@ -68,6 +73,14 @@ for (const file of markdown) {
   const text = await readFile(file, "utf8");
   if (text && !text.endsWith("\n")) throw new Error(`missing final newline: ${rel(file)}`);
   if (/^(?:<<<<<<<|=======|>>>>>>>)(?: .*)?$/mu.test(text)) throw new Error(`conflict marker: ${rel(file)}`);
+  const lines = text.split(/\r?\n/u);
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index] ?? "";
+    if (/^\s*[-+*]\S/u.test(line) && !/^\s*-{3,}\s*$/u.test(line)) throw new Error(`list marker missing required space: ${rel(file)}:${index + 1}`);
+    if (/^#{1,6}[^#\s]/u.test(line)) throw new Error(`heading marker missing required space: ${rel(file)}:${index + 1}`);
+  }
+  if ((text.match(/^```/gmu)?.length ?? 0) % 2 !== 0) throw new Error(`unbalanced fenced code block: ${rel(file)}`);
+  if ((text.match(/<!-- kn-format: off -->/gu)?.length ?? 0) !== (text.match(/<!-- kn-format: on -->/gu)?.length ?? 0)) throw new Error(`unbalanced format guard: ${rel(file)}`);
   const base = rel(file).replace(/^.*\//u, "").replace(/\.md$/iu, "");
   byBase.set(base, [...(byBase.get(base) ?? []), rel(file)]);
 }
@@ -81,9 +94,17 @@ for (const page of ["Home.md", "01 Programming/Programming MOC.md", "02 Research
     if (index === 0 && line === "---") { inFrontmatter = true; continue; }
     if (inFrontmatter) { if (line === "---") inFrontmatter = false; continue; }
     if (line.startsWith("```")) { inFence = !inFence; continue; }
-    if (inFence || !line.trim() || /^#{1,6} /u.test(line) || /^\|/u.test(line)) continue;
+    if (inFence || !line.trim() || /^#{1,6} /u.test(line) || /^\|/u.test(line) || /^-\s+\[\[[^\]]+\]\]\s*$/u.test(line)) continue;
     throw new Error(`Home/MOC must contain only navigation and queries, not instructional prose: ${page}:${index + 1}`);
   }
+}
+const home = await readFile(resolve(vault, "Home.md"), "utf8");
+for (const excludedType of ["moc", "dashboard", "system"]) if (!home.includes(`type != "${excludedType}"`)) throw new Error(`Home recently-modified query does not exclude ${excludedType}`);
+const navigation = home.match(/^## Navigation\s*\n([\s\S]*?)(?=^## )/mu)?.[1] ?? "";
+if (/^\|/mu.test(navigation)) throw new Error("Home Navigation must be a bullet list, not a table");
+if ((navigation.match(/^-\s+\[\[[^\]]+\]\]\s*$/gmu) ?? []).length !== 7) throw new Error("Home Navigation must contain seven wiki-link bullets");
+for (const page of ["01 Programming/Programming MOC.md", "02 Research/Research MOC.md", "03 English/English MOC.md", "04 Projects/Projects MOC.md", "05 Reference/Reference MOC.md", "09 Review/Review Hub.md", "11 Blog/Blog MOC.md"]) {
+  if (!/^type: moc$/mu.test(await readFile(resolve(vault, page), "utf8"))) throw new Error(`MOC is missing type: moc: ${page}`);
 }
 let links = 0;
 for (const file of markdown) {
@@ -103,10 +124,29 @@ const customRuntime = await readFile(resolve(vault, ".obsidian/plugins/knowledge
 if (/require\(["'](?:fs|electron|child_process)["']\)/u.test(customRuntime)) throw new Error("custom plugin contains desktop-only runtime dependency");
 if (/_processReview|\.click\(\).*SRS|card_id/iu.test(customRuntime)) throw new Error("custom plugin crosses SRS boundary");
 for (const command of ["create-note-from-chinese-title", "translate-focused-input", "translate-selection"]) if (!customRuntime.includes(command)) throw new Error(`custom plugin command missing: ${command}`);
+if (!customRuntime.includes("dict.youdao.com")) throw new Error("custom plugin is not using the approved Youdao dictionary path");
+for (const configDir of [".obsidian", ".obsidian-mobile"]) {
+  const languageSettings = JSON.parse(await readFile(resolve(vault, configDir, "plugins/knowledge-notebook-tools/data.json"), "utf8"));
+  if (languageSettings.dictionaryDomain !== "dict.youdao.com" || "offlineDictionaryDomain" in languageSettings) throw new Error(`${configDir}: language settings are not Youdao-only`);
+}
+try {
+  const languageSource = await readFile(resolve(vault, ".knowledge-notebook-src/plugin/src/language.ts"), "utf8");
+  const playAudioSource = languageSource.match(/async playAudio\([\s\S]*?\n  releaseTransientAudio\(\)/u)?.[0] ?? "";
+  if (!playAudioSource || /createBinary|adapter\.write/u.test(playAudioSource)) throw new Error("transient audio playback may persist data");
+  if (!/async saveWord\([\s\S]*?createBinary/u.test(languageSource)) throw new Error("saved words do not persist downloaded audio");
+  if (/Webster|offlineDictionary|离线词典/iu.test(languageSource) || /offlineDictionary/u.test(await readFile(resolve(vault, ".knowledge-notebook-src/plugin/src/settings.ts"), "utf8"))) throw new Error("removed local dictionary feature is still present");
+} catch (error) {
+  if (!error || typeof error !== "object" || error.code !== "ENOENT") throw error;
+}
+if (/Webster|offlineDictionary|离线词典/iu.test(customRuntime)) throw new Error("removed local dictionary feature is present in the runtime plugin");
 const desktopHotkeys = JSON.parse(await readFile(resolve(vault, ".obsidian/hotkeys.json"), "utf8"));
 if (!desktopHotkeys["knowledge-notebook-tools:create-note-from-chinese-title"] || !desktopHotkeys["quickadd:runQuickAdd"]) throw new Error("Chinese-title or QuickAdd fallback hotkey missing");
 const mobileApp = JSON.parse(await readFile(resolve(vault, ".obsidian-mobile/app.json"), "utf8"));
 if (!mobileApp.mobileToolbarCommands?.includes("knowledge-notebook-tools:create-note-from-chinese-title")) throw new Error("Android Chinese-title entry missing");
+const customStyles = await readFile(resolve(vault, ".obsidian/plugins/knowledge-notebook-tools/styles.css"), "utf8");
+for (const layoutRule of ["height:44px!important", "max-height:90vh", "overflow-x:hidden", "box-sizing:border-box", "line-height:normal!important"]) {
+  if (!customStyles.includes(layoutRule)) throw new Error(`custom plugin layout rule missing: ${layoutRule}`);
+}
 
 const textExtensions = new Set([".md", ".json", ".ts", ".mjs", ".html", ".css", ".txt"]);
 const secretPatterns = [

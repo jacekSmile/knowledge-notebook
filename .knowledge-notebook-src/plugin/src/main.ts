@@ -28,8 +28,9 @@ class TranslationModal extends Modal {
   ) { super(app); }
   override onOpen(): void {
     this.contentEl.empty();
+    this.modalEl.addClass("kn-translation-modal");
+    this.contentEl.addClass("kn-translation");
     this.contentEl.createEl("h2", { text: "手动翻译" });
-    this.contentEl.createEl("p", { text: "只有点击“开始翻译”后，所选文字才会发送到许可域名。" });
     const target = this.contentEl.createEl("select", { attr: { "aria-label": "目标语言" } });
     target.createEl("option", { text: "翻译为英文", attr: { value: "en" } });
     target.createEl("option", { text: "翻译为中文", attr: { value: "zh-CN" } });
@@ -43,7 +44,7 @@ class TranslationModal extends Modal {
       catch (error) { output.value = error instanceof Error ? error.message : String(error); }
     });
     if (this.accept) actions.createEl("button", { text: "使用结果", cls: "mod-cta" }).addEventListener("click", () => {
-      if (!translated) { new Notice("请先完成翻译。", 3000); return; }
+      if (!translated) { new Notice("无翻译结果。", 3000); return; }
       this.accept?.(translated);
       this.close();
     });
@@ -66,6 +67,10 @@ export default class KnowledgeNotebookTools extends Plugin {
 
   override async onload(): Promise<void> {
     this.settings = { ...DEFAULT_SETTINGS, ...(await this.loadData() as Partial<KnowledgeNotebookSettings> | null ?? {}) };
+    if (this.settings.dictionaryDomain === "api.dictionaryapi.dev") {
+      this.settings.dictionaryDomain = DEFAULT_SETTINGS.dictionaryDomain;
+      await this.saveData(this.settings);
+    }
     this.language = new LanguageService(this.app, this.settings);
     this.recovery = new RecoveryStore(this.app);
     this.status = this.addStatusBarItem();
@@ -74,7 +79,6 @@ export default class KnowledgeNotebookTools extends Plugin {
     this.addSettingTab(new KnowledgeNotebookSettingTab(this.app, this, this.settings, {
       save: async () => this.saveData(this.settings),
       clearDeviceCache: async () => this.language.clearCache(),
-      downloadOfflineDictionary: async () => this.language.downloadOfflineDictionary(),
     }));
 
     this.registerMarkdownCodeBlockProcessor("kn-quiz", (source, element, context) => {
@@ -83,7 +87,7 @@ export default class KnowledgeNotebookTools extends Plugin {
     });
     this.registerMarkdownCodeBlockProcessor("kn-answer", (source, element) => {
       const details = element.createEl("details", { cls: "kn-answer" });
-      details.createEl("summary", { text: "显示参考答案（显示后建议选择 Again）" });
+      details.createEl("summary", { text: "显示参考答案" });
       details.createEl("div", { text: source.trim() });
     });
 

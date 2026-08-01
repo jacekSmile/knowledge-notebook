@@ -7,41 +7,42 @@ export class ChineseTitleNoteModal extends Modal {
 
   override onOpen(): void {
     this.contentEl.empty();
+    this.modalEl.addClass("kn-note-creator-modal");
     this.contentEl.addClass("kn-note-creator");
     this.contentEl.createEl("h2", { text: "中文标题创建笔记" });
 
     const form = this.contentEl.createDiv({ cls: "kn-note-creator__form" });
     form.createEl("label", { text: "笔记类型", attr: { for: "kn-note-type" } });
     const type = form.createEl("select", { attr: { id: "kn-note-type" } });
-    for (const blueprint of NOTE_BLUEPRINTS) type.createEl("option", { text: `${blueprint.label} · ${blueprint.folder}`, value: blueprint.id });
+    for (const blueprint of NOTE_BLUEPRINTS) type.createEl("option", { text: blueprint.label, value: blueprint.id });
 
-    form.createEl("label", { text: "完整中文标题", attr: { for: "kn-note-chinese" } });
+    form.createEl("label", { text: "中文标题", attr: { for: "kn-note-chinese" } });
     const chinese = form.createEl("input", { type: "text", attr: { id: "kn-note-chinese", autocomplete: "off", placeholder: "例如：Python 对象模型" } });
 
-    form.createEl("label", { text: "英文文件名预览（可修改）", attr: { for: "kn-note-english" } });
+    form.createEl("label", { text: "英文文件名", attr: { for: "kn-note-english" } });
     const english = form.createEl("input", { type: "text", attr: { id: "kn-note-english", autocomplete: "off", spellcheck: "false", placeholder: "python-object-model" } });
     const destination = form.createEl("p", { cls: "kn-note-creator__destination" });
     const status = form.createEl("p", { cls: "kn-note-creator__status", attr: { "aria-live": "polite" } });
     const actions = form.createDiv({ cls: "kn-quiz__actions" });
-    const translate = actions.createEl("button", { text: "翻译并生成文件名" });
-    const create = actions.createEl("button", { text: "确认创建", cls: "mod-cta" });
+    const translate = actions.createEl("button", { text: "生成英文文件名" });
+    const create = actions.createEl("button", { text: "创建", cls: "mod-cta" });
     actions.createEl("button", { text: "取消" }).addEventListener("click", () => this.close());
 
     const selectedBlueprint = () => NOTE_BLUEPRINTS.find((item) => item.id === type.value) ?? NOTE_BLUEPRINTS[0]!;
     const updateDestination = (): void => {
       const filename = normalizeEnglishFileName(english.value) || "…";
-      destination.setText(`目标：${selectedBlueprint().folder}/${filename}.md`);
+      destination.setText(`${selectedBlueprint().folder}/${filename}.md`);
     };
     const generate = async (): Promise<string> => {
       const source = chinese.value.normalize("NFC").trim();
-      if (!source) throw new Error("请先输入完整中文标题。");
-      status.setText("正在翻译；尚未创建文件……");
+      if (!source) throw new Error("中文标题不能为空。");
+      status.setText("翻译中……");
       const translated = await this.language.translate(source, "zh-CN", "en");
       const filename = normalizeEnglishFileName(translated.text);
-      if (!filename) throw new Error("翻译结果无法生成安全英文文件名，请手工填写英文预览。");
+      if (!filename) throw new Error("无法生成英文文件名。");
       english.value = filename;
       updateDestination();
-      status.setText("英文文件名已生成。确认无误后点击“确认创建”。");
+      status.setText("已生成");
       return filename;
     };
 
@@ -69,7 +70,7 @@ export class ChineseTitleNoteModal extends Modal {
         const template = await this.app.vault.cachedRead(templateFile);
         const file = await this.app.vault.create(path, applyNoteTemplate(template, filename, alias));
         await this.app.workspace.getLeaf(true).openFile(file);
-        new Notice(`已创建：${path}\n中文 alias：${alias}`, 7000);
+        new Notice(`已创建：${path}`, 5000);
         this.close();
       } catch (error) {
         status.setText(error instanceof Error ? error.message : String(error));

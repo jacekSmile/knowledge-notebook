@@ -75,7 +75,6 @@ export class QuizRenderChild extends MarkdownRenderChild {
       const evaluation = evaluateQuiz(this.definition, currentValue(), usedHint, revealed);
       result.empty();
       result.createEl("strong", { text: evaluation.correct ? "正确。" : "尚未答对。" });
-      result.appendText(` 建议在下方原生 SRS 按钮中选择 ${evaluation.recommendation}。`);
       if (this.definition.explanation) result.createEl("p", { text: this.definition.explanation });
       check.focus();
     });
@@ -85,7 +84,7 @@ export class QuizRenderChild extends MarkdownRenderChild {
     });
     reveal.addEventListener("click", () => {
       revealed = true;
-      result.setText(`答案：${expectedText()}。显示答案后建议选择 Again。`);
+      result.setText(`答案：${expectedText()}。`);
     });
   }
 }
