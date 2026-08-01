@@ -4399,9 +4399,15 @@ var import_obsidian = require("obsidian");
 
 // plugin/src/youdao.ts
 var asArray = (value) => value == null ? [] : Array.isArray(value) ? value : [value];
-function cleanDictionaryText(value) {
+function sanitizeDictionaryText(value) {
   if (typeof value !== "string") return "";
-  return value.replace(/<[^>]+>/gu, "").replace(/we are pirates,?\s*these data are stolen from youdao\s*/giu, "").replace(/\s+/gu, " ").trim();
+  return value.normalize("NFC").replace(/<[^>]+>/gu, "").replace(/we are pirates,?\s*these data are stolen from youdao\s*/giu, "").replace(/[\u200B-\u200D\u2060\uFEFF]/gu, "").replace(/\s+/gu, " ").trim();
+}
+function cleanDictionaryText(value) {
+  let text = sanitizeDictionaryText(value).replace(/\s+([,.;:!?，。！？；：、）】》」』])/gu, "$1").replace(/([（【《「『(])\s+/gu, "$1").replace(/\s+\)/gu, ")");
+  if (!/\p{Script=Han}/u.test(text)) return text;
+  text = text.replace(/\.{3,}/gu, "\u2026\u2026").replace(/…(?:\s*…)+/gu, "\u2026\u2026").replace(/[()]/gu, (character) => character === "(" ? "\uFF08" : "\uFF09").replace(/;/gu, "\uFF1B").replace(/:/gu, "\uFF1A").replace(/\?/gu, "\uFF1F").replace(/!/gu, "\uFF01").replace(/(?<=\p{Script=Han})\s*,\s*/gu, "\uFF0C").replace(/\s*,\s*(?=\p{Script=Han})/gu, "\uFF0C").replace(/(?<=\p{Script=Han})\.(?=$)/gu, "\u3002").replace(/\s*([，。！？；：、…])\s*/gu, "$1").replace(/\s*（\s*/gu, "\uFF08").replace(/\s*）\s*/gu, "\uFF09").replace(/(?<=\p{Script=Han})\s+(?=\p{Script=Han})/gu, "").replace(/\s+/gu, " ").trim();
+  return text;
 }
 function safeEnglishWord(value) {
   return value.normalize("NFKC").trim().toLocaleLowerCase().replace(/[^a-z0-9' -]/gu, "").replace(/\s+/gu, " ").slice(0, 80);
@@ -4426,6 +4432,59 @@ function emptyData(word) {
     templates: [],
     encyclopedia: [],
     encyclopediaUrl: ""
+  };
+}
+function normalizeYoudaoData(data) {
+  return {
+    word: safeEnglishWord(data.word) || cleanDictionaryText(data.word),
+    ukPhonetic: cleanDictionaryText(data.ukPhonetic),
+    usPhonetic: cleanDictionaryText(data.usPhonetic),
+    ukVoiceKey: cleanVoiceKey(data.ukVoiceKey),
+    usVoiceKey: cleanVoiceKey(data.usVoiceKey),
+    meanings: data.meanings.map((item) => ({
+      partOfSpeech: cleanDictionaryText(item.partOfSpeech),
+      chinese: cleanDictionaryText(item.chinese)
+    })),
+    forms: data.forms.map((item) => ({ name: cleanDictionaryText(item.name), value: cleanDictionaryText(item.value) })),
+    exams: data.exams.map(cleanDictionaryText).filter(Boolean),
+    definitions: data.definitions.map((item) => ({
+      source: cleanDictionaryText(item.source),
+      partOfSpeech: cleanDictionaryText(item.partOfSpeech),
+      definition: cleanDictionaryText(item.definition),
+      chinese: cleanDictionaryText(item.chinese),
+      examples: item.examples.map((example) => ({
+        english: cleanDictionaryText(example.english),
+        chinese: cleanDictionaryText(example.chinese),
+        source: cleanDictionaryText(example.source),
+        sourceUrl: example.sourceUrl,
+        voiceKey: cleanVoiceKey(example.voiceKey)
+      }))
+    })),
+    etymology: data.etymology.map((item) => ({ meaning: cleanDictionaryText(item.meaning), analysis: cleanDictionaryText(item.analysis) })),
+    examples: data.examples.map((example) => ({
+      english: cleanDictionaryText(example.english),
+      chinese: cleanDictionaryText(example.chinese),
+      source: cleanDictionaryText(example.source),
+      sourceUrl: example.sourceUrl,
+      voiceKey: cleanVoiceKey(example.voiceKey)
+    })),
+    phrases: data.phrases.map((item) => ({ phrase: cleanDictionaryText(item.phrase), chinese: cleanDictionaryText(item.chinese) })),
+    synonyms: data.synonyms.map((item) => ({
+      partOfSpeech: cleanDictionaryText(item.partOfSpeech),
+      chinese: cleanDictionaryText(item.chinese),
+      words: item.words.map(cleanDictionaryText).filter(Boolean)
+    })),
+    comparisons: data.comparisons.map((item) => ({
+      headwords: item.headwords.map(cleanDictionaryText).filter(Boolean),
+      usages: item.usages.map((usage) => ({ word: cleanDictionaryText(usage.word), usage: cleanDictionaryText(usage.usage) }))
+    })),
+    webTranslations: data.webTranslations.map((item) => ({
+      term: cleanDictionaryText(item.term),
+      values: item.values.map(cleanDictionaryText).filter(Boolean)
+    })),
+    templates: data.templates.map(cleanDictionaryText).filter(Boolean),
+    encyclopedia: data.encyclopedia.map(cleanDictionaryText).filter(Boolean),
+    encyclopediaUrl: data.encyclopediaUrl
   };
 }
 function buildTemplates(word, definitions) {
@@ -4484,14 +4543,14 @@ function parseYoudaoJson(raw, fallbackWord) {
   for (const collection of asArray(data.collins?.collins_entries)) {
     for (const entry of asArray(collection.entries?.entry)) {
       for (const definition of asArray(entry.tran_entry)) {
-        const text = cleanDictionaryText(definition.tran);
+        const text = sanitizeDictionaryText(definition.tran);
         if (!text) continue;
-        const match = text.match(/^(.*?)([一-鿿][一-鿿，；、（）()]*)$/u);
+        const chineseStart = text.search(/\p{Script=Han}/u);
         result.definitions.push({
           source: "Collins",
           partOfSpeech: cleanDictionaryText(definition.pos_entry?.pos),
-          definition: (match?.[1] ?? text).trim(),
-          chinese: (match?.[2] ?? "").trim(),
+          definition: cleanDictionaryText(chineseStart >= 0 ? text.slice(0, chineseStart) : text),
+          chinese: cleanDictionaryText(chineseStart >= 0 ? text.slice(chineseStart) : ""),
           examples: asArray(definition.exam_sents?.sent).map((example) => ({
             english: cleanDictionaryText(example.eng_sent),
             chinese: cleanDictionaryText(example.chn_sent),
@@ -4550,7 +4609,8 @@ function parseYoudaoJson(raw, fallbackWord) {
   result.encyclopedia = asArray(data.wikipedia_digest?.summarys).map((item) => cleanDictionaryText(item.summary)).filter(Boolean);
   result.encyclopediaUrl = typeof data.wikipedia_digest?.source?.url === "string" ? data.wikipedia_digest.source.url : "";
   result.templates = buildTemplates(result.word, result.definitions);
-  return isUsefulYoudaoData(result) ? result : null;
+  const normalized = normalizeYoudaoData(result);
+  return isUsefulYoudaoData(normalized) ? normalized : null;
 }
 function parseYoudaoPage(html, word) {
   if (!html || typeof DOMParser === "undefined") return null;
@@ -4571,7 +4631,8 @@ function parseYoudaoPage(html, word) {
     const value = cleanDictionaryText(item.querySelector(".wordLine")?.textContent);
     if (name2 && value) result.forms.push({ name: name2, value });
   }
-  return isUsefulYoudaoData(result) ? result : null;
+  const normalized = normalizeYoudaoData(result);
+  return isUsefulYoudaoData(normalized) ? normalized : null;
 }
 function isUsefulYoudaoData(data) {
   return data.meanings.length > 0 || data.definitions.length > 0 || Boolean(data.ukPhonetic || data.usPhonetic);
@@ -4595,7 +4656,7 @@ function youdaoSentenceVoiceUrl(key) {
   return `https://dict.youdao.com/dictvoice?audio=${cleaned}`;
 }
 function markdownText(value) {
-  return value.replace(/\|/gu, "\\|").replace(/[\r\n]+/gu, " ").trim();
+  return cleanDictionaryText(value).replace(/\|/gu, "\\|").replace(/[\r\n]+/gu, " ").trim();
 }
 function yamlString(value) {
   return `"${value.replace(/\\/gu, "\\\\").replace(/"/gu, '\\"')}"`;
@@ -4605,6 +4666,7 @@ function firstChineseMeaning(data) {
   return text.replace(/^[a-z]+\.\s*/iu, "").split(/[；;，,]/u)[0]?.trim() ?? "";
 }
 function buildYoudaoWordMarkdown(data, sourceUrl, audio, date) {
+  data = normalizeYoudaoData(data);
   const word = safeEnglishWord(data.word);
   const chineseAnswer = data.meanings.map((item) => item.chinese).filter(Boolean).join("\uFF1B") || "\u8BF7\u586B\u5199\u51C6\u786E\u4E2D\u6587\u91CA\u4E49\u3002";
   const lines = [
@@ -4784,7 +4846,10 @@ var LanguageService = class {
   }
   async storeLookup(word, result) {
     const cache = await this.loadCache();
-    cache.entries[word] = { fetchedAt: (/* @__PURE__ */ new Date()).toISOString(), result };
+    cache.entries[word] = {
+      fetchedAt: (/* @__PURE__ */ new Date()).toISOString(),
+      result: { ...result, data: normalizeYoudaoData(result.data) }
+    };
     await this.ensureCache();
     await this.app.vault.adapter.write(this.cachePath, JSON.stringify(cache));
   }
@@ -4793,7 +4858,15 @@ var LanguageService = class {
     if (!word) throw new Error("\u8BF7\u8F93\u5165\u82F1\u6587\u5355\u8BCD\u3002");
     const cache = await this.loadCache();
     const existing = cache.entries[word];
-    if (existing) return { ...existing.result, cached: true };
+    if (existing) {
+      const data = normalizeYoudaoData(existing.result.data);
+      if (JSON.stringify(data) !== JSON.stringify(existing.result.data)) {
+        existing.result = { ...existing.result, data };
+        await this.ensureCache();
+        await this.app.vault.adapter.write(this.cachePath, JSON.stringify(cache));
+      }
+      return { ...existing.result, data, cached: true };
+    }
     const sourceUrl = `https://${YOUDAO_PAGE_DOMAIN}/result?word=${encodeURIComponent(word)}&lang=en`;
     const apiUrl = `https://${this.settings.dictionaryDomain}/jsonapi_s?doctype=json&jsonversion=4&q=${encodeURIComponent(word)}`;
     assertDomain(apiUrl, this.settings.dictionaryDomain);

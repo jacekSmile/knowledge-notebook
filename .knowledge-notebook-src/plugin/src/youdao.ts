@@ -52,13 +52,41 @@ export interface SavedAudio {
 
 const asArray = <T>(value: T | T[] | null | undefined): T[] => value == null ? [] : Array.isArray(value) ? value : [value];
 
-export function cleanDictionaryText(value: unknown): string {
+function sanitizeDictionaryText(value: unknown): string {
   if (typeof value !== "string") return "";
   return value
+    .normalize("NFC")
     .replace(/<[^>]+>/gu, "")
     .replace(/we are pirates,?\s*these data are stolen from youdao\s*/giu, "")
+    .replace(/[\u200B-\u200D\u2060\uFEFF]/gu, "")
     .replace(/\s+/gu, " ")
     .trim();
+}
+
+export function cleanDictionaryText(value: unknown): string {
+  let text = sanitizeDictionaryText(value)
+    .replace(/\s+([,.;:!?，。！？；：、）】》」』])/gu, "$1")
+    .replace(/([（【《「『(])\s+/gu, "$1")
+    .replace(/\s+\)/gu, ")");
+  if (!/\p{Script=Han}/u.test(text)) return text;
+  text = text
+    .replace(/\.{3,}/gu, "……")
+    .replace(/…(?:\s*…)+/gu, "……")
+    .replace(/[()]/gu, (character) => character === "(" ? "（" : "）")
+    .replace(/;/gu, "；")
+    .replace(/:/gu, "：")
+    .replace(/\?/gu, "？")
+    .replace(/!/gu, "！")
+    .replace(/(?<=\p{Script=Han})\s*,\s*/gu, "，")
+    .replace(/\s*,\s*(?=\p{Script=Han})/gu, "，")
+    .replace(/(?<=\p{Script=Han})\.(?=$)/gu, "。")
+    .replace(/\s*([，。！？；：、…])\s*/gu, "$1")
+    .replace(/\s*（\s*/gu, "（")
+    .replace(/\s*）\s*/gu, "）")
+    .replace(/(?<=\p{Script=Han})\s+(?=\p{Script=Han})/gu, "")
+    .replace(/\s+/gu, " ")
+    .trim();
+  return text;
 }
 
 export function safeEnglishWord(value: string): string {
@@ -91,6 +119,60 @@ function emptyData(word: string): YoudaoData {
     templates: [],
     encyclopedia: [],
     encyclopediaUrl: "",
+  };
+}
+
+export function normalizeYoudaoData(data: YoudaoData): YoudaoData {
+  return {
+    word: safeEnglishWord(data.word) || cleanDictionaryText(data.word),
+    ukPhonetic: cleanDictionaryText(data.ukPhonetic),
+    usPhonetic: cleanDictionaryText(data.usPhonetic),
+    ukVoiceKey: cleanVoiceKey(data.ukVoiceKey),
+    usVoiceKey: cleanVoiceKey(data.usVoiceKey),
+    meanings: data.meanings.map((item) => ({
+      partOfSpeech: cleanDictionaryText(item.partOfSpeech),
+      chinese: cleanDictionaryText(item.chinese),
+    })),
+    forms: data.forms.map((item) => ({ name: cleanDictionaryText(item.name), value: cleanDictionaryText(item.value) })),
+    exams: data.exams.map(cleanDictionaryText).filter(Boolean),
+    definitions: data.definitions.map((item) => ({
+      source: cleanDictionaryText(item.source),
+      partOfSpeech: cleanDictionaryText(item.partOfSpeech),
+      definition: cleanDictionaryText(item.definition),
+      chinese: cleanDictionaryText(item.chinese),
+      examples: item.examples.map((example) => ({
+        english: cleanDictionaryText(example.english),
+        chinese: cleanDictionaryText(example.chinese),
+        source: cleanDictionaryText(example.source),
+        sourceUrl: example.sourceUrl,
+        voiceKey: cleanVoiceKey(example.voiceKey),
+      })),
+    })),
+    etymology: data.etymology.map((item) => ({ meaning: cleanDictionaryText(item.meaning), analysis: cleanDictionaryText(item.analysis) })),
+    examples: data.examples.map((example) => ({
+      english: cleanDictionaryText(example.english),
+      chinese: cleanDictionaryText(example.chinese),
+      source: cleanDictionaryText(example.source),
+      sourceUrl: example.sourceUrl,
+      voiceKey: cleanVoiceKey(example.voiceKey),
+    })),
+    phrases: data.phrases.map((item) => ({ phrase: cleanDictionaryText(item.phrase), chinese: cleanDictionaryText(item.chinese) })),
+    synonyms: data.synonyms.map((item) => ({
+      partOfSpeech: cleanDictionaryText(item.partOfSpeech),
+      chinese: cleanDictionaryText(item.chinese),
+      words: item.words.map(cleanDictionaryText).filter(Boolean),
+    })),
+    comparisons: data.comparisons.map((item) => ({
+      headwords: item.headwords.map(cleanDictionaryText).filter(Boolean),
+      usages: item.usages.map((usage) => ({ word: cleanDictionaryText(usage.word), usage: cleanDictionaryText(usage.usage) })),
+    })),
+    webTranslations: data.webTranslations.map((item) => ({
+      term: cleanDictionaryText(item.term),
+      values: item.values.map(cleanDictionaryText).filter(Boolean),
+    })),
+    templates: data.templates.map(cleanDictionaryText).filter(Boolean),
+    encyclopedia: data.encyclopedia.map(cleanDictionaryText).filter(Boolean),
+    encyclopediaUrl: data.encyclopediaUrl,
   };
 }
 
@@ -150,14 +232,14 @@ export function parseYoudaoJson(raw: unknown, fallbackWord: string): YoudaoData 
   for (const collection of asArray<LooseRecord>(data.collins?.collins_entries)) {
     for (const entry of asArray<LooseRecord>(collection.entries?.entry)) {
       for (const definition of asArray<LooseRecord>(entry.tran_entry)) {
-        const text = cleanDictionaryText(definition.tran);
+        const text = sanitizeDictionaryText(definition.tran);
         if (!text) continue;
-        const match = text.match(/^(.*?)([一-鿿][一-鿿，；、（）()]*)$/u);
+        const chineseStart = text.search(/\p{Script=Han}/u);
         result.definitions.push({
           source: "Collins",
           partOfSpeech: cleanDictionaryText(definition.pos_entry?.pos),
-          definition: (match?.[1] ?? text).trim(),
-          chinese: (match?.[2] ?? "").trim(),
+          definition: cleanDictionaryText(chineseStart >= 0 ? text.slice(0, chineseStart) : text),
+          chinese: cleanDictionaryText(chineseStart >= 0 ? text.slice(chineseStart) : ""),
           examples: asArray<LooseRecord>(definition.exam_sents?.sent).map((example) => ({
             english: cleanDictionaryText(example.eng_sent),
             chinese: cleanDictionaryText(example.chn_sent),
@@ -217,7 +299,8 @@ export function parseYoudaoJson(raw: unknown, fallbackWord: string): YoudaoData 
   result.encyclopediaUrl = typeof data.wikipedia_digest?.source?.url === "string" ? data.wikipedia_digest.source.url : "";
   result.templates = buildTemplates(result.word, result.definitions);
 
-  return isUsefulYoudaoData(result) ? result : null;
+  const normalized = normalizeYoudaoData(result);
+  return isUsefulYoudaoData(normalized) ? normalized : null;
 }
 
 export function parseYoudaoPage(html: string, word: string): YoudaoData | null {
@@ -239,7 +322,8 @@ export function parseYoudaoPage(html: string, word: string): YoudaoData | null {
     const value = cleanDictionaryText(item.querySelector(".wordLine")?.textContent);
     if (name && value) result.forms.push({ name, value });
   }
-  return isUsefulYoudaoData(result) ? result : null;
+  const normalized = normalizeYoudaoData(result);
+  return isUsefulYoudaoData(normalized) ? normalized : null;
 }
 
 export function isUsefulYoudaoData(data: YoudaoData): boolean {
@@ -272,7 +356,7 @@ export function youdaoSentenceVoiceUrl(key: string): string {
 }
 
 function markdownText(value: string): string {
-  return value.replace(/\|/gu, "\\|").replace(/[\r\n]+/gu, " ").trim();
+  return cleanDictionaryText(value).replace(/\|/gu, "\\|").replace(/[\r\n]+/gu, " ").trim();
 }
 
 function yamlString(value: string): string {
@@ -285,6 +369,7 @@ function firstChineseMeaning(data: YoudaoData): string {
 }
 
 export function buildYoudaoWordMarkdown(data: YoudaoData, sourceUrl: string, audio: SavedAudio, date: string): string {
+  data = normalizeYoudaoData(data);
   const word = safeEnglishWord(data.word);
   const chineseAnswer = data.meanings.map((item) => item.chinese).filter(Boolean).join("；") || "请填写准确中文释义。";
   const lines: string[] = [

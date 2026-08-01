@@ -2,6 +2,7 @@ import { Modal, Notice, normalizePath, requestUrl, type App, type RequestUrlResp
 import type { KnowledgeNotebookSettings } from "./settings";
 import {
   buildYoudaoWordMarkdown,
+  normalizeYoudaoData,
   parseYoudaoJson,
   parseYoudaoPage,
   safeEnglishWord,
@@ -91,7 +92,10 @@ export class LanguageService {
 
   private async storeLookup(word: string, result: CachedLookup): Promise<void> {
     const cache = await this.loadCache();
-    cache.entries[word] = { fetchedAt: new Date().toISOString(), result };
+    cache.entries[word] = {
+      fetchedAt: new Date().toISOString(),
+      result: { ...result, data: normalizeYoudaoData(result.data) },
+    };
     await this.ensureCache();
     await this.app.vault.adapter.write(this.cachePath, JSON.stringify(cache));
   }
@@ -101,7 +105,15 @@ export class LanguageService {
     if (!word) throw new Error("请输入英文单词。");
     const cache = await this.loadCache();
     const existing = cache.entries[word];
-    if (existing) return { ...existing.result, cached: true };
+    if (existing) {
+      const data = normalizeYoudaoData(existing.result.data);
+      if (JSON.stringify(data) !== JSON.stringify(existing.result.data)) {
+        existing.result = { ...existing.result, data };
+        await this.ensureCache();
+        await this.app.vault.adapter.write(this.cachePath, JSON.stringify(cache));
+      }
+      return { ...existing.result, data, cached: true };
+    }
 
     const sourceUrl = `https://${YOUDAO_PAGE_DOMAIN}/result?word=${encodeURIComponent(word)}&lang=en`;
     const apiUrl = `https://${this.settings.dictionaryDomain}/jsonapi_s?doctype=json&jsonversion=4&q=${encodeURIComponent(word)}`;

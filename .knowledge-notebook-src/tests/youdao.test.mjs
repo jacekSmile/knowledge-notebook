@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   buildYoudaoWordMarkdown,
   cleanDictionaryText,
+  normalizeYoudaoData,
   parseYoudaoJson,
   safeEnglishWord,
   youdaoSentenceVoiceUrl,
@@ -33,6 +34,76 @@ const fixture = {
   },
   phrs: { phrs: [{ headword: "say hello", translation: "打招呼" }] },
 };
+
+test("normalizes Chinese and English dictionary typography", () => {
+  assert.equal(
+    cleanDictionaryText("v. 与...... 性 交 ; 破坏, 搞糟 ;  ( 表示气愤、 厌恶 ) 见鬼"),
+    "v. 与……性交；破坏，搞糟；（表示气愤、厌恶）见鬼",
+  );
+  assert.equal(
+    cleanDictionaryText("n. 性 交； （用于强调气愤） 混账 (the fuck) ; 性交对象"),
+    "n. 性交；（用于强调气愤）混账（the fuck）；性交对象",
+  );
+  assert.equal(
+    cleanDictionaryText("V-RECIP  To fuck someone means to have sex with them ."),
+    "V-RECIP To fuck someone means to have sex with them.",
+  );
+  assert.equal(cleanDictionaryText("零\u200B宽  空格"), "零宽空格");
+});
+
+test("separates mixed Collins definitions before normalizing them", () => {
+  const data = parseYoudaoJson({
+    collins: {
+      collins_entries: [{
+        entries: {
+          entry: [{
+            tran_entry: [{
+              pos_entry: { pos: "INTERJ" },
+              tran: "Fuck is used to express anger or annoyance. 操 (  用以表达愤怒或厌烦 )",
+            }],
+          }],
+        },
+      }],
+    },
+  }, "fuck");
+  assert.ok(data);
+  assert.equal(data.definitions[0].definition, "Fuck is used to express anger or annoyance.");
+  assert.equal(data.definitions[0].chinese, "操（用以表达愤怒或厌烦）");
+
+  const chineseOnly = parseYoudaoJson({
+    collins: { collins_entries: [{ entries: { entry: [{ tran_entry: [{ tran: "只 有 中 文" }] }] } }] },
+  }, "example");
+  assert.ok(chineseOnly);
+  assert.equal(chineseOnly.definitions[0].definition, "");
+  assert.equal(chineseOnly.definitions[0].chinese, "只有中文");
+});
+
+test("normalizes cached result data without changing URLs", () => {
+  const data = normalizeYoudaoData({
+    word: "Hello",
+    ukPhonetic: " həˈləʊ ",
+    usPhonetic: "",
+    ukVoiceKey: "hello&type=1",
+    usVoiceKey: "",
+    meanings: [{ partOfSpeech: "int. ", chinese: "你 好 , 世 界 !" }],
+    forms: [],
+    exams: [],
+    definitions: [],
+    etymology: [],
+    examples: [],
+    phrases: [],
+    synonyms: [],
+    comparisons: [],
+    webTranslations: [],
+    templates: [],
+    encyclopedia: [],
+    encyclopediaUrl: "https://example.com/a b",
+  });
+  assert.equal(data.word, "hello");
+  assert.equal(data.meanings[0].partOfSpeech, "int.");
+  assert.equal(data.meanings[0].chinese, "你好，世界！");
+  assert.equal(data.encyclopediaUrl, "https://example.com/a b");
+});
 
 test("parses rich Youdao fields and strips injected contamination", () => {
   const data = parseYoudaoJson(fixture, "hello");

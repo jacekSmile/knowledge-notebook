@@ -1,7 +1,7 @@
 {
   "id": "knowledge-notebook-tools",
   "name": "Knowledge Notebook Tools",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "minAppVersion": "1.10.0",
   "description": "Chinese-title note creation, deterministic quizzes, syntax-aware formatting, language tools, and preflight checks.",
   "author": "Knowledge Notebook",
