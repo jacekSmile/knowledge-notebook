@@ -47,8 +47,8 @@ source:
 
 ```kn-quiz
 type: true-false
-question: Replace this with a precise statement.
-answer: true
-hint: Add a hint that does not reveal the answer.
-explanation: Explain why the answer is correct.
+question: TODO
+answer: false
+hint:
+explanation:
 ```

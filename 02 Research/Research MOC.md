@@ -1,19 +1,38 @@
 ---
 aliases:
   - 论文研究地图
+type: moc
+obsidianUIMode: preview
+domain: research
 tags:
   - moc/research
+cssclasses:
+  - readonly
 ---
 
 # Research MOC
 
-- `Papers`：每篇论文一份结构化笔记
-- `Topics`：跨论文的问题、证据与结论
+## Topics
 
 ```dataview
-TABLE status AS "状态", source AS "来源", file.mtime AS "更新"
+TABLE WITHOUT ID file.link AS "主题", aliases[0] AS "中文", file.mtime AS "更新"
+FROM "02 Research/Topics"
+SORT file.mtime DESC
+```
+
+## Papers
+
+```dataview
+TABLE WITHOUT ID file.link AS "论文", aliases[0] AS "中文", year AS "年份", status AS "状态", source AS "来源", file.mtime AS "更新"
 FROM "02 Research/Papers"
 SORT file.mtime DESC
 ```
 
-研究顺序：提出问题 → 记录来源 → 区分原文与自己的判断 → 复现实验 → 跨论文综合 → 输出。
+## Open tasks
+
+```dataview
+TASK
+FROM "02 Research"
+WHERE !completed
+GROUP BY file.link
+```

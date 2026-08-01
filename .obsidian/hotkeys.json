@@ -1,5 +1,6 @@
 {
-  "quickadd:runQuickAdd": [{"modifiers": ["Mod", "Shift"], "key": "N"}],
+  "knowledge-notebook-tools:create-note-from-chinese-title": [{"modifiers": ["Mod", "Shift"], "key": "N"}],
+  "quickadd:runQuickAdd": [{"modifiers": ["Mod", "Shift"], "key": "Q"}],
   "daily-notes": [{"modifiers": ["Mod", "Shift"], "key": "D"}],
   "quickadd:choice:kn-capture": [{"modifiers": ["Mod", "Shift"], "key": "A"}],
   "obsidian-spaced-repetition:srs-review-flashcards": [{"modifiers": ["Mod", "Shift"], "key": "R"}],

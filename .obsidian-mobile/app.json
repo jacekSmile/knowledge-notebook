@@ -30,6 +30,7 @@
   "mobilePullAction": "switcher:open",
   "mobileToolbarCommands": [
     "obsidian-spaced-repetition:srs-review-flashcards",
+    "knowledge-notebook-tools:create-note-from-chinese-title",
     "knowledge-notebook-tools:lookup-word",
     "quickadd:runQuickAdd",
     "markdown:toggle-preview",

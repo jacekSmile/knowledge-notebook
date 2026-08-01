@@ -150,9 +150,10 @@ export function protectedRanges(text: string): Array<[number, number]> {
   return mergeRanges(ranges);
 }
 
-function normalizePlainText(text: string): string {
+function normalizePlainText(text: string, atDocumentEnd: boolean): string {
   let result = text;
-  result = result.replace(/[ \t]+(?=\r?$)/gmu, "");
+  result = result.replace(/[ \t]+(?=\r?\n)/gu, "");
+  if (atDocumentEnd) result = result.replace(/[ \t]+$/u, "");
   result = result.replace(new RegExp(`(${HAN})([${LATIN_NUMBER}])`, "gu"), "$1 $2");
   result = result.replace(new RegExp(`([${LATIN_NUMBER}])(${HAN})`, "gu"), "$1 $2");
   result = result.replace(/ {2,}/gu, " ");
@@ -190,7 +191,7 @@ export function formatMarkdown(text: string): FormatResult {
   for (const [from, to] of [...ranges, [text.length, text.length] as [number, number]]) {
     if (from > cursor) {
       const source = text.slice(cursor, from);
-      const edit = minimalEdit(source, normalizePlainText(source), cursor);
+      const edit = minimalEdit(source, normalizePlainText(source, from === text.length), cursor);
       if (edit) edits.push(edit);
     }
     cursor = Math.max(cursor, to);

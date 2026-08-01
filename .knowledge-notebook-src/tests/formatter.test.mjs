@@ -22,6 +22,13 @@ test("editor edits reproduce output when spacing and final newlines both change"
   assert.equal(applyTextEdits(input, result.edits), result.text);
 });
 
+test("keeps the structural space before protected inline syntax", () => {
+  const input = "- `00:00`\nRead [the source](https://example.com) now.\n";
+  const result = formatMarkdown(input);
+  assert.equal(result.text, input);
+  assert.equal(result.edits.length, 0);
+});
+
 test("protects fenced code, YAML, tables, wiki links, cards, math and Templater", () => {
   const blocks = [
     "---\nkey: 中文ABC\n---",

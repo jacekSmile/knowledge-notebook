@@ -1,25 +1,46 @@
 ---
 aliases:
   - 编程知识地图
+type: moc
+obsidianUIMode: preview
+domain: programming
 tags:
   - moc/programming
+cssclasses:
+  - readonly
 ---
 
 # Programming MOC
 
-## Entrances
-
-- `Concepts`：可独立解释的编程概念
-- `Languages`：语言语法、运行时和标准库
-- `Tools`：Git、编辑器、调试器和工程工具
-- `Snippets`：已验证、可复用的小段代码
-
-## Active notes
+## Concepts
 
 ```dataview
-LIST FROM "01 Programming" WHERE file.name != "Programming MOC" SORT file.mtime DESC
+TABLE WITHOUT ID file.link AS "概念", aliases[0] AS "中文", status AS "状态", file.mtime AS "更新"
+FROM "01 Programming/Concepts"
+SORT file.mtime DESC
 ```
 
-## Workflow
+## Languages
 
-概念理解 → 最小实验 → 失败边界 → 自测题 → 项目验证 → 博客输出。
+```dataview
+TABLE WITHOUT ID file.link AS "笔记", aliases[0] AS "中文", file.mtime AS "更新"
+FROM "01 Programming/Languages"
+SORT file.mtime DESC
+```
+
+## Tools
+
+```dataview
+TABLE WITHOUT ID file.link AS "笔记", aliases[0] AS "中文", source AS "来源", file.mtime AS "更新"
+FROM "01 Programming/Tools"
+SORT file.mtime DESC
+```
+
+## Snippets
+
+```dataview
+TABLE WITHOUT ID file.link AS "代码片段", aliases[0] AS "中文", file.mtime AS "更新"
+FROM "01 Programming/Snippets"
+SORT file.mtime DESC
+LIMIT 30
+```

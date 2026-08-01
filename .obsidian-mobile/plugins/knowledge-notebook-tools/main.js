@@ -23,7 +23,7 @@ __export(main_exports, {
   default: () => KnowledgeNotebookTools
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian5 = require("obsidian");
+var import_obsidian6 = require("obsidian");
 
 // node_modules/@lezer/common/dist/index.js
 var DefaultBufferLength = 1024;
@@ -4332,9 +4332,10 @@ function protectedRanges(text) {
   ranges.push(...lineRanges(text), ...inlineRanges(text), ...cardRanges(text));
   return mergeRanges(ranges);
 }
-function normalizePlainText(text) {
+function normalizePlainText(text, atDocumentEnd) {
   let result = text;
-  result = result.replace(/[ \t]+(?=\r?$)/gmu, "");
+  result = result.replace(/[ \t]+(?=\r?\n)/gu, "");
+  if (atDocumentEnd) result = result.replace(/[ \t]+$/u, "");
   result = result.replace(new RegExp(`(${HAN})([${LATIN_NUMBER}])`, "gu"), "$1 $2");
   result = result.replace(new RegExp(`([${LATIN_NUMBER}])(${HAN})`, "gu"), "$1 $2");
   result = result.replace(/ {2,}/gu, " ");
@@ -4363,7 +4364,7 @@ function formatMarkdown(text) {
   for (const [from, to] of [...ranges, [text.length, text.length]]) {
     if (from > cursor) {
       const source = text.slice(cursor, from);
-      const edit = minimalEdit(source, normalizePlainText(source), cursor);
+      const edit = minimalEdit(source, normalizePlainText(source, from === text.length), cursor);
       if (edit) edits.push(edit);
     }
     cursor = Math.max(cursor, to);
@@ -4455,12 +4456,15 @@ var LanguageService = class {
     const cleaned = text.trim();
     if (!cleaned) throw new Error("\u6CA1\u6709\u53EF\u7FFB\u8BD1\u7684\u6587\u5B57\u3002");
     if (cleaned.length > 1e3) throw new Error("\u4E00\u6B21\u6700\u591A\u7FFB\u8BD1 1000 \u4E2A\u5B57\u7B26\u3002");
+    if (!["auto", "zh-CN", "en"].includes(from) || !["zh-CN", "en"].includes(to)) throw new Error("\u5F53\u524D\u53EA\u5141\u8BB8\u4E2D\u82F1\u6587\u4E92\u8BD1\u3002");
     const url = `https://${this.settings.translationDomain}/get?q=${encodeURIComponent(cleaned)}&langpair=${encodeURIComponent(`${from}|${to}`)}`;
     assertDomain(url, this.settings.translationDomain);
     const response = await (0, import_obsidian.requestUrl)({ url, method: "GET", throw: false });
     const translated = response.json?.responseData?.translatedText;
-    if (response.status !== 200 || !translated) throw new Error(`\u7FFB\u8BD1\u5931\u8D25\uFF08HTTP ${response.status}\uFF09\u3002`);
-    return { text: translated, source: url };
+    if (response.status !== 200 || !translated || /MYMEMORY WARNING/iu.test(translated)) throw new Error(`\u7FFB\u8BD1\u5931\u8D25\uFF08HTTP ${response.status}\uFF09\u3002`);
+    const decoder = document.createElement("textarea");
+    decoder.innerHTML = translated;
+    return { text: decoder.value, source: url };
   }
   async playAudio(entry) {
     const audio = entry.phonetics?.find((item) => item.audio)?.audio;
@@ -4587,6 +4591,134 @@ var WordLookupModal = class extends import_obsidian.Modal {
   }
 };
 
+// plugin/src/note-creator.ts
+var import_obsidian2 = require("obsidian");
+
+// plugin/src/note-core.ts
+var NOTE_BLUEPRINTS = [
+  { id: "inbox", label: "Inbox \u5FEB\u901F\u8BB0\u5F55", folder: "00 Inbox", template: "06 Templates/Inbox Template.md" },
+  { id: "concept", label: "\u7F16\u7A0B\u6982\u5FF5", folder: "01 Programming/Concepts", template: "06 Templates/Concept Template.md" },
+  { id: "paper", label: "\u8BBA\u6587\u7814\u7A76", folder: "02 Research/Papers", template: "06 Templates/Paper Template.md" },
+  { id: "english", label: "\u82F1\u8BED\u5B66\u4E60", folder: "03 English/Notes", template: "06 Templates/English Learning Template.md" },
+  { id: "word", label: "\u82F1\u8BED\u5355\u8BCD", folder: "03 English/Vocabulary", template: "06 Templates/Word Card Template.md" },
+  { id: "project", label: "\u9879\u76EE\u5B9E\u8DF5", folder: "04 Projects", template: "06 Templates/Project Template.md" },
+  { id: "book", label: "\u4E66\u7C4D\u7B14\u8BB0", folder: "05 Reference/Books", template: "06 Templates/Book Template.md" },
+  { id: "documentation", label: "\u6280\u672F\u6587\u6863", folder: "05 Reference/Docs", template: "06 Templates/Documentation Template.md" },
+  { id: "repository", label: "\u4EE3\u7801\u4ED3\u5E93\u9605\u8BFB", folder: "01 Programming/Tools", template: "06 Templates/Repo Reading Template.md" },
+  { id: "article", label: "\u6280\u672F\u6587\u7AE0", folder: "05 Reference/Docs", template: "06 Templates/Technical Article Template.md" },
+  { id: "video", label: "\u89C6\u9891\u5B66\u4E60", folder: "05 Reference", template: "06 Templates/Video Note Template.md" },
+  { id: "blog", label: "\u535A\u5BA2\u8349\u7A3F", folder: "11 Blog/Drafts", template: "06 Templates/Blog Post Template.md" }
+];
+var WINDOWS_RESERVED = /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$/iu;
+function normalizeEnglishFileName(input) {
+  let value = input.normalize("NFKD").replace(/[\u0300-\u036f]/gu, "").replace(/&(?:amp|quot|apos|lt|gt);/giu, "-").toLocaleLowerCase().replace(/['’]/gu, "").replace(/[^a-z0-9]+/gu, "-").replace(/-{2,}/gu, "-").replace(/^-|-$/gu, "").slice(0, 96).replace(/-$/gu, "");
+  if (WINDOWS_RESERVED.test(value)) value = `note-${value}`;
+  return value;
+}
+function yamlString(value) {
+  return JSON.stringify(value.normalize("NFC").trim());
+}
+function applyNoteTemplate(template, fileTitle, chineseAlias, now = /* @__PURE__ */ new Date()) {
+  const date = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
+  const chineseDate = `${now.getFullYear()}\u5E74${String(now.getMonth() + 1).padStart(2, "0")}\u6708${String(now.getDate()).padStart(2, "0")}\u65E5`;
+  let output = template.split('<% tp.date.now("YYYY-MM-DD") %>').join(date).split('<% tp.date.now("YYYY\u5E74MM\u6708DD\u65E5") %>').join(chineseDate).split("<% tp.file.title %>").join(fileTitle);
+  output = output.replace(/^aliases:\s*\n(?:[ \t]+-\s*\n)?/mu, `aliases:
+  - ${yamlString(chineseAlias)}
+`);
+  return output.replace(/\r\n?/gu, "\n").replace(/\n*$/u, "\n");
+}
+
+// plugin/src/note-creator.ts
+var ChineseTitleNoteModal = class extends import_obsidian2.Modal {
+  constructor(app, language) {
+    super(app);
+    this.language = language;
+  }
+  onOpen() {
+    this.contentEl.empty();
+    this.contentEl.addClass("kn-note-creator");
+    this.contentEl.createEl("h2", { text: "\u4E2D\u6587\u6807\u9898\u521B\u5EFA\u7B14\u8BB0" });
+    const form = this.contentEl.createDiv({ cls: "kn-note-creator__form" });
+    form.createEl("label", { text: "\u7B14\u8BB0\u7C7B\u578B", attr: { for: "kn-note-type" } });
+    const type = form.createEl("select", { attr: { id: "kn-note-type" } });
+    for (const blueprint of NOTE_BLUEPRINTS) type.createEl("option", { text: `${blueprint.label} \xB7 ${blueprint.folder}`, value: blueprint.id });
+    form.createEl("label", { text: "\u5B8C\u6574\u4E2D\u6587\u6807\u9898", attr: { for: "kn-note-chinese" } });
+    const chinese = form.createEl("input", { type: "text", attr: { id: "kn-note-chinese", autocomplete: "off", placeholder: "\u4F8B\u5982\uFF1APython \u5BF9\u8C61\u6A21\u578B" } });
+    form.createEl("label", { text: "\u82F1\u6587\u6587\u4EF6\u540D\u9884\u89C8\uFF08\u53EF\u4FEE\u6539\uFF09", attr: { for: "kn-note-english" } });
+    const english = form.createEl("input", { type: "text", attr: { id: "kn-note-english", autocomplete: "off", spellcheck: "false", placeholder: "python-object-model" } });
+    const destination = form.createEl("p", { cls: "kn-note-creator__destination" });
+    const status = form.createEl("p", { cls: "kn-note-creator__status", attr: { "aria-live": "polite" } });
+    const actions = form.createDiv({ cls: "kn-quiz__actions" });
+    const translate = actions.createEl("button", { text: "\u7FFB\u8BD1\u5E76\u751F\u6210\u6587\u4EF6\u540D" });
+    const create = actions.createEl("button", { text: "\u786E\u8BA4\u521B\u5EFA", cls: "mod-cta" });
+    actions.createEl("button", { text: "\u53D6\u6D88" }).addEventListener("click", () => this.close());
+    const selectedBlueprint = () => NOTE_BLUEPRINTS.find((item) => item.id === type.value) ?? NOTE_BLUEPRINTS[0];
+    const updateDestination = () => {
+      const filename = normalizeEnglishFileName(english.value) || "\u2026";
+      destination.setText(`\u76EE\u6807\uFF1A${selectedBlueprint().folder}/${filename}.md`);
+    };
+    const generate = async () => {
+      const source = chinese.value.normalize("NFC").trim();
+      if (!source) throw new Error("\u8BF7\u5148\u8F93\u5165\u5B8C\u6574\u4E2D\u6587\u6807\u9898\u3002");
+      status.setText("\u6B63\u5728\u7FFB\u8BD1\uFF1B\u5C1A\u672A\u521B\u5EFA\u6587\u4EF6\u2026\u2026");
+      const translated = await this.language.translate(source, "zh-CN", "en");
+      const filename = normalizeEnglishFileName(translated.text);
+      if (!filename) throw new Error("\u7FFB\u8BD1\u7ED3\u679C\u65E0\u6CD5\u751F\u6210\u5B89\u5168\u82F1\u6587\u6587\u4EF6\u540D\uFF0C\u8BF7\u624B\u5DE5\u586B\u5199\u82F1\u6587\u9884\u89C8\u3002");
+      english.value = filename;
+      updateDestination();
+      status.setText("\u82F1\u6587\u6587\u4EF6\u540D\u5DF2\u751F\u6210\u3002\u786E\u8BA4\u65E0\u8BEF\u540E\u70B9\u51FB\u201C\u786E\u8BA4\u521B\u5EFA\u201D\u3002");
+      return filename;
+    };
+    translate.addEventListener("click", async () => {
+      translate.disabled = true;
+      try {
+        await generate();
+      } catch (error) {
+        status.setText(error instanceof Error ? error.message : String(error));
+      } finally {
+        translate.disabled = false;
+      }
+    });
+    create.addEventListener("click", async () => {
+      create.disabled = true;
+      try {
+        const alias = chinese.value.normalize("NFC").trim();
+        if (!alias) throw new Error("\u4E2D\u6587 alias \u4E0D\u80FD\u4E3A\u7A7A\u3002");
+        if (!english.value.trim()) {
+          await generate();
+          return;
+        }
+        const filename = normalizeEnglishFileName(english.value);
+        if (!filename) throw new Error("\u82F1\u6587\u6587\u4EF6\u540D\u65E0\u6548\uFF1B\u5FC5\u987B\u81F3\u5C11\u5305\u542B\u4E00\u4E2A\u82F1\u6587\u5B57\u6BCD\u6216\u6570\u5B57\u3002");
+        english.value = filename;
+        const blueprint = selectedBlueprint();
+        const path = (0, import_obsidian2.normalizePath)(`${blueprint.folder}/${filename}.md`);
+        const collision = this.app.vault.getFiles().find((file2) => file2.path.toLocaleLowerCase() === path.toLocaleLowerCase());
+        if (collision) throw new Error(`\u6587\u4EF6\u5DF2\u5B58\u5728\uFF1A${collision.path}`);
+        const templateFile = this.app.vault.getAbstractFileByPath(blueprint.template);
+        if (!(templateFile instanceof import_obsidian2.TFile)) throw new Error(`\u6A21\u677F\u4E0D\u5B58\u5728\uFF1A${blueprint.template}`);
+        const template = await this.app.vault.cachedRead(templateFile);
+        const file = await this.app.vault.create(path, applyNoteTemplate(template, filename, alias));
+        await this.app.workspace.getLeaf(true).openFile(file);
+        new import_obsidian2.Notice(`\u5DF2\u521B\u5EFA\uFF1A${path}
+\u4E2D\u6587 alias\uFF1A${alias}`, 7e3);
+        this.close();
+      } catch (error) {
+        status.setText(error instanceof Error ? error.message : String(error));
+      } finally {
+        create.disabled = false;
+      }
+    });
+    type.addEventListener("change", updateDestination);
+    english.addEventListener("input", updateDestination);
+    chinese.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") void generate().catch((error) => status.setText(error instanceof Error ? error.message : String(error)));
+    });
+    updateDestination();
+    chinese.focus();
+  }
+};
+
 // plugin/src/preflight.ts
 var credentialPatterns = [
   /-----BEGIN (?:OPENSSH|RSA|EC|DSA) PRIVATE KEY-----/u,
@@ -4609,7 +4741,7 @@ async function runPreflight(app, files) {
 }
 
 // plugin/src/quiz.ts
-var import_obsidian2 = require("obsidian");
+var import_obsidian3 = require("obsidian");
 
 // plugin/src/quiz-core.ts
 function normalize(value, definition) {
@@ -4634,7 +4766,7 @@ function evaluateQuiz(definition, response, usedHint = false, revealed = false) 
 
 // plugin/src/quiz.ts
 function parseQuiz(source) {
-  const parsed = (0, import_obsidian2.parseYaml)(source);
+  const parsed = (0, import_obsidian3.parseYaml)(source);
   if (!parsed || !["true-false", "single", "multiple", "text"].includes(String(parsed.type))) {
     throw new Error("type \u5FC5\u987B\u662F true-false\u3001single\u3001multiple \u6216 text\u3002 ");
   }
@@ -4649,7 +4781,7 @@ function parseQuiz(source) {
   if (definition.type !== "multiple" && definition.answer === void 0) throw new Error("\u9898\u76EE\u5FC5\u987B\u63D0\u4F9B answer\u3002");
   return definition;
 }
-var QuizRenderChild = class extends import_obsidian2.MarkdownRenderChild {
+var QuizRenderChild = class extends import_obsidian3.MarkdownRenderChild {
   constructor(container, definition) {
     super(container);
     this.definition = definition;
@@ -4705,7 +4837,7 @@ var QuizRenderChild = class extends import_obsidian2.MarkdownRenderChild {
     });
     hint.addEventListener("click", () => {
       usedHint = true;
-      new import_obsidian2.Notice(this.definition.hint || "\u672C\u9898\u6CA1\u6709\u989D\u5916\u63D0\u793A\u3002", 5e3);
+      new import_obsidian3.Notice(this.definition.hint || "\u672C\u9898\u6CA1\u6709\u989D\u5916\u63D0\u793A\u3002", 5e3);
     });
     reveal.addEventListener("click", () => {
       revealed = true;
@@ -4715,12 +4847,12 @@ var QuizRenderChild = class extends import_obsidian2.MarkdownRenderChild {
 };
 
 // plugin/src/recovery.ts
-var import_obsidian3 = require("obsidian");
+var import_obsidian4 = require("obsidian");
 var RecoveryStore = class {
   constructor(app) {
     this.app = app;
-    this.root = (0, import_obsidian3.normalizePath)(`${app.vault.configDir}/plugins/knowledge-notebook-tools/recovery`);
-    this.indexPath = (0, import_obsidian3.normalizePath)(`${this.root}/index.json`);
+    this.root = (0, import_obsidian4.normalizePath)(`${app.vault.configDir}/plugins/knowledge-notebook-tools/recovery`);
+    this.indexPath = (0, import_obsidian4.normalizePath)(`${this.root}/index.json`);
   }
   async ensure() {
     if (!await this.app.vault.adapter.exists(this.root)) await this.app.vault.adapter.mkdir(this.root);
@@ -4736,7 +4868,7 @@ var RecoveryStore = class {
     await this.ensure();
     const timestamp = Date.now();
     const safe = file.path.replace(/[^A-Za-z0-9._-]/gu, "_").slice(-120);
-    const snapshot = (0, import_obsidian3.normalizePath)(`${this.root}/${timestamp}-${safe}.md`);
+    const snapshot = (0, import_obsidian4.normalizePath)(`${this.root}/${timestamp}-${safe}.md`);
     await this.app.vault.adapter.write(snapshot, content2);
     const index = await this.loadIndex();
     index.push({ path: file.path, file: snapshot, timestamp, bytes: new TextEncoder().encode(content2).length });
@@ -4773,7 +4905,7 @@ var RecoveryStore = class {
 };
 
 // plugin/src/settings.ts
-var import_obsidian4 = require("obsidian");
+var import_obsidian5 = require("obsidian");
 var DEFAULT_SETTINGS = {
   formatOnIdle: true,
   idleDelayMs: 1e3,
@@ -4781,7 +4913,7 @@ var DEFAULT_SETTINGS = {
   translationDomain: "api.mymemory.translated.net",
   offlineDictionaryDomain: "raw.githubusercontent.com"
 };
-var KnowledgeNotebookSettingTab = class extends import_obsidian4.PluginSettingTab {
+var KnowledgeNotebookSettingTab = class extends import_obsidian5.PluginSettingTab {
   constructor(app, plugin, settings, actions) {
     super(app, plugin);
     this.settings = settings;
@@ -4791,13 +4923,13 @@ var KnowledgeNotebookSettingTab = class extends import_obsidian4.PluginSettingTa
     this.containerEl.empty();
     this.containerEl.createEl("h2", { text: "Knowledge Notebook Tools" });
     this.containerEl.createEl("p", {
-      text: "\u89C4\u5219\u7248\u672C 1.0.0\u3002\u8054\u7F51\u529F\u80FD\u53EA\u4F1A\u5728\u4F60\u70B9\u51FB\u67E5\u8BCD\u3001\u7FFB\u8BD1\u3001\u64AD\u653E\u97F3\u9891\u6216\u4E0B\u8F7D\u79BB\u7EBF\u8BCD\u5178\u540E\u6267\u884C\u3002"
+      text: "\u89C4\u5219\u7248\u672C 1.1.0\u3002\u8054\u7F51\u529F\u80FD\u53EA\u4F1A\u5728\u4F60\u70B9\u51FB\u6807\u9898\u7FFB\u8BD1\u3001\u67E5\u8BCD\u3001\u7FFB\u8BD1\u3001\u64AD\u653E\u97F3\u9891\u6216\u4E0B\u8F7D\u79BB\u7EBF\u8BCD\u5178\u540E\u6267\u884C\u3002"
     });
-    new import_obsidian4.Setting(this.containerEl).setName("\u505C\u6B62\u8F93\u5165\u540E\u81EA\u52A8\u683C\u5F0F\u5316").setDesc("\u53EA\u5904\u7406\u666E\u901A Markdown \u6587\u672C\u7684\u786E\u5B9A\u6027\u5C0F\u4FEE\u590D\uFF1B\u4FDD\u62A4 YAML\u3001\u4EE3\u7801\u3001\u94FE\u63A5\u3001\u5361\u7247\u548C SR \u6CE8\u91CA\u3002").addToggle((toggle) => toggle.setValue(this.settings.formatOnIdle).onChange(async (value) => {
+    new import_obsidian5.Setting(this.containerEl).setName("\u505C\u6B62\u8F93\u5165\u540E\u81EA\u52A8\u683C\u5F0F\u5316").setDesc("\u53EA\u5904\u7406\u666E\u901A Markdown \u6587\u672C\u7684\u786E\u5B9A\u6027\u5C0F\u4FEE\u590D\uFF1B\u4FDD\u62A4 YAML\u3001\u4EE3\u7801\u3001\u94FE\u63A5\u3001\u5361\u7247\u548C SR \u6CE8\u91CA\u3002").addToggle((toggle) => toggle.setValue(this.settings.formatOnIdle).onChange(async (value) => {
       this.settings.formatOnIdle = value;
       await this.actions.save();
     }));
-    new import_obsidian4.Setting(this.containerEl).setName("\u53BB\u6296\u5EF6\u8FDF\uFF08\u6BEB\u79D2\uFF09").setDesc("\u63A8\u8350 1000\uFF1B\u6709\u6548\u8303\u56F4 500\u20135000\u3002").addText((text) => text.setValue(String(this.settings.idleDelayMs)).onChange(async (value) => {
+    new import_obsidian5.Setting(this.containerEl).setName("\u53BB\u6296\u5EF6\u8FDF\uFF08\u6BEB\u79D2\uFF09").setDesc("\u63A8\u8350 1000\uFF1B\u6709\u6548\u8303\u56F4 500\u20135000\u3002").addText((text) => text.setValue(String(this.settings.idleDelayMs)).onChange(async (value) => {
       const parsed = Number.parseInt(value, 10);
       if (Number.isFinite(parsed)) this.settings.idleDelayMs = Math.max(500, Math.min(5e3, parsed));
       await this.actions.save();
@@ -4807,60 +4939,75 @@ var KnowledgeNotebookSettingTab = class extends import_obsidian4.PluginSettingTa
       ["\u7FFB\u8BD1\u8BB8\u53EF\u57DF\u540D", "\u9ED8\u8BA4 MyMemory \u516C\u5171\u63A5\u53E3\uFF1B\u53EA\u53D1\u9001\u4F60\u4E3B\u52A8\u63D0\u4EA4\u7684\u6587\u5B57\u3002", "translationDomain"],
       ["\u79BB\u7EBF\u8BCD\u5178\u8BB8\u53EF\u57DF\u540D", "\u9ED8\u8BA4 GitHub raw\uFF0C\u7528\u4E8E\u4E0B\u8F7D Webster 1913 \u516C\u7248\u8BCD\u5178\u3002", "offlineDictionaryDomain"]
     ]) {
-      new import_obsidian4.Setting(this.containerEl).setName(name2).setDesc(description).addText(
+      new import_obsidian5.Setting(this.containerEl).setName(name2).setDesc(description).addText(
         (text) => text.setValue(this.settings[key]).onChange(async (value) => {
           this.settings[key] = value.trim().toLowerCase();
           await this.actions.save();
         })
       );
     }
-    new import_obsidian4.Setting(this.containerEl).setName("\u4E0B\u8F7D\u79BB\u7EBF Webster 1913 \u8BCD\u5178").setDesc("\u4EC5\u5F53\u524D\u8BBE\u5907\u4FDD\u5B58\uFF0C\u4E0D\u8FDB\u5165 Vault \u6216 Git\uFF1B\u6587\u4EF6\u8F83\u5927\u3002\u70B9\u51FB\u624D\u8054\u7F51\u3002").addButton((button) => button.setButtonText("\u4E0B\u8F7D").onClick(async () => {
+    new import_obsidian5.Setting(this.containerEl).setName("\u4E0B\u8F7D\u79BB\u7EBF Webster 1913 \u8BCD\u5178").setDesc("\u4EC5\u5F53\u524D\u8BBE\u5907\u4FDD\u5B58\uFF0C\u4E0D\u8FDB\u5165 Vault \u6216 Git\uFF1B\u6587\u4EF6\u8F83\u5927\u3002\u70B9\u51FB\u624D\u8054\u7F51\u3002").addButton((button) => button.setButtonText("\u4E0B\u8F7D").onClick(async () => {
       button.setDisabled(true);
       try {
         await this.actions.downloadOfflineDictionary();
-        new import_obsidian4.Notice("\u79BB\u7EBF\u8BCD\u5178\u4E0B\u8F7D\u5B8C\u6210\u3002", 6e3);
+        new import_obsidian5.Notice("\u79BB\u7EBF\u8BCD\u5178\u4E0B\u8F7D\u5B8C\u6210\u3002", 6e3);
       } catch (error) {
-        new import_obsidian4.Notice(`\u4E0B\u8F7D\u5931\u8D25\uFF1A${error instanceof Error ? error.message : String(error)}`, 8e3);
+        new import_obsidian5.Notice(`\u4E0B\u8F7D\u5931\u8D25\uFF1A${error instanceof Error ? error.message : String(error)}`, 8e3);
       } finally {
         button.setDisabled(false);
       }
     }));
-    new import_obsidian4.Setting(this.containerEl).setName("\u6E05\u7A7A\u8BBE\u5907\u7F13\u5B58").setDesc("\u6E05\u9664\u67E5\u8BCD\u3001\u97F3\u9891\u548C\u79BB\u7EBF\u8BCD\u5178\u7F13\u5B58\uFF1B\u4E0D\u4F1A\u5220\u9664\u4EFB\u4F55 Markdown \u7B14\u8BB0\u3002").addButton((button) => button.setWarning().setButtonText("\u6E05\u7A7A\u7F13\u5B58").onClick(async () => {
+    new import_obsidian5.Setting(this.containerEl).setName("\u6E05\u7A7A\u8BBE\u5907\u7F13\u5B58").setDesc("\u6E05\u9664\u67E5\u8BCD\u3001\u97F3\u9891\u548C\u79BB\u7EBF\u8BCD\u5178\u7F13\u5B58\uFF1B\u4E0D\u4F1A\u5220\u9664\u4EFB\u4F55 Markdown \u7B14\u8BB0\u3002").addButton((button) => button.setWarning().setButtonText("\u6E05\u7A7A\u7F13\u5B58").onClick(async () => {
       await this.actions.clearDeviceCache();
-      new import_obsidian4.Notice("\u8BBE\u5907\u7F13\u5B58\u5DF2\u6E05\u7A7A\u3002", 5e3);
+      new import_obsidian5.Notice("\u8BBE\u5907\u7F13\u5B58\u5DF2\u6E05\u7A7A\u3002", 5e3);
     }));
   }
 };
 
 // plugin/src/main.ts
-var TranslationModal = class extends import_obsidian5.Modal {
-  constructor(app, service, source) {
+var TranslationModal = class extends import_obsidian6.Modal {
+  constructor(app, service, source, accept) {
     super(app);
     this.service = service;
     this.source = source;
+    this.accept = accept;
   }
   onOpen() {
     this.contentEl.empty();
     this.contentEl.createEl("h2", { text: "\u624B\u52A8\u7FFB\u8BD1" });
     this.contentEl.createEl("p", { text: "\u53EA\u6709\u70B9\u51FB\u201C\u5F00\u59CB\u7FFB\u8BD1\u201D\u540E\uFF0C\u6240\u9009\u6587\u5B57\u624D\u4F1A\u53D1\u9001\u5230\u8BB8\u53EF\u57DF\u540D\u3002" });
+    const target = this.contentEl.createEl("select", { attr: { "aria-label": "\u76EE\u6807\u8BED\u8A00" } });
+    target.createEl("option", { text: "\u7FFB\u8BD1\u4E3A\u82F1\u6587", attr: { value: "en" } });
+    target.createEl("option", { text: "\u7FFB\u8BD1\u4E3A\u4E2D\u6587", attr: { value: "zh-CN" } });
+    target.value = /\p{Script=Han}/u.test(this.source) ? "en" : "zh-CN";
     const output = this.contentEl.createEl("textarea", { attr: { rows: "8", readonly: "true", "aria-label": "\u7FFB\u8BD1\u7ED3\u679C" } });
     const actions = this.contentEl.createDiv({ cls: "kn-quiz__actions" });
+    let translated = "";
     actions.createEl("button", { text: "\u5F00\u59CB\u7FFB\u8BD1" }).addEventListener("click", async () => {
       output.value = "\u6B63\u5728\u7FFB\u8BD1\u2026\u2026";
       try {
-        output.value = (await this.service.translate(this.source)).text;
+        translated = (await this.service.translate(this.source, "auto", target.value)).text;
+        output.value = translated;
       } catch (error) {
         output.value = error instanceof Error ? error.message : String(error);
       }
     });
+    if (this.accept) actions.createEl("button", { text: "\u4F7F\u7528\u7ED3\u679C", cls: "mod-cta" }).addEventListener("click", () => {
+      if (!translated) {
+        new import_obsidian6.Notice("\u8BF7\u5148\u5B8C\u6210\u7FFB\u8BD1\u3002", 3e3);
+        return;
+      }
+      this.accept?.(translated);
+      this.close();
+    });
     actions.createEl("button", { text: "\u590D\u5236\u7ED3\u679C" }).addEventListener("click", async () => {
-      if (!output.value) return;
-      await navigator.clipboard.writeText(output.value);
-      new import_obsidian5.Notice("\u7FFB\u8BD1\u7ED3\u679C\u5DF2\u590D\u5236\u3002", 3e3);
+      if (!translated) return;
+      await navigator.clipboard.writeText(translated);
+      new import_obsidian6.Notice("\u7FFB\u8BD1\u7ED3\u679C\u5DF2\u590D\u5236\u3002", 3e3);
     });
   }
 };
-var KnowledgeNotebookTools = class extends import_obsidian5.Plugin {
+var KnowledgeNotebookTools = class extends import_obsidian6.Plugin {
   constructor() {
     super(...arguments);
     this.settings = { ...DEFAULT_SETTINGS };
@@ -4873,6 +5020,7 @@ var KnowledgeNotebookTools = class extends import_obsidian5.Plugin {
     this.language = new LanguageService(this.app, this.settings);
     this.recovery = new RecoveryStore(this.app);
     this.status = this.addStatusBarItem();
+    this.status.addClass("current-line-note-count-status");
     this.status.setText("KN\uFF1A\u51C6\u5907\u5C31\u7EEA");
     this.addSettingTab(new KnowledgeNotebookSettingTab(this.app, this, this.settings, {
       save: async () => this.saveData(this.settings),
@@ -4892,12 +5040,19 @@ var KnowledgeNotebookTools = class extends import_obsidian5.Plugin {
       details.createEl("div", { text: source.trim() });
     });
     this.addCommand({ id: "format-current-note", name: "\u683C\u5F0F\u5316\u5F53\u524D\u7B14\u8BB0", editorCallback: (editor, view) => void this.formatEditor(editor, view.file) });
+    this.addCommand({ id: "create-note-from-chinese-title", name: "\u4E2D\u6587\u6807\u9898\u521B\u5EFA\u7B14\u8BB0", callback: () => new ChineseTitleNoteModal(this.app, this.language).open() });
     this.addCommand({ id: "run-preflight", name: "\u8FD0\u884C\u5B89\u5168\u9884\u68C0", callback: () => void this.preflight() });
     this.addCommand({ id: "lookup-word", name: "\u82F1\u6587\u67E5\u8BCD", editorCallback: (editor) => new WordLookupModal(this.app, this.language, editor.getSelection()).open() });
     this.addCommand({ id: "translate-selection", name: "\u7FFB\u8BD1\u6240\u9009\u6587\u5B57", editorCheckCallback: (checking, editor) => {
       const selection = editor.getSelection().trim();
       if (!selection) return false;
-      if (!checking) new TranslationModal(this.app, this.language, selection).open();
+      if (!checking) new TranslationModal(this.app, this.language, selection, (translated) => editor.replaceSelection(translated)).open();
+      return true;
+    } });
+    this.addCommand({ id: "translate-focused-input", name: "\u7FFB\u8BD1\u5F53\u524D\u8F93\u5165\u6846", checkCallback: (checking) => {
+      const input = this.focusedTextInput();
+      if (!input) return false;
+      if (!checking) this.openInputTranslation(input);
       return true;
     } });
     this.addCommand({ id: "restore-latest-format-snapshot", name: "\u6062\u590D\u5F53\u524D\u7B14\u8BB0\u7684\u6700\u8FD1\u683C\u5F0F\u5316\u5FEB\u7167", checkCallback: (checking) => {
@@ -4911,17 +5066,25 @@ var KnowledgeNotebookTools = class extends import_obsidian5.Plugin {
       this.schedule(info.file.path, () => void this.formatEditor(editor, info.file));
     }));
     this.registerEvent(this.app.workspace.on("active-leaf-change", (leaf) => {
-      const view = leaf?.view instanceof import_obsidian5.MarkdownView ? leaf.view : null;
+      const view = leaf?.view instanceof import_obsidian6.MarkdownView ? leaf.view : null;
       if (view?.file) this.schedule(view.file.path, () => void this.formatEditor(view.editor, view.file));
     }));
     this.registerEvent(this.app.vault.on("create", (file) => {
-      if (file instanceof import_obsidian5.TFile && file.extension === "md") this.schedule(file.path, () => void this.formatFile(file));
+      if (file instanceof import_obsidian6.TFile && file.extension === "md") this.schedule(file.path, () => void this.formatFile(file));
     }));
     this.registerEvent(this.app.vault.on("modify", (file) => {
-      if (file instanceof import_obsidian5.TFile && file.extension === "md" && !this.writing.has(file.path)) {
+      if (file instanceof import_obsidian6.TFile && file.extension === "md" && !this.writing.has(file.path)) {
         this.schedule(file.path, () => void this.formatFile(file));
       }
     }));
+    this.registerDomEvent(document, "keydown", (event) => {
+      if (!(event.ctrlKey || event.metaKey) || !event.shiftKey || event.key.toLocaleLowerCase() !== "u") return;
+      const input = this.focusedTextInput();
+      if (!input) return;
+      event.preventDefault();
+      event.stopPropagation();
+      this.openInputTranslation(input);
+    }, true);
     this.app.workspace.onLayoutReady(() => void this.initializeSeen());
   }
   onunload() {
@@ -4935,6 +5098,30 @@ var KnowledgeNotebookTools = class extends import_obsidian5.Plugin {
       task();
     }, this.settings.idleDelayMs));
     this.status.setText(`KN\uFF1A\u7B49\u5F85\u683C\u5F0F\u5316 ${this.timers.size}`);
+  }
+  focusedTextInput() {
+    const active = document.activeElement;
+    if (active instanceof HTMLTextAreaElement) return active;
+    if (active instanceof HTMLInputElement && !["button", "checkbox", "file", "hidden", "radio", "range", "submit"].includes(active.type)) return active;
+    return null;
+  }
+  openInputTranslation(input) {
+    const start = input.selectionStart ?? 0;
+    const end = input.selectionEnd ?? input.value.length;
+    const hasSelection = end > start;
+    const source = (hasSelection ? input.value.slice(start, end) : input.value).trim();
+    if (!source) {
+      new import_obsidian6.Notice("\u5F53\u524D\u8F93\u5165\u6846\u6CA1\u6709\u53EF\u7FFB\u8BD1\u6587\u5B57\u3002", 3e3);
+      return;
+    }
+    const replaceFrom = hasSelection ? start : 0;
+    const replaceTo = hasSelection ? end : input.value.length;
+    new TranslationModal(this.app, this.language, source, (translated) => {
+      input.setRangeText(translated, replaceFrom, replaceTo, "end");
+      input.dispatchEvent(new InputEvent("input", { bubbles: true, inputType: "insertReplacementText", data: translated }));
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+      input.focus();
+    }).open();
   }
   async initializeSeen() {
     for (const file of this.app.vault.getMarkdownFiles()) this.lastSeen.set(file.path, await this.app.vault.cachedRead(file));
@@ -4995,12 +5182,12 @@ var KnowledgeNotebookTools = class extends import_obsidian5.Plugin {
   async preflight(showNotice = true) {
     const issues = await runPreflight(this.app);
     this.status.setText(issues.length ? `KN\uFF1A${issues.length} \u9879\u9700\u68C0\u67E5` : "KN\uFF1A\u9884\u68C0\u901A\u8FC7");
-    if (showNotice) new import_obsidian5.Notice(issues.length ? issues.map((item) => `${item.path}\uFF1A${item.message}`).slice(0, 8).join("\n") : "\u5B89\u5168\u9884\u68C0\u901A\u8FC7\u3002", 8e3);
+    if (showNotice) new import_obsidian6.Notice(issues.length ? issues.map((item) => `${item.path}\uFF1A${item.message}`).slice(0, 8).join("\n") : "\u5B89\u5168\u9884\u68C0\u901A\u8FC7\u3002", 8e3);
   }
   async restore(file) {
     const snapshot = await this.recovery.latest(file);
     if (snapshot === null) {
-      new import_obsidian5.Notice("\u5F53\u524D\u7B14\u8BB0\u6CA1\u6709\u53EF\u6062\u590D\u7684\u683C\u5F0F\u5316\u5FEB\u7167\u3002", 5e3);
+      new import_obsidian6.Notice("\u5F53\u524D\u7B14\u8BB0\u6CA1\u6709\u53EF\u6062\u590D\u7684\u683C\u5F0F\u5316\u5FEB\u7167\u3002", 5e3);
       return;
     }
     const current = await this.app.vault.cachedRead(file);
@@ -5012,6 +5199,6 @@ var KnowledgeNotebookTools = class extends import_obsidian5.Plugin {
       this.writing.delete(file.path);
     }
     this.lastSeen.set(file.path, snapshot);
-    new import_obsidian5.Notice("\u5DF2\u6062\u590D\u6700\u8FD1\u5FEB\u7167\uFF1B\u5F53\u524D\u7248\u672C\u4E5F\u5DF2\u53E6\u5B58\u4E3A\u6062\u590D\u5FEB\u7167\u3002", 6e3);
+    new import_obsidian6.Notice("\u5DF2\u6062\u590D\u6700\u8FD1\u5FEB\u7167\uFF1B\u5F53\u524D\u7248\u672C\u4E5F\u5DF2\u53E6\u5B58\u4E3A\u6062\u590D\u5FEB\u7167\u3002", 6e3);
   }
 };

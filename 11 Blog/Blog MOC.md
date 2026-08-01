@@ -1,20 +1,29 @@
 ---
 aliases:
   - 博客输出地图
+type: moc
+obsidianUIMode: preview
+domain: blog
 tags:
   - moc/blog
+cssclasses:
+  - readonly
 ---
 
 # Blog MOC
 
-博客是知识是否真正可解释、可验证、可复现的最终检验。
+## Drafts
 
 ```dataview
-TABLE status AS "状态", published_url AS "发布地址", file.mtime AS "更新"
-FROM "11 Blog"
-WHERE file.name != "Blog MOC"
+TABLE WITHOUT ID file.link AS "文章", aliases[0] AS "中文", status AS "状态", published_url AS "发布地址", file.mtime AS "更新"
+FROM "11 Blog/Drafts"
 SORT file.mtime DESC
 ```
 
-- `Drafts`：选题、论证、示例和校验中的文章
-- `Published`：已发布文章的本地权威稿和链接
+## Published
+
+```dataview
+TABLE WITHOUT ID file.link AS "文章", aliases[0] AS "中文", published_url AS "发布地址", file.mtime AS "更新"
+FROM "11 Blog/Published"
+SORT file.mtime DESC
+```

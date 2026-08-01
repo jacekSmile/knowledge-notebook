@@ -1,22 +1,46 @@
 ---
 aliases:
   - 英语学习地图
+type: moc
+obsidianUIMode: preview
+domain: english
 tags:
   - moc/english
+cssclasses:
+  - readonly
 ---
 
 # English MOC
 
-- `Vocabulary`：一词一笔记；查词结果确认后保存
-- `Grammar`：句法规则、反例与改写练习
-- `Reading`：文章精读和语境证据
-- `Notes`：听说读写的专题整理
+## Vocabulary
 
 ```dataview
-TABLE file.mtime AS "最近更新"
+TABLE WITHOUT ID file.link AS "单词", aliases[0] AS "中文", source AS "来源", file.mtime AS "更新"
 FROM "03 English/Vocabulary"
 SORT file.mtime DESC
-LIMIT 20
+LIMIT 50
 ```
 
-学习顺序：在真实语境中遇到词或句型 → 手动查证 → 写自己的解释 → 创建题目 → FSRS 复习 → 在项目或博客中使用。
+## Grammar
+
+```dataview
+TABLE WITHOUT ID file.link AS "语法", aliases[0] AS "中文", file.mtime AS "更新"
+FROM "03 English/Grammar"
+SORT file.mtime DESC
+```
+
+## Reading
+
+```dataview
+TABLE WITHOUT ID file.link AS "材料", aliases[0] AS "中文", source AS "来源", file.mtime AS "更新"
+FROM "03 English/Reading"
+SORT file.mtime DESC
+```
+
+## Notes
+
+```dataview
+TABLE WITHOUT ID file.link AS "笔记", aliases[0] AS "中文", file.mtime AS "更新"
+FROM "03 English/Notes"
+SORT file.mtime DESC
+```

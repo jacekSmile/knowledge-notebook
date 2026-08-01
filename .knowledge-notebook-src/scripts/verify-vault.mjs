@@ -3,27 +3,30 @@ import { extname, relative, resolve, sep } from "node:path";
 
 const vault = resolve(import.meta.dirname, "..", "..");
 const ignoredParts = new Set([".git", "node_modules", "build", "test-results", "playwright-report"]);
+const rel = (path) => relative(vault, path).split(sep).join("/");
+const runtimeIgnored = /^(?:\.obsidian(?:-mobile)?\/plugins\/knowledge-notebook-tools\/(?:device-cache|recovery)(?:\/|$)|\.obsidian(?:-mobile)?\/workspace(?:-mobile)?\.json$)/u;
 const files = [];
 async function walk(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     if (ignoredParts.has(entry.name)) continue;
     const full = resolve(directory, entry.name);
+    if (runtimeIgnored.test(rel(full))) continue;
     if (entry.isDirectory()) await walk(full); else files.push(full);
   }
 }
 await walk(vault);
-const rel = (path) => relative(vault, path).split(sep).join("/");
 const paths = files.map(rel);
 
 const forbidden = [
   /^\.trash\//u,
   /\/obsidian-git\//u,
   /translate\.config\.json$/u,
-  /workspace(?:-mobile)?\.json$/u,
-  /(?:device-cache|recovery)\//u,
   /\.(?:mp3|pem|key)$/iu,
 ];
 for (const path of paths) for (const pattern of forbidden) if (pattern.test(path)) throw new Error(`forbidden artifact: ${path}`);
+for (const documentation of ["README.md", "10 System/Architecture.md", "10 System/Recovery.md", "10 System/Third-Party.md", "10 System/Validation.md"]) {
+  if (paths.includes(documentation)) throw new Error(`Vault documentation must live in the HTML manual: ${documentation}`);
+}
 
 let jsonCount = 0;
 for (const file of files.filter((path) => extname(path).toLowerCase() === ".json")) {
@@ -38,6 +41,17 @@ for (const configDir of [".obsidian", ".obsidian-mobile"]) {
     if (manifest.id !== id) throw new Error(`${configDir}: manifest mismatch for ${id}`);
   }
   if (enabled.includes("obsidian-git") || enabled.includes("obsidian-linter")) throw new Error(`${configDir}: removed plugin still enabled`);
+  const appearance = JSON.parse(await readFile(resolve(vault, configDir, "appearance.json"), "utf8"));
+  if (appearance.theme !== "obsidian" || appearance.accentColor !== "#82aaff") throw new Error(`${configDir}: original Tokyo Night base appearance changed`);
+  if (appearance.enabledCssSnippets?.length !== 1 || appearance.enabledCssSnippets[0] !== "tokyonight-moon-nvim") throw new Error(`${configDir}: Tokyo Night snippet is not the sole enabled appearance snippet`);
+  const app = JSON.parse(await readFile(resolve(vault, configDir, "app.json"), "utf8"));
+  if (app.readableLineLength !== true) throw new Error(`${configDir}: controlled wide editor layout requires readableLineLength`);
+}
+
+const desktopTheme = await readFile(resolve(vault, ".obsidian/snippets/tokyonight-moon-nvim.css"), "utf8");
+const mobileTheme = await readFile(resolve(vault, ".obsidian-mobile/snippets/tokyonight-moon-nvim.css"), "utf8");
+for (const requiredStyle of ["--kn-line-ratio: 94%;", "--kn-line-max: 90rem;", "body:not(.is-mobile) .status-bar", "width: 100%;"]) {
+  if (!desktopTheme.includes(requiredStyle) || !mobileTheme.includes(requiredStyle)) throw new Error(`Tokyo Night layout rule missing: ${requiredStyle}`);
 }
 
 const desktopSrs = JSON.parse(await readFile(resolve(vault, ".obsidian/plugins/obsidian-spaced-repetition/data.json"), "utf8"));
@@ -57,11 +71,25 @@ for (const file of markdown) {
   const base = rel(file).replace(/^.*\//u, "").replace(/\.md$/iu, "");
   byBase.set(base, [...(byBase.get(base) ?? []), rel(file)]);
 }
+
+for (const page of ["Home.md", "01 Programming/Programming MOC.md", "02 Research/Research MOC.md", "03 English/English MOC.md", "04 Projects/Projects MOC.md", "05 Reference/Reference MOC.md", "09 Review/Review Hub.md", "11 Blog/Blog MOC.md"]) {
+  const lines = (await readFile(resolve(vault, page), "utf8")).split(/\r?\n/u);
+  let inFrontmatter = false;
+  let inFence = false;
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index] ?? "";
+    if (index === 0 && line === "---") { inFrontmatter = true; continue; }
+    if (inFrontmatter) { if (line === "---") inFrontmatter = false; continue; }
+    if (line.startsWith("```")) { inFence = !inFence; continue; }
+    if (inFence || !line.trim() || /^#{1,6} /u.test(line) || /^\|/u.test(line)) continue;
+    throw new Error(`Home/MOC must contain only navigation and queries, not instructional prose: ${page}:${index + 1}`);
+  }
+}
 let links = 0;
 for (const file of markdown) {
   const text = await readFile(file, "utf8");
   for (const match of text.matchAll(/!?\[\[([^\]|#]+)(?:#[^\]|]+)?(?:\|[^\]]+)?\]\]/gu)) {
-    const target = match[1].trim().replace(/\.md$/iu, ""); links += 1;
+    const target = match[1].trim().replace(/\\$/u, "").replace(/\.md$/iu, ""); links += 1;
     if (!byBase.has(target) && !paths.includes(`${target}.md`)) throw new Error(`unresolved wiki link in ${rel(file)}: ${target}`);
   }
 }
@@ -74,6 +102,11 @@ for (const dataPath of [".obsidian/plugins/quickadd/data.json", ".obsidian-mobil
 const customRuntime = await readFile(resolve(vault, ".obsidian/plugins/knowledge-notebook-tools/main.js"), "utf8");
 if (/require\(["'](?:fs|electron|child_process)["']\)/u.test(customRuntime)) throw new Error("custom plugin contains desktop-only runtime dependency");
 if (/_processReview|\.click\(\).*SRS|card_id/iu.test(customRuntime)) throw new Error("custom plugin crosses SRS boundary");
+for (const command of ["create-note-from-chinese-title", "translate-focused-input", "translate-selection"]) if (!customRuntime.includes(command)) throw new Error(`custom plugin command missing: ${command}`);
+const desktopHotkeys = JSON.parse(await readFile(resolve(vault, ".obsidian/hotkeys.json"), "utf8"));
+if (!desktopHotkeys["knowledge-notebook-tools:create-note-from-chinese-title"] || !desktopHotkeys["quickadd:runQuickAdd"]) throw new Error("Chinese-title or QuickAdd fallback hotkey missing");
+const mobileApp = JSON.parse(await readFile(resolve(vault, ".obsidian-mobile/app.json"), "utf8"));
+if (!mobileApp.mobileToolbarCommands?.includes("knowledge-notebook-tools:create-note-from-chinese-title")) throw new Error("Android Chinese-title entry missing");
 
 const textExtensions = new Set([".md", ".json", ".ts", ".mjs", ".html", ".css", ".txt"]);
 const secretPatterns = [

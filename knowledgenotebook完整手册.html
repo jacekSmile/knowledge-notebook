@@ -45,7 +45,7 @@
   <p class="eyebrow">Offline · Cross-platform · Recoverable</p>
   <h1>从第一次记录，到长期掌握</h1>
   <p class="lead">这是一份与当前 Vault 完全对应的教程、参考书和最终验收中心。即使你从未使用过 Markdown、Obsidian、Git 或间隔重复，也可以按“新手课程”逐步练习；熟悉以后，可用目录和全文搜索直接查操作。</p>
-  <div class="callout good"><strong>已经在仓库中完成</strong>正式目录、模板、主页与 MOC、FSRS-6 配置、四类客观题、主观映射、自动格式化、查词与手动翻译、桌面与 Android 配置、Git 本地仓库、插件源代码、自动测试和 Base ZIP 构建流程。</div>
+  <div class="callout good"><strong>已经在仓库中完成</strong>正式目录、模板、纯导航主页与 MOC、中文标题创建英文文件、完整中文 alias、FSRS-6 配置、四类客观题、主观映射、自动格式化、查词与手动翻译、桌面与 Android 配置、Git 本地仓库、插件源代码、自动测试和 Base ZIP 构建流程。</div>
   <h3>首次启用剩余步骤</h3>
   <div class="remaining">
     <div><strong>在真实设备打开</strong>Windows 可先打开 Base；Linux、macOS 和 Android 需要你按验收中心做实机确认。</div>
@@ -53,7 +53,7 @@
     <div><strong>Android 安装 GitSync</strong>使用核验版本 1.8.60，关闭全部 AI 和自动触发，只执行明确点击的同步。</div>
     <div><strong>语言联网按需启用</strong>查词、翻译、发音和离线词典只会在点击后联网；先阅读数据边界。</div>
   </div>
-  <p>推荐第一次从 <a href="#course">新手实操课程</a> 开始。若只想马上记笔记：打开 `Home.md`，按 <kbd>Ctrl/⌘</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> 运行 QuickAdd，选择入口并输入英文文件名，然后在 `aliases` 中写中文名。</p>
+  <p>推荐第一次从 <a href="#course">新手实操课程</a> 开始。若只想马上记笔记：按 <kbd>Ctrl/⌘</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd>，选择笔记类型，输入完整中文标题，点击“翻译并生成文件名”，检查英文预览后确认创建。系统生成跨平台安全的英文文件名，并把未经缩写的中文标题写入 `aliases`。</p>
 </section>
 
 <section id="principles" class="chapter">
@@ -85,8 +85,7 @@
 ├─ 06 Templates/               # 正式模板
 ├─ 07 Attachments/             # 正式附件
 ├─ 08 Journal/                 # Daily, Weekly
-├─ 09 Review/Review Hub.md      # 复习入口
-├─ 10 System/                  # 架构、恢复、第三方清单
+├─ 09 Review/Review Hub.md      # 复习来源索引
 ├─ 11 Blog/                    # Drafts, Published
 ├─ 99 Archive/                 # 冷归档
 ├─ .obsidian/                  # PC 完整配置
@@ -102,7 +101,7 @@
     <tr><td>写文章</td><td>Blog MOC → Blog</td><td>Drafts → Published</td></tr>
     <tr><td>每天复习</td><td>Review Hub / SRS 复习命令</td><td>调度写回相邻 SR 注释</td></tr>
   </tbody></table></div>
-  <div class="callout"><strong>MOC 是地图，不是仓库</strong>MOC 只提供入口、查询和少量上下文。完整知识仍在独立笔记里；不要把大量正文复制进 MOC。</div>
+  <div class="callout"><strong>HTML 是唯一说明来源</strong>正式 Vault 不保存 README、架构说明、恢复说明、插件教程、验证报告或操作流程笔记。Home 与 MOC 只包含导航和 Dataview 查询；所有解释、规则、教程、维护和排错内容都集中在本手册。</div>
 </section>
 
 <section id="markdown" class="chapter">
@@ -136,7 +135,8 @@
 
 <section id="naming-yaml" class="chapter">
   <h2>4. 英文文件名、中文 alias 与 YAML</h2>
-  <p>英文文件名避免跨系统编码、大小写和工具兼容问题；中文 alias 让搜索、链接和界面仍以自然中文显示。文件名应使用稳定概念，不使用“最终版2”“新建文档”等临时词。</p>
+  <p>英文文件名避免跨系统编码、大小写和工具兼容问题；中文 alias 让搜索、链接和界面仍以自然中文显示。文件名应使用稳定概念，不使用“最终版2”“新建文档”等临时词。主入口允许直接输入中文：只有点击翻译或确认创建后才把标题发送到许可翻译域名，结果规范化为小写 ASCII `kebab-case`，移除跨平台非法符号、合并连字符、限制长度并避开 Windows 保留名。</p>
+  <h3>中文标题创建的完整过程</h3><ol class="steps"><li>运行“中文标题创建笔记”，先选择 Inbox、概念、论文、英语、单词、项目、书籍、技术文档、仓库阅读、技术文章、视频或博客。</li><li>在“完整中文标题”输入真实标题；这一字符串是 alias 的权威值，不因英文翻译而缩写。</li><li>点击“翻译并生成文件名”。此时才联网；失败时不创建文件，也不静默换服务。</li><li>检查可编辑的英文预览。例如 `Python 对象模型` 可得到 `python-object-model`。术语翻译不准确时直接修改英文预览。</li><li>点击“确认创建”。工具做不区分大小写的重名检查，读取对应正式模板，替换日期和标题，写入完整中文 alias，再打开新文件。</li><li>若英文预览为空，第一次点击“确认创建”只会生成预览，不会跳过确认直接创建。</li></ol>
   <pre><code>---
 aliases:
   - Python 对象模型
@@ -163,7 +163,7 @@ source: https://docs.python.org/
 
 <section id="home-moc" class="chapter">
   <h2>6. 主页、MOC 与检索入口</h2>
-  <p>`Home.md` 是日常路由：复习、编程、研究、英语、项目和博客。MOC（Map of Content）是某一领域的索引与工作流说明。Dataview 查询只读取 Markdown 元数据并动态列出笔记，不保存第二份内容。</p>
+  <p>`Home.md` 是日常路由：复习、编程、研究、英语、项目和博客。MOC（Map of Content）只承担领域索引与 Dataview 查询，不包含学习顺序、操作说明或系统原理。Dataview 只读取 Markdown 元数据并动态列出笔记，不保存第二份内容。</p>
   <h3>三层检索</h3><ol><li><strong>已知名字：</strong>用快速切换器搜索英文文件名或中文 alias。</li><li><strong>已知领域：</strong>从 Home 进入 MOC，再看目录或 Dataview 列表。</li><li><strong>只记得内容：</strong>用全局搜索查原文、标签、属性或链接。Android 优先使用快速切换与全局搜索。</li></ol>
   <pre><code># 在 Obsidian 全局搜索框中的示例
 path:"01 Programming/Concepts" "object model"
@@ -174,12 +174,12 @@ path:"02 Research/Papers" status:reading
 </section>
 
 <section id="templates" class="chapter">
-  <h2>7. 模板、QuickAdd 与 Templater</h2>
-  <p>QuickAdd 负责“从哪里进入、创建到哪里”；Templater 只替换日期和文件标题。两者不承担知识存储。QuickAdd 已关闭在线功能和 AI provider，Templater 已关闭系统命令、启动模板与自动建档。</p>
+  <h2>7. 中文标题入口、模板、QuickAdd 与 Templater</h2>
+  <p>Knowledge Notebook Tools 的“中文标题创建笔记”是默认建档入口：它负责中文 alias、英文安全文件名、目录选择和模板展开。QuickAdd 保留为高级/备用入口以及今日日志追加；Templater 保留给手工套用模板。三者不承担知识存储。QuickAdd 已关闭在线功能和 AI provider，Templater 已关闭系统命令、启动模板与自动建档。</p>
   <h3>正式模板职责</h3>
   <div class="table-scroll"><table class="matrix"><thead><tr><th>模板</th><th>用途</th><th>关键验证</th></tr></thead><tbody>
     <tr><td>Inbox</td><td>快速捕获</td><td>写来源、价值和下一步</td></tr><tr><td>Concept</td><td>编程概念</td><td>定义、机制、最小例、反例、自测</td></tr><tr><td>Paper</td><td>论文研究</td><td>问题、方法、证据、限制、复现</td></tr><tr><td>English Learning</td><td>语境、语法、改写</td><td>中英文理解与真实用法</td></tr><tr><td>Word Card</td><td>单词记忆</td><td>发音、语境义、词形、双向回忆</td></tr><tr><td>Project</td><td>项目实践</td><td>完成定义、下一步、决策、验证</td></tr><tr><td>Blog Post</td><td>公开输出</td><td>读者承诺、可复现例、事实检查</td></tr><tr><td>Daily / Weekly</td><td>日记与复盘</td><td>焦点、证据、行动、维护</td></tr><tr><td>Book / Documentation / Article / Video / Repo</td><td>不同来源的结构化阅读</td><td>来源与版本、主张、验证</td></tr><tr><td>AI Session</td><td>保存经人工核验的 AI 辅助过程</td><td>把输出视为不可信草稿，不写凭据</td></tr><tr><td>Quiz</td><td>四类题的语法参考</td><td>答案显式、判定确定</td></tr></tbody></table></div>
-  <h3>创建一篇概念笔记</h3><ol class="steps"><li>按 <kbd>Ctrl/⌘</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd>。</li><li>选择“编程概念”。输入 `python-object-model` 这类英文文件名。</li><li>Templater 替换标题和日期。如果仍看到 `<% ... %>`，运行“Templater: Replace templates in the active file”。</li><li>在 `aliases` 的空项目后填写中文名。</li><li>完成正文和题目；不要删除模板提供的 `flashcards` 标签。</li></ol>
+  <h3>创建一篇概念笔记</h3><ol class="steps"><li>按 <kbd>Ctrl/⌘</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd>。</li><li>选择“编程概念”，输入完整中文标题。</li><li>点击翻译，检查 `kebab-case` 英文预览；术语不准确时手工修正。</li><li>确认创建后检查路径、英文文件名、完整中文 alias、日期和标题占位是否已经替换。</li><li>完成正文和题目；不要删除模板提供的 `flashcards` 标签。</li></ol>
   <div class="callout warning"><strong>模板不是示例笔记</strong>`06 Templates` 中的占位文字是操作结构。不要把学习正文直接写在模板里；否则之后所有新笔记都会携带旧内容。</div>
 </section>
 
@@ -262,7 +262,7 @@ hint: 两个单词，首字母分别是 f 和 c。
   <p>语言工具坚持“离线优先、用户明确触发”。默认许可域名为 `api.dictionaryapi.dev`、`api.mymemory.translated.net` 和 `raw.githubusercontent.com`。它使用 Obsidian `requestUrl`，避免浏览器 CORS 限制；移动端不依赖 Node.js、Electron 或桌面路径。</p>
   <figure class="diagram"><svg viewBox="0 0 980 290" role="img" aria-labelledby="lang-title lang-desc"><title id="lang-title">查词、缓存和保存流程</title><desc id="lang-desc">用户点击查词后先查设备缓存和可选离线词典，必要时访问许可域名；只有点击保存才创建 Markdown 单词笔记。</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="currentColor"/></marker></defs><rect class="box primary" x="20" y="100" width="135" height="70" rx="12"/><text x="87" y="130" text-anchor="middle">用户点击查词</text><text x="87" y="152" text-anchor="middle">提交一个英文词</text><rect class="box" x="190" y="55" width="160" height="65" rx="12"/><text x="270" y="84" text-anchor="middle">设备查询缓存</text><text x="270" y="105" text-anchor="middle">不进 Git</text><rect class="box" x="190" y="155" width="160" height="65" rx="12"/><text x="270" y="184" text-anchor="middle">可选 Webster 1913</text><text x="270" y="205" text-anchor="middle">设备离线词典</text><rect class="box primary" x="400" y="100" width="170" height="70" rx="12"/><text x="485" y="130" text-anchor="middle">缓存未命中才访问</text><text x="485" y="152" text-anchor="middle">Free Dictionary API</text><rect class="box good" x="620" y="55" width="145" height="65" rx="12"/><text x="692" y="84" text-anchor="middle">显示来源与释义</text><text x="692" y="105" text-anchor="middle">点击播放发音</text><rect class="box primary" x="620" y="155" width="145" height="65" rx="12"/><text x="692" y="184" text-anchor="middle">点击保存</text><text x="692" y="205" text-anchor="middle">才创建 Markdown</text><rect class="box good" x="815" y="155" width="145" height="65" rx="12"/><text x="887" y="184" text-anchor="middle">Vocabulary 笔记</text><text x="887" y="205" text-anchor="middle">随 Git 同步</text><path class="line" d="M155 135 C170 135 170 88 185 88"/><path class="line" d="M155 135 C170 135 170 188 185 188"/><path class="line" d="M350 88 C375 88 375 125 395 125"/><path class="line" d="M350 188 C375 188 375 145 395 145"/><path class="line" d="M570 135 C595 135 595 88 615 88"/><path class="line" d="M570 135 C595 135 595 188 615 188"/><path class="line" d="M765 188 H810"/></svg><figcaption>网络失败只显示错误，不修改现有笔记。缓存和离线词典属于设备，不随 Git 同步；保存的 Markdown 信息会同步。</figcaption></figure>
   <h3>查词</h3><ol class="steps"><li>选中一个英文词，按 <kbd>Ctrl/⌘</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd>，或运行“英文查词”。</li><li>确认输入内容没有私人信息；点击“查词”。</li><li>检查“来源”、词性、释义和音标。第一次在线查询会缓存原响应。</li><li>需要发音时点击“播放发音”；只接受 Free Dictionary API 的音频域名。</li><li>确认有长期价值后点“保存为单词笔记”。已有同名文件时工具拒绝覆盖。</li><li>补充中文 alias、语境义和可靠例句；把卡片答案从占位内容改为你核验的答案。</li></ol>
-  <h3>翻译</h3><p>选中文字，按 <kbd>Ctrl/⌘</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd>。弹窗先说明数据边界，只有再点击“开始翻译”才发送最多 1000 字符。结果只显示并允许复制，不会自动覆盖笔记。MyMemory 是公共服务；不要提交凭据、私密论文草稿或敏感项目内容。</p>
+  <h3>翻译与任意输入框辅助</h3><p>在编辑器中选中文字，按 <kbd>Ctrl/⌘</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd>；在 QuickAdd、文件名或本系统其他普通输入框中，可以选中一部分或保留整个输入框内容，再按同一快捷键。弹窗自动判断中译英或英译中，也允许切换目标语言。只有点击“开始翻译”才发送最多 1000 字符；点击“使用结果”才替换原选区/输入框，点击“复制结果”则不改原内容。MyMemory 是公共服务；不要提交凭据、私密论文草稿或敏感项目内容。第三方自绘输入控件若不是标准 input/textarea，使用命令面板运行翻译并复制结果。</p>
   <h3>离线词典</h3><p>设置页可明确点击下载 Webster 1913 公版词典 JSON。下载前显示文件较大；下载成功后保存到插件 `device-cache`，不会进入 Vault、Git 或 Base ZIP。失败时仍可用已缓存词；删除缓存不会删除任何单词 Markdown。</p>
   <div class="callout danger"><strong>来源与许可</strong>插件不编造例句。在线释义和音频保留来源 URL；离线 Webster 内容年代较早，只作为补充定义。涉及现代用法、发音和语法时继续核对现代权威词典。</div>
 </section>
@@ -277,9 +277,10 @@ hint: 两个单词，首字母分别是 f 和 c。
 <section id="plugins" class="chapter">
   <h2>14. 插件职责、平台差异与生命周期</h2>
   <div class="table-scroll"><table class="matrix"><thead><tr><th>插件</th><th>版本</th><th>PC</th><th>Android</th><th>唯一职责</th></tr></thead><tbody>
-    <tr><td>Spaced Repetition</td><td>1.15.4</td><td>是</td><td>是</td><td>FSRS-6 原生调度与 SR 注释</td></tr><tr><td>Knowledge Notebook Tools</td><td>1.0.0</td><td>是</td><td>是</td><td>题型、格式化、语言工具、预检和恢复快照</td></tr><tr><td>Dataview</td><td>0.5.68</td><td>是</td><td>是</td><td>从 Markdown 元数据生成只读索引</td></tr><tr><td>QuickAdd</td><td>2.12.3</td><td>是</td><td>是</td><td>统一捕获与模板入口；在线功能关闭</td></tr><tr><td>Templater</td><td>2.20.6</td><td>是</td><td>是</td><td>日期和文件标题变量；系统命令关闭</td></tr><tr><td>Advanced Tables</td><td>0.23.2</td><td>是</td><td>否</td><td>桌面表格编辑便利</td></tr><tr><td>Various Complements</td><td>11.4.0</td><td>是</td><td>否</td><td>桌面本地补全</td></tr><tr><td>Read Only View</td><td>1.0.7</td><td>是</td><td>否</td><td>桌面阅读保护</td></tr><tr><td>Commander</td><td>0.5.7</td><td>否</td><td>是</td><td>Android 命令入口补充</td></tr></tbody></table></div>
+    <tr><td>Spaced Repetition</td><td>1.15.4</td><td>是</td><td>是</td><td>FSRS-6 原生调度与 SR 注释</td></tr><tr><td>Knowledge Notebook Tools</td><td>1.1.0</td><td>是</td><td>是</td><td>中文标题建档、英文文件名规范化、题型、格式化、语言工具、预检和恢复快照</td></tr><tr><td>Dataview</td><td>0.5.68</td><td>是</td><td>是</td><td>从 Markdown 元数据生成只读索引</td></tr><tr><td>QuickAdd</td><td>2.12.3</td><td>是</td><td>是</td><td>备用模板入口与日志追加；在线功能关闭</td></tr><tr><td>Templater</td><td>2.20.6</td><td>是</td><td>是</td><td>手工模板的日期和文件标题变量；系统命令关闭</td></tr><tr><td>Advanced Tables</td><td>0.23.2</td><td>是</td><td>否</td><td>桌面表格编辑便利</td></tr><tr><td>Various Complements</td><td>11.4.0</td><td>是</td><td>否</td><td>桌面本地补全</td></tr><tr><td>Read Only View</td><td>1.0.7</td><td>是</td><td>否</td><td>桌面阅读保护</td></tr><tr><td>Commander</td><td>0.5.7</td><td>否</td><td>是</td><td>Android 命令入口补充</td></tr></tbody></table></div>
   <figure class="diagram"><svg viewBox="0 0 960 260" role="img" aria-labelledby="life-title life-desc"><title id="life-title">插件生命周期</title><desc id="life-desc">插件必须先核验来源和许可、在测试 Vault 验证、部署并观察，最后在替换验证和备份后才删除旧插件。</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="currentColor"/></marker></defs><rect class="box" x="25" y="90" width="130" height="70" rx="12"/><text x="90" y="118" text-anchor="middle">官方来源</text><text x="90" y="142" text-anchor="middle">版本与许可</text><rect class="box" x="190" y="90" width="130" height="70" rx="12"/><text x="255" y="118" text-anchor="middle">安全审计</text><text x="255" y="142" text-anchor="middle">联网/AI/平台</text><rect class="box primary" x="355" y="90" width="130" height="70" rx="12"/><text x="420" y="118" text-anchor="middle">测试 Vault</text><text x="420" y="142" text-anchor="middle">启动与降级</text><rect class="box good" x="520" y="90" width="130" height="70" rx="12"/><text x="585" y="118" text-anchor="middle">正式部署</text><text x="585" y="142" text-anchor="middle">锁定版本</text><rect class="box" x="685" y="45" width="130" height="65" rx="12"/><text x="750" y="83" text-anchor="middle">升级：重复验证</text><rect class="box" x="685" y="150" width="130" height="65" rx="12"/><text x="750" y="177" text-anchor="middle">停用：检查引用</text><text x="750" y="199" text-anchor="middle">备份与降级</text><rect class="box primary" x="845" y="150" width="95" height="65" rx="12"/><text x="892" y="188" text-anchor="middle">精确删除</text><path class="line" d="M155 125 H185"/><path class="line" d="M320 125 H350"/><path class="line" d="M485 125 H515"/><path class="line" d="M650 125 C670 125 665 78 680 78"/><path class="line" d="M650 125 C670 125 665 182 680 182"/><path class="line" d="M815 182 H840"/></svg><figcaption>停用不是立即删除。先验证替代功能、唯一数据、热键/模板/配置引用和降级，再精确删除。</figcaption></figure>
-  <h3>已清理内容</h3><p>Android Obsidian Git、Linter、Periodic Notes、Excalidraw、Vimrc Support、Status Words、Style Settings、Calendar、Homepage，以及旧 `format.js`、`translate.js`、`word.js`、翻译触发模板、旧 CSS、测试音频和 `.trash` 已在外部备份后删除。它们不再出现在启用列表、热键、移动工具栏或正常工作流中。</p>
+  <h3>固定外观、编辑区宽度与状态栏</h3><p>桌面与 Android 都保留原 Vault 的 `tokyonight-moon-nvim.css`，使用 Obsidian 暗色基底、`#82aaff` 强调色，并在各自的 `appearance.json` 中启用同名 CSS snippet。它同时负责 Tokyo Night Moon 调色板、中英文排版、编辑器语法标记、导航和移动端触控布局。桌面正文字段默认占当前窗格约 94%，最大宽度 90rem，避免 Obsidian 默认可读行宽在编辑器左右留下大块空白；分屏时按各自窗格重新计算。底部状态栏恢复为原来的全窗口 lualine 风格，高度 26px、Tokyo Night 边框和配色，并为正文预留等高空间，避免遮挡最后一行。</p><p>颜色异常时，检查“设置 → 外观”：基础配色应为暗色、强调色应为 `#82aaff`，CSS 代码片段中只启用 `tokyonight-moon-nvim`。编辑区仍过窄时，先确认该 snippet 已加载并重启 Obsidian；不要通过关闭“可读行宽”绕过主题，因为本 CSS 正是借助该模式提供可控的宽列。状态栏异常时检查 snippet、窗口底部是否被其他 CSS 覆盖，并在安全模式副本中只启用该 snippet 比较。Style Settings 插件已经移除，所以 CSS 内的可选设置声明不会显示滑杆，但默认颜色、94% 宽列和状态栏不依赖该插件。</p>
+  <h3>已清理内容</h3><p>Android Obsidian Git、Linter、Periodic Notes、Excalidraw、Vimrc Support、Status Words、Style Settings、Calendar、Homepage，以及旧 `format.js`、`translate.js`、`word.js`、翻译触发模板、测试音频和 `.trash` 已在外部备份后删除。原有 Tokyo Night Moon CSS 已明确保留并在两个配置中启用；其余被清理内容不再出现在启用列表、热键、移动工具栏或正常工作流中。</p>
   <h3>插件停用降级</h3><ul><li>停用 Knowledge Notebook Tools：Markdown、题目源码、SRS 卡和 SR 注释仍在；自动判题/格式化/语言 UI 暂停。</li><li>停用 SRS：卡片与注释仍是普通文本，但不再调度。不要删除注释。</li><li>停用 QuickAdd/Templater：可手工复制模板并替换占位符。</li><li>停用 Dataview：MOC 查询不渲染，文件与链接仍可检索。</li></ul>
 </section>
 
@@ -353,7 +354,7 @@ git status
   <h2>19. 备份、恢复与 Base ZIP</h2>
   <p>Git 不是备份的全部：错误可能被提交并同步，未跟踪缓存也可能丢失。最低安全组合是 Git 历史 + Vault 外完整备份 + 可恢复 Base。</p>
   <figure class="diagram"><svg viewBox="0 0 960 280" role="img" aria-labelledby="backup-title backup-desc"><title id="backup-title">备份、恢复与 Base 流程</title><desc id="backup-desc">正式 Vault 先形成外部完整备份和 Git 历史；可发布内容被打成不含 Git 和设备缓存的 Base，解压到新目录后验证。</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="currentColor"/></marker></defs><rect class="box primary" x="25" y="95" width="160" height="80" rx="12"/><text x="105" y="127" text-anchor="middle">正式 Vault</text><text x="105" y="151" text-anchor="middle">工作副本</text><rect class="box good" x="250" y="35" width="175" height="75" rx="12"/><text x="337" y="66" text-anchor="middle">Vault 外完整备份</text><text x="337" y="90" text-anchor="middle">清单 + 哈希 + 恢复演练</text><rect class="box" x="250" y="160" width="175" height="75" rx="12"/><text x="337" y="191" text-anchor="middle">Git 历史</text><text x="337" y="215" text-anchor="middle">逻辑提交 + 可回滚</text><rect class="box primary" x="510" y="95" width="175" height="80" rx="12"/><text x="597" y="126" text-anchor="middle">Base ZIP</text><text x="597" y="150" text-anchor="middle">无 .git / 缓存 / 凭据</text><rect class="box good" x="770" y="95" width="165" height="80" rx="12"/><text x="852" y="126" text-anchor="middle">新目录解压</text><text x="852" y="150" text-anchor="middle">新 Vault 验收</text><path class="line" d="M185 125 C215 125 215 72 245 72"/><path class="line" d="M185 145 C215 145 215 197 245 197"/><path class="line" d="M425 72 C475 72 460 115 505 125"/><path class="line" d="M425 197 C475 197 460 155 505 145"/><path class="line" d="M685 135 H765"/></svg><figcaption>恢复演练必须解压到新目录，不覆盖正在工作的 Vault；验证后再决定切换。</figcaption></figure>
-  <h3>Base 包含</h3><p>正式 Markdown、模板、`.obsidian` 与 `.obsidian-mobile`、获准运行插件、自有插件运行文件、唯一 HTML 手册、必要 CSS、README 和系统说明。它不含 `.git`、开发依赖、测试缓存、离线词典、音频缓存、GitSync 数据、工作区状态、`.trash`、测试笔记/音频或凭据。</p>
+  <h3>Base 包含</h3><p>正式 Markdown、功能型 Home/MOC、模板、`.obsidian` 与 `.obsidian-mobile`、获准运行插件、自有插件运行文件、唯一 HTML 手册和必要 CSS。它不含 README、Vault 内系统说明、验证报告、`.git`、开发源码与依赖、测试缓存、离线词典、音频缓存、GitSync 数据、工作区状态、`.trash`、测试笔记/音频或凭据。</p>
   <h3>从 Base 开始</h3><ol class="steps"><li>把 ZIP 复制到准备长期使用的位置，记录文件哈希。</li><li>解压到一个全新目录，不覆盖旧 Vault。</li><li>先双击 HTML，完成“首次启用剩余步骤”。</li><li>用 Obsidian “打开文件夹作为库”；桌面读取 `.obsidian`。</li><li>打开 Home，确认插件、模板、题型和 SRS 后，再按 Git 课程初始化 `.git`。</li><li>Android clone 同一 Git 远端，再切换到 `.obsidian-mobile`；不要直接把桌面私钥或缓存复制过去。</li></ol>
   <h3>恢复顺序</h3><ol><li>先停止所有写者并复制当前损坏状态。</li><li>小范围误改：Git 恢复单文件或格式化快照。</li><li>配置损坏：从外部备份恢复对应配置，先在副本验证。</li><li>严重损坏：Base 解压新目录，再从 Git/备份选择性恢复正式 Markdown。</li><li>任何恢复后运行链接、冲突、FSRS、秘密和 Git 状态检查。</li></ol>
 </section>
@@ -389,7 +390,7 @@ secret</code></pre>
   <h2>22. 新手实操课程：从零到正式使用</h2>
   <p>每课在 Base 的临时副本完成。课程结束后可以删除练习副本，再解压一份全新 Base 开始正式使用；Base 本身不含教学笔记。</p>
   <h3>第 1 课：认识文件与 Markdown</h3><ol class="steps"><li>解压 Base 到临时目录，用 Obsidian 打开。</li><li>从 Home 进入 Programming MOC，再返回 Home。</li><li>新建 `markdown-basics.md`，填写中文 alias；写标题、段落、列表、任务、链接和代码。</li><li>切换源码/阅读模式，确认两种视图都能理解。</li><li>删除练习笔记并检查 Git 尚未初始化。</li></ol>
-  <h3>第 2 课：QuickAdd 与模板</h3><ol class="steps"><li>运行 QuickAdd，分别创建 Inbox 与 Concept。</li><li>确认路径正确、文件名英文、alias 中文、Templater 日期被替换。</li><li>在概念笔记完成定义、机制、最小示例和反例。</li><li>移动或重命名笔记，确认链接自动更新。</li></ol>
+  <h3>第 2 课：中文标题、QuickAdd 与模板</h3><ol class="steps"><li>运行“中文标题创建笔记”，分别创建 Inbox 与 Concept；输入中文，翻译并检查英文预览。</li><li>确认路径正确、文件名为安全 `kebab-case`、alias 保留完整中文、模板日期和标题已替换。</li><li>打开 QuickAdd 备用入口，在文件名输入框键入中文并按 <kbd>Ctrl/⌘</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd>，验证“使用结果”只在确认后替换输入框。</li><li>在概念笔记完成定义、机制、最小示例和反例；移动或重命名后确认链接自动更新。</li></ol>
   <h3>第 3 课：四类题</h3><ol class="steps"><li>从 Quiz Template 复制判断、单选、多选和文本块到概念笔记。</li><li>逐一故意答错、空白、用提示、显示答案和正确作答。</li><li>确认建议分别是 Again、Hard、Good，且没有自动点击 SRS。</li><li>制造无效 YAML，确认只显示局部错误且 Markdown 未丢失，然后撤销。</li></ol>
   <h3>第 4 课：FSRS</h3><ol class="steps"><li>确认 `flashcards` 标签和 `?` 分隔符。</li><li>运行复习，人工点击 Again/Hard/Good；查看源文件新增的原生 FSRS 注释。</li><li>移动笔记后再次打开卡片，确认调度仍在。</li><li>停用 SRS，确认 Markdown 可读；重新启用后确认队列恢复。</li></ol>
   <h3>第 5 课：格式化与保护</h3><ol class="steps"><li>在普通段落输入“学习Python 3”，停止 1 秒，确认只插入必要空格。</li><li>在代码、URL、YAML、表格、卡片和 SR 注释中放置同样文本，确认字节不变。</li><li>重复运行“格式化当前笔记”，确认第二次零变化。</li><li>制造一次可修复变化，运行恢复快照，确认原文回来。</li></ol>
@@ -406,7 +407,7 @@ secret</code></pre>
   <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-linux"><span>Linux 打开与大小写 <span class="badge device">实机</span></span></label></summary><div><p><strong>前置：</strong>Linux + Obsidian，Base 哈希已核对。</p><p><strong>操作：</strong>解压、打开、遍历 Home/MOC，运行模板和格式化；检查所有链接的大小写。</p><p><strong>预期：</strong>无找不到文件、路径大小写冲突或 CRLF 噪声。</p><p><strong>失败检查：</strong>区分大小写文件名、执行权限、Obsidian 版本。</p><p><strong>回滚：</strong>保留日志但不写入 Vault；在副本修复并重新验收。</p></div></details>
   <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-macos"><span>macOS 打开与快捷键 <span class="badge device">实机</span></span></label></summary><div><p><strong>前置：</strong>macOS + Obsidian。</p><p><strong>操作：</strong>打开 Base；用 Command+Shift+N/W/U/R；创建中文 alias 的英文文件。</p><p><strong>预期：</strong>`Mod` 映射 Command；链接、模板、SRS 和语言弹窗工作。</p><p><strong>失败检查：</strong>系统快捷键占用、权限和配置目录。</p><p><strong>回滚：</strong>移除测试笔记并恢复 Base 副本。</p></div></details>
   <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-android"><span>Android 配置与阅读 <span class="badge device">实机</span></span></label></summary><div><p><strong>前置：</strong>Android Obsidian，Vault 已由 GitSync clone。</p><p><strong>操作：</strong>切换 `.obsidian-mobile`，重启；检查工具栏、Home、复习与查词。</p><p><strong>预期：</strong>无 Obsidian Git；阅读模式优先；SRS、KN、QuickAdd、Templater 和 Dataview可用。</p><p><strong>失败检查：</strong>覆盖配置目录是否生效、移动插件兼容、文件权限。</p><p><strong>回滚：</strong>停止 GitSync，备份目录，重新 clone Base/远端。</p></div></details>
-  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-templates"><span>全部模板与入口 <span class="badge device">实机</span></span></label></summary><div><p><strong>前置：</strong>QuickAdd/Templater 启用。</p><p><strong>操作：</strong>为每个 QuickAdd 入口创建一次；另外手工应用各来源模板。</p><p><strong>预期：</strong>英文文件名、正确目录、中文 alias 占位、日期和标题已替换。</p><p><strong>失败检查：</strong>模板路径、QuickAdd choice ID、Templater folder。</p><p><strong>回滚：</strong>测试笔记先在 Git diff 逐项确认，再删除。</p></div></details>
+  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-templates"><span>中文标题、全部模板与入口 <span class="badge device">实机</span></span></label></summary><div><p><strong>前置：</strong>KN、QuickAdd、Templater 启用并可联网。</p><p><strong>操作：</strong>为每个中文标题入口创建一次；检查翻译预览、手工修正、取消、翻译失败、大小写重名拒绝；再验证 QuickAdd 备用入口和手工模板。</p><p><strong>预期：</strong>安全英文文件名、正确目录、完整中文 alias、日期和标题已替换；失败或取消不产生半成品。</p><p><strong>失败检查：</strong>许可域名、模板路径、目标目录、英文规范化、QuickAdd choice ID、Templater folder。</p><p><strong>回滚：</strong>测试笔记先在 Git diff 逐项确认，再删除。</p></div></details>
   <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-format"><span>自动格式化与保护区 <span class="badge auto">Agent 自动验证</span></span></label></summary><div><p><strong>前置：</strong>KN 插件构建成功。</p><p><strong>操作：</strong>运行单元/属性测试；实机重复课程第 5 课。</p><p><strong>预期：</strong>幂等、保护字节不变、最小编辑、零 diff 不写。</p><p><strong>失败检查：</strong>扩展语法是否被识别、冲突标记、恢复快照。</p><p><strong>回滚：</strong>停用自动格式化并恢复最近 preimage 或 Git 文件。</p></div></details>
   <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-quizzes"><span>四类客观题 <span class="badge auto">Agent 自动验证</span></span></label></summary><div><p><strong>前置：</strong>KN 插件启用。</p><p><strong>操作：</strong>判断、单选、多选、文本分别测试正确/错误/空白/提示/显示答案。</p><p><strong>预期：</strong>确定性判定；建议符合映射；无自动 SRS 提交。</p><p><strong>失败检查：</strong>YAML 类型、显式答案、大小写/忽略字符配置。</p><p><strong>回滚：</strong>保留 Markdown，停用 KN 渲染并修复题块。</p></div></details>
   <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-subjective"><span>主观三档映射 <span class="badge device">实机</span></span></label></summary><div><p><strong>前置：</strong>一张主观 SRS 卡。</p><p><strong>操作：</strong>分别模拟不知道、模糊、知道；观察 Easy 仍存在。</p><p><strong>预期：</strong>只提示 Again/Hard/Good，不保存第二状态，不自动点击。</p><p><strong>失败检查：</strong>是否误用客观判题、是否有重复字段。</p><p><strong>回滚：</strong>删除测试卡及其唯一 SR 注释。</p></div></details>
@@ -427,9 +428,9 @@ secret</code></pre>
 
 <section id="reference" class="chapter">
   <h2>24. 快捷键、命令与快速参考</h2>
-  <div class="table-scroll"><table class="spec"><thead><tr><th>操作</th><th>Windows / Linux</th><th>macOS</th><th>Android</th></tr></thead><tbody><tr><td>QuickAdd</td><td>Ctrl+Shift+N</td><td>⌘+Shift+N</td><td>工具栏 / 命令面板</td></tr><tr><td>今日日记</td><td>Ctrl+Shift+D</td><td>⌘+Shift+D</td><td>命令面板</td></tr><tr><td>复习卡片</td><td>Ctrl+Shift+R</td><td>⌘+Shift+R</td><td>快速 Ribbon</td></tr><tr><td>查词</td><td>Ctrl+Shift+W</td><td>⌘+Shift+W</td><td>工具栏</td></tr><tr><td>翻译所选</td><td>Ctrl+Shift+U</td><td>⌘+Shift+U</td><td>命令面板</td></tr><tr><td>安全预检</td><td>Ctrl+Shift+L</td><td>⌘+Shift+L</td><td>命令面板</td></tr><tr><td>定位当前文件</td><td>Ctrl+Shift+E</td><td>⌘+Shift+E</td><td>文件菜单</td></tr><tr><td>大纲</td><td>Ctrl+Shift+O</td><td>⌘+Shift+O</td><td>侧栏</td></tr><tr><td>反向链接</td><td>Ctrl+Shift+B</td><td>⌘+Shift+B</td><td>侧栏</td></tr></tbody></table></div>
-  <h3>KN 命令</h3><ul><li>格式化当前笔记</li><li>运行安全预检</li><li>英文查词</li><li>翻译所选文字</li><li>恢复当前笔记的最近格式化快照</li></ul>
-  <h3>正式开始的最短路径</h3><ol><li>打开 Home → 复习到期卡。</li><li>QuickAdd 创建英文文件名笔记 → 填中文 alias。</li><li>按模板深入学习 → 创建机器可判题。</li><li>整理到 MOC → 项目实践 → 博客输出。</li><li>停止写入 → Pull → 检查 diff → Commit → Pull → Push。</li><li>每周复盘，每月恢复演练。</li></ol>
+  <div class="table-scroll"><table class="spec"><thead><tr><th>操作</th><th>Windows / Linux</th><th>macOS</th><th>Android</th></tr></thead><tbody><tr><td>中文标题创建笔记</td><td>Ctrl+Shift+N</td><td>⌘+Shift+N</td><td>工具栏 / 命令面板</td></tr><tr><td>QuickAdd 备用入口</td><td>Ctrl+Shift+Q</td><td>⌘+Shift+Q</td><td>工具栏 / 命令面板</td></tr><tr><td>今日日记</td><td>Ctrl+Shift+D</td><td>⌘+Shift+D</td><td>命令面板</td></tr><tr><td>复习卡片</td><td>Ctrl+Shift+R</td><td>⌘+Shift+R</td><td>快速 Ribbon</td></tr><tr><td>查词</td><td>Ctrl+Shift+W</td><td>⌘+Shift+W</td><td>工具栏</td></tr><tr><td>编辑器或输入框翻译</td><td>Ctrl+Shift+U</td><td>⌘+Shift+U</td><td>命令面板</td></tr><tr><td>安全预检</td><td>Ctrl+Shift+L</td><td>⌘+Shift+L</td><td>命令面板</td></tr><tr><td>定位当前文件</td><td>Ctrl+Shift+E</td><td>⌘+Shift+E</td><td>文件菜单</td></tr><tr><td>大纲</td><td>Ctrl+Shift+O</td><td>⌘+Shift+O</td><td>侧栏</td></tr><tr><td>反向链接</td><td>Ctrl+Shift+B</td><td>⌘+Shift+B</td><td>侧栏</td></tr></tbody></table></div>
+  <h3>KN 命令</h3><ul><li>中文标题创建笔记</li><li>格式化当前笔记</li><li>运行安全预检</li><li>英文查词</li><li>翻译所选文字</li><li>翻译当前输入框</li><li>恢复当前笔记的最近格式化快照</li></ul>
+  <h3>正式开始的最短路径</h3><ol><li>打开 Home → 运行原生 SRS 复习命令。</li><li>中文标题创建笔记 → 检查英文文件名和中文 alias。</li><li>按模板深入学习 → 创建机器可判题。</li><li>整理到 MOC → 项目实践 → 博客输出。</li><li>停止写入 → Pull → 检查 diff → Commit → Pull → Push。</li><li>每周复盘，每月恢复演练。</li></ol>
 </section>
 
 <section id="verification-notes" class="chapter">

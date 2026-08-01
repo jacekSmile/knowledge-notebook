@@ -9,6 +9,7 @@ import {
 } from "obsidian";
 import { formatMarkdown, onlyScheduleCommentsChanged, type TextEdit } from "./formatter";
 import { LanguageService, WordLookupModal } from "./language";
+import { ChineseTitleNoteModal } from "./note-creator";
 import { runPreflight } from "./preflight";
 import { parseQuiz, QuizRenderChild } from "./quiz";
 import { RecoveryStore } from "./recovery";
@@ -19,21 +20,36 @@ import {
 } from "./settings";
 
 class TranslationModal extends Modal {
-  constructor(app: Plugin["app"], private readonly service: LanguageService, private readonly source: string) { super(app); }
+  constructor(
+    app: Plugin["app"],
+    private readonly service: LanguageService,
+    private readonly source: string,
+    private readonly accept?: (translated: string) => void,
+  ) { super(app); }
   override onOpen(): void {
     this.contentEl.empty();
     this.contentEl.createEl("h2", { text: "手动翻译" });
     this.contentEl.createEl("p", { text: "只有点击“开始翻译”后，所选文字才会发送到许可域名。" });
+    const target = this.contentEl.createEl("select", { attr: { "aria-label": "目标语言" } });
+    target.createEl("option", { text: "翻译为英文", attr: { value: "en" } });
+    target.createEl("option", { text: "翻译为中文", attr: { value: "zh-CN" } });
+    target.value = /\p{Script=Han}/u.test(this.source) ? "en" : "zh-CN";
     const output = this.contentEl.createEl("textarea", { attr: { rows: "8", readonly: "true", "aria-label": "翻译结果" } });
     const actions = this.contentEl.createDiv({ cls: "kn-quiz__actions" });
+    let translated = "";
     actions.createEl("button", { text: "开始翻译" }).addEventListener("click", async () => {
       output.value = "正在翻译……";
-      try { output.value = (await this.service.translate(this.source)).text; }
+      try { translated = (await this.service.translate(this.source, "auto", target.value)).text; output.value = translated; }
       catch (error) { output.value = error instanceof Error ? error.message : String(error); }
     });
+    if (this.accept) actions.createEl("button", { text: "使用结果", cls: "mod-cta" }).addEventListener("click", () => {
+      if (!translated) { new Notice("请先完成翻译。", 3000); return; }
+      this.accept?.(translated);
+      this.close();
+    });
     actions.createEl("button", { text: "复制结果" }).addEventListener("click", async () => {
-      if (!output.value) return;
-      await navigator.clipboard.writeText(output.value);
+      if (!translated) return;
+      await navigator.clipboard.writeText(translated);
       new Notice("翻译结果已复制。", 3000);
     });
   }
@@ -53,6 +69,7 @@ export default class KnowledgeNotebookTools extends Plugin {
     this.language = new LanguageService(this.app, this.settings);
     this.recovery = new RecoveryStore(this.app);
     this.status = this.addStatusBarItem();
+    this.status.addClass("current-line-note-count-status");
     this.status.setText("KN：准备就绪");
     this.addSettingTab(new KnowledgeNotebookSettingTab(this.app, this, this.settings, {
       save: async () => this.saveData(this.settings),
@@ -71,12 +88,19 @@ export default class KnowledgeNotebookTools extends Plugin {
     });
 
     this.addCommand({ id: "format-current-note", name: "格式化当前笔记", editorCallback: (editor, view) => void this.formatEditor(editor, view.file) });
+    this.addCommand({ id: "create-note-from-chinese-title", name: "中文标题创建笔记", callback: () => new ChineseTitleNoteModal(this.app, this.language).open() });
     this.addCommand({ id: "run-preflight", name: "运行安全预检", callback: () => void this.preflight() });
     this.addCommand({ id: "lookup-word", name: "英文查词", editorCallback: (editor) => new WordLookupModal(this.app, this.language, editor.getSelection()).open() });
     this.addCommand({ id: "translate-selection", name: "翻译所选文字", editorCheckCallback: (checking, editor) => {
       const selection = editor.getSelection().trim();
       if (!selection) return false;
-      if (!checking) new TranslationModal(this.app, this.language, selection).open();
+      if (!checking) new TranslationModal(this.app, this.language, selection, (translated) => editor.replaceSelection(translated)).open();
+      return true;
+    }});
+    this.addCommand({ id: "translate-focused-input", name: "翻译当前输入框", checkCallback: (checking) => {
+      const input = this.focusedTextInput();
+      if (!input) return false;
+      if (!checking) this.openInputTranslation(input);
       return true;
     }});
     this.addCommand({ id: "restore-latest-format-snapshot", name: "恢复当前笔记的最近格式化快照", checkCallback: (checking) => {
@@ -102,6 +126,14 @@ export default class KnowledgeNotebookTools extends Plugin {
         this.schedule(file.path, () => void this.formatFile(file));
       }
     }));
+    this.registerDomEvent(document, "keydown", (event) => {
+      if (!(event.ctrlKey || event.metaKey) || !event.shiftKey || event.key.toLocaleLowerCase() !== "u") return;
+      const input = this.focusedTextInput();
+      if (!input) return;
+      event.preventDefault();
+      event.stopPropagation();
+      this.openInputTranslation(input);
+    }, true);
     this.app.workspace.onLayoutReady(() => void this.initializeSeen());
   }
 
@@ -117,6 +149,29 @@ export default class KnowledgeNotebookTools extends Plugin {
       task();
     }, this.settings.idleDelayMs));
     this.status.setText(`KN：等待格式化 ${this.timers.size}`);
+  }
+
+  private focusedTextInput(): HTMLInputElement | HTMLTextAreaElement | null {
+    const active = document.activeElement;
+    if (active instanceof HTMLTextAreaElement) return active;
+    if (active instanceof HTMLInputElement && !["button", "checkbox", "file", "hidden", "radio", "range", "submit"].includes(active.type)) return active;
+    return null;
+  }
+
+  private openInputTranslation(input: HTMLInputElement | HTMLTextAreaElement): void {
+    const start = input.selectionStart ?? 0;
+    const end = input.selectionEnd ?? input.value.length;
+    const hasSelection = end > start;
+    const source = (hasSelection ? input.value.slice(start, end) : input.value).trim();
+    if (!source) { new Notice("当前输入框没有可翻译文字。", 3000); return; }
+    const replaceFrom = hasSelection ? start : 0;
+    const replaceTo = hasSelection ? end : input.value.length;
+    new TranslationModal(this.app, this.language, source, (translated) => {
+      input.setRangeText(translated, replaceFrom, replaceTo, "end");
+      input.dispatchEvent(new InputEvent("input", { bubbles: true, inputType: "insertReplacementText", data: translated }));
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+      input.focus();
+    }).open();
   }
 
   private async initializeSeen(): Promise<void> {

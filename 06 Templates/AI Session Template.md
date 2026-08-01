@@ -9,9 +9,6 @@ model:
 
 # <% tp.file.title %>
 
-> [!warning] Verification boundary
-> AI output is an untrusted draft. Record no credentials and verify every claim, command, citation and generated question before retaining it.
-
 ## My question and supplied context
 
 

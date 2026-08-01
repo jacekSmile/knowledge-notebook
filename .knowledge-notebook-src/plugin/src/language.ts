@@ -73,12 +73,15 @@ export class LanguageService {
     const cleaned = text.trim();
     if (!cleaned) throw new Error("没有可翻译的文字。");
     if (cleaned.length > 1000) throw new Error("一次最多翻译 1000 个字符。");
+    if (!["auto", "zh-CN", "en"].includes(from) || !["zh-CN", "en"].includes(to)) throw new Error("当前只允许中英文互译。");
     const url = `https://${this.settings.translationDomain}/get?q=${encodeURIComponent(cleaned)}&langpair=${encodeURIComponent(`${from}|${to}`)}`;
     assertDomain(url, this.settings.translationDomain);
     const response = await requestUrl({ url, method: "GET", throw: false });
     const translated = (response.json as { responseData?: { translatedText?: string } } | undefined)?.responseData?.translatedText;
-    if (response.status !== 200 || !translated) throw new Error(`翻译失败（HTTP ${response.status}）。`);
-    return { text: translated, source: url };
+    if (response.status !== 200 || !translated || /MYMEMORY WARNING/iu.test(translated)) throw new Error(`翻译失败（HTTP ${response.status}）。`);
+    const decoder = document.createElement("textarea");
+    decoder.innerHTML = translated;
+    return { text: decoder.value, source: url };
   }
 
   async playAudio(entry: DictionaryEntry): Promise<void> {

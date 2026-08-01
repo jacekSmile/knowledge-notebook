@@ -1,17 +1,49 @@
 ---
 aliases:
   - 项目实践地图
+type: moc
+obsidianUIMode: preview
+domain: projects
 tags:
   - moc/projects
+cssclasses:
+  - readonly
 ---
 
 # Projects MOC
 
+## Active
+
 ```dataview
-TABLE status AS "状态", next_action AS "下一步", file.mtime AS "更新"
+TABLE WITHOUT ID file.link AS "项目", aliases[0] AS "中文", next_action AS "下一步", repository AS "仓库", file.mtime AS "更新"
 FROM "04 Projects"
-WHERE file.name != "Projects MOC"
+WHERE status = "active"
 SORT file.mtime DESC
 ```
 
-每个项目必须有目标、完成定义、下一步行动、决策记录、验证证据和复盘。
+## Paused
+
+```dataview
+TABLE WITHOUT ID file.link AS "项目", aliases[0] AS "中文", next_action AS "下一步", file.mtime AS "更新"
+FROM "04 Projects"
+WHERE status = "paused"
+SORT file.mtime DESC
+```
+
+## Done
+
+```dataview
+TABLE WITHOUT ID file.link AS "项目", aliases[0] AS "中文", repository AS "仓库", file.mtime AS "完成时间"
+FROM "04 Projects"
+WHERE status = "done"
+SORT file.mtime DESC
+```
+
+## Open tasks
+
+```dataview
+TASK
+FROM "04 Projects"
+WHERE !completed
+GROUP BY file.link
+```

@@ -16,7 +16,9 @@ duration:
 
 ## Timestamped notes
 
+<!-- kn-format: off -->
 - `00:00`
+<!-- kn-format: on -->
 
 ## Claims to verify
 

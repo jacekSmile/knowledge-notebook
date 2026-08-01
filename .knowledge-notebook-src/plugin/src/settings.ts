@@ -36,7 +36,7 @@ export class KnowledgeNotebookSettingTab extends PluginSettingTab {
     this.containerEl.empty();
     this.containerEl.createEl("h2", { text: "Knowledge Notebook Tools" });
     this.containerEl.createEl("p", {
-      text: "规则版本 1.0.0。联网功能只会在你点击查词、翻译、播放音频或下载离线词典后执行。",
+      text: "规则版本 1.1.0。联网功能只会在你点击标题翻译、查词、翻译、播放音频或下载离线词典后执行。",
     });
     new Setting(this.containerEl)
       .setName("停止输入后自动格式化")
