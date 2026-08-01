@@ -89,18 +89,25 @@ test("alias pills keep text and remove icon vertically aligned", async ({ page }
 });
 
 test("dictionary layout stays readable without horizontal overflow", async ({ page }) => {
-  await page.setContent(`<!doctype html><meta charset="utf-8"><style>${baseCss}${pluginCss}</style>
+  await page.setContent(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${baseCss}${pluginCss}</style>
     <div class="modal kn-language-modal"><div class="modal-content kn-language"><h2>英文查词</h2>
       <div class="kn-language__search"><input type="search" value="hello"><button class="mod-cta">查词</button></div>
       <div class="kn-language__result"><div class="kn-language__heading"><h2>hello</h2><span class="kn-language__source">有道词典</span></div>
       <div class="kn-language__phonetics"><span>英 /həˈləʊ/</span><span>美 /həˈloʊ/</span></div>
       <div class="kn-quiz__actions kn-language__actions"><button>英音</button><button>美音</button><button class="mod-cta">保存</button><a class="kn-language__link">有道</a></div>
-      <section class="kn-language__section"><h3>释义</h3><ul><li>int. 喂，你好</li><li>n. 招呼，问候</li></ul></section>
-      <section class="kn-language__section"><h3>例句</h3><div class="kn-language__example"><p>Hello, this is John Thompson.</p><p class="kn-language__translation">你好，我是约翰·汤普森。</p><button class="kn-language__small-button">播放</button></div></section>
+      <section class="kn-language__section"><h3>释义</h3><div class="kn-language__table-wrap"><table class="kn-language__table"><thead><tr><th>词性</th><th>中文释义</th></tr></thead><tbody><tr><td data-label="词性" class="kn-language__pos-cell">int.</td><td data-label="中文释义">喂，你好</td></tr></tbody></table></div></section>
+      <section class="kn-language__section"><h3>英英释义</h3><ol class="kn-language__definitions"><li class="kn-language__definition"><div class="kn-language__definition-meta"><span class="kn-language__pos">CONVENTION</span><span class="kn-language__definition-source">Collins</span></div><p class="kn-language__definition-en">You say “hello” to someone when you meet them.</p><p class="kn-language__definition-zh">你好（打招呼用语）</p></li></ol></section>
+      <section class="kn-language__section"><h3>例句</h3><div class="kn-language__table-wrap"><table class="kn-language__table"><thead><tr><th>英文例句</th><th>中文翻译</th><th>发音</th></tr></thead><tbody><tr><td data-label="英文例句" class="kn-language__example-en">Hello, this is John Thompson.</td><td data-label="中文翻译" class="kn-language__example-zh">你好，我是约翰·汤普森。<span class="kn-language__machine-badge">自动翻译</span></td><td data-label="发音" class="kn-language__audio-cell"><button class="kn-language__small-button">播放</button></td></tr></tbody></table></div></section>
+      <section class="kn-language__section"><h3>搭配</h3><div class="kn-language__table-wrap"><table class="kn-language__table"><thead><tr><th>英文搭配</th><th>中文释义</th></tr></thead><tbody><tr><td data-label="英文搭配" class="kn-language__phrase">say hello</td><td data-label="中文释义">打招呼；问好</td></tr></tbody></table></div></section>
       </div></div></div>`);
   const overflow = await page.locator(".kn-language-modal").evaluate((modal) => modal.scrollWidth - modal.clientWidth);
   expect(overflow).toBeLessThanOrEqual(1);
   for (const selector of [".kn-language__search input", ".kn-language__search button", ".kn-language__small-button"]) {
     await expect(page.locator(selector)).toBeVisible();
   }
+  await expect(page.locator(".kn-language__definition-en")).toHaveText("You say “hello” to someone when you meet them.");
+  await expect(page.locator(".kn-language__definition-zh")).toHaveText("你好（打招呼用语）");
+  await expect(page.locator(".kn-language__table")).toHaveCount(3);
+  const tableDisplay = await page.locator(".kn-language__table").first().evaluate((table) => getComputedStyle(table).display);
+  expect(tableDisplay).toBe((page.viewportSize()?.width ?? 1000) <= 600 ? "block" : "table");
 });

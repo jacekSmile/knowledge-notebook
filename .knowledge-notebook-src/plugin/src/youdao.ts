@@ -6,6 +6,7 @@ export interface YoudaoExample {
   source: string;
   sourceUrl: string;
   voiceKey: string;
+  translationProvider?: string;
 }
 
 export interface YoudaoDefinition {
@@ -146,6 +147,7 @@ export function normalizeYoudaoData(data: YoudaoData): YoudaoData {
         source: cleanDictionaryText(example.source),
         sourceUrl: example.sourceUrl,
         voiceKey: cleanVoiceKey(example.voiceKey),
+        ...(example.translationProvider ? { translationProvider: cleanDictionaryText(example.translationProvider) } : {}),
       })),
     })),
     etymology: data.etymology.map((item) => ({ meaning: cleanDictionaryText(item.meaning), analysis: cleanDictionaryText(item.analysis) })),
@@ -155,6 +157,7 @@ export function normalizeYoudaoData(data: YoudaoData): YoudaoData {
       source: cleanDictionaryText(example.source),
       sourceUrl: example.sourceUrl,
       voiceKey: cleanVoiceKey(example.voiceKey),
+      ...(example.translationProvider ? { translationProvider: cleanDictionaryText(example.translationProvider) } : {}),
     })),
     phrases: data.phrases.map((item) => ({ phrase: cleanDictionaryText(item.phrase), chinese: cleanDictionaryText(item.chinese) })),
     synonyms: data.synonyms.map((item) => ({
@@ -437,6 +440,7 @@ export function buildYoudaoWordMarkdown(data: YoudaoData, sourceUrl: string, aud
       const audioPath = audio.examples[index];
       if (audioPath) metadata.push(`![[${audioPath}]]`);
       if (example.source) metadata.push(example.sourceUrl ? `[${markdownText(example.source)}](${example.sourceUrl})` : markdownText(example.source));
+      if (example.translationProvider) metadata.push(`中文由 ${markdownText(example.translationProvider)} 自动翻译`);
       if (metadata.length > 0) lines.push(`> ${metadata.join("　")}`);
       lines.push(">");
     });

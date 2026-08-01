@@ -90,7 +90,14 @@ test("normalizes cached result data without changing URLs", () => {
     exams: [],
     definitions: [],
     etymology: [],
-    examples: [],
+    examples: [{
+      english: "Hello, world.",
+      chinese: "你 好 , 世 界 !",
+      source: "",
+      sourceUrl: "",
+      voiceKey: "",
+      translationProvider: " MyMemory ",
+    }],
     phrases: [],
     synonyms: [],
     comparisons: [],
@@ -102,6 +109,8 @@ test("normalizes cached result data without changing URLs", () => {
   assert.equal(data.word, "hello");
   assert.equal(data.meanings[0].partOfSpeech, "int.");
   assert.equal(data.meanings[0].chinese, "你好，世界！");
+  assert.equal(data.examples[0].chinese, "你好，世界！");
+  assert.equal(data.examples[0].translationProvider, "MyMemory");
   assert.equal(data.encyclopediaUrl, "https://example.com/a b");
 });
 
@@ -120,6 +129,7 @@ test("parses rich Youdao fields and strips injected contamination", () => {
 test("builds a word note without persistent audio until save supplies file paths", () => {
   const data = parseYoudaoJson(fixture, "hello");
   assert.ok(data);
+  data.examples[0].translationProvider = "MyMemory";
   const transientOnly = buildYoudaoWordMarkdown(data, "https://www.youdao.com/result?word=hello&lang=en", { uk: "", us: "", examples: [] }, "2026-08-01");
   assert.doesNotMatch(transientOnly, /\.mp3|dictvoice/iu);
   const saved = buildYoudaoWordMarkdown(data, "https://www.youdao.com/result?word=hello&lang=en", {
@@ -130,6 +140,7 @@ test("builds a word note without persistent audio until save supplies file paths
   assert.match(saved, /!\[\[07 Attachments\/Audio\/hello\.uk\.mp3\]\]/u);
   assert.match(saved, /tags:\n  - english\/vocabulary\n  - flashcards/u);
   assert.match(saved, /type: text[\s\S]*answer: hello/u);
+  assert.match(saved, /中文由 MyMemory 自动翻译/u);
 });
 
 test("constructs only constrained Youdao voice URLs", () => {

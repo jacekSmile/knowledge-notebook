@@ -52,12 +52,23 @@ function section(root: HTMLElement, title: string): HTMLElement {
   return element;
 }
 
+function resultTable(root: HTMLElement, label: string, headings: string[]): HTMLTableSectionElement {
+  const wrapper = root.createDiv({ cls: "kn-language__table-wrap" });
+  const table = wrapper.createEl("table", { cls: "kn-language__table", attr: { "aria-label": label } });
+  const headingRow = table.createEl("thead").createEl("tr");
+  for (const heading of headings) headingRow.createEl("th", { text: heading, attr: { scope: "col" } });
+  return table.createEl("tbody");
+}
+
+function resultCell(row: HTMLTableRowElement, label: string, text = "", className = ""): HTMLTableCellElement {
+  return row.createEl("td", { text, cls: className, attr: { "data-label": label } });
+}
+
 export class LanguageService {
   private readonly cacheRoot: string;
   private readonly cachePath: string;
   private transientPlayer: HTMLAudioElement | null = null;
-  private transientUrls = new Set<string>();
-  private audioSession = 0;
+  private stopTransientAudio: ((reason: "ended" | "stopped" | "error", error?: Error) => void) | null = null;
 
   constructor(private readonly app: App, private readonly settings: KnowledgeNotebookSettings) {
     this.cacheRoot = normalizePath(`${app.vault.configDir}/plugins/knowledge-notebook-tools/device-cache`);
@@ -156,33 +167,70 @@ export class LanguageService {
     return { text: decoder.value, source: url };
   }
 
-  async playAudio(url: string): Promise<void> {
+  async translateMissingExamples(wordInput: string, result: YoudaoLookupResult): Promise<YoudaoLookupResult> {
+    const missing = [...new Set(result.data.examples.slice(0, 8).filter((example) => example.english && !example.chinese).map((example) => example.english))];
+    if (missing.length === 0) return result;
+    const translated = new Map<string, string>();
+    await Promise.all(missing.map(async (english) => {
+      try {
+        const response = await this.translate(english, "en", "zh-CN");
+        if (response.text.trim() && response.text.trim() !== english.trim()) translated.set(english, response.text);
+      } catch { /* one unavailable translation must not fail the dictionary lookup */ }
+    }));
+    if (translated.size === 0) return result;
+    const data = normalizeYoudaoData({
+      ...result.data,
+      examples: result.data.examples.map((example) => {
+        const chinese = example.chinese || translated.get(example.english) || "";
+        return chinese === example.chinese ? example : { ...example, chinese, translationProvider: "MyMemory" };
+      }),
+    });
+    const word = safeEnglishWord(wordInput || data.word);
+    if (word) {
+      try { await this.storeLookup(word, { data, source: result.source, sourceUrl: result.sourceUrl }); }
+      catch { /* translated text can still be displayed when the device cache is unavailable */ }
+    }
+    return { ...result, data };
+  }
+
+  async playAudio(
+    url: string,
+    onFinished?: (reason: "ended" | "stopped" | "error", error?: Error) => void,
+  ): Promise<void> {
     assertDomain(url, YOUDAO_AUDIO_DOMAIN);
     this.releaseTransientAudio();
-    const session = this.audioSession;
-    const response = await this.request(url, true);
-    if (session !== this.audioSession) return;
-    const objectUrl = URL.createObjectURL(new Blob([response.arrayBuffer], { type: "audio/mpeg" }));
-    this.transientUrls.add(objectUrl);
-    const player = new Audio(objectUrl);
+    const player = new Audio(url);
+    player.preload = "auto";
     this.transientPlayer = player;
-    const release = (): void => {
-      URL.revokeObjectURL(objectUrl);
-      this.transientUrls.delete(objectUrl);
+    let settled = false;
+    const finish = (reason: "ended" | "stopped" | "error", error?: Error): void => {
+      if (settled) return;
+      settled = true;
+      player.pause();
+      player.removeAttribute("src");
+      player.load();
       if (this.transientPlayer === player) this.transientPlayer = null;
+      if (this.stopTransientAudio === finish) this.stopTransientAudio = null;
+      onFinished?.(reason, error);
     };
-    player.addEventListener("ended", release, { once: true });
-    player.addEventListener("error", release, { once: true });
+    this.stopTransientAudio = finish;
+    player.addEventListener("ended", () => finish("ended"), { once: true });
+    player.addEventListener("error", () => finish("error", new Error("发音音频加载或解码失败。")), { once: true });
     try { await player.play(); }
-    catch (error) { release(); throw error; }
+    catch (error) {
+      const message = error instanceof Error && error.name === "NotAllowedError"
+        ? "发音被系统阻止，请再次点击播放。"
+        : error instanceof Error ? error.message : "发音播放失败。";
+      const failure = new Error(message);
+      finish("error", failure);
+      throw failure;
+    }
   }
 
   releaseTransientAudio(): void {
-    this.audioSession += 1;
-    this.transientPlayer?.pause();
+    this.stopTransientAudio?.("stopped");
+    this.stopTransientAudio = null;
     this.transientPlayer = null;
-    for (const url of this.transientUrls) URL.revokeObjectURL(url);
-    this.transientUrls.clear();
   }
 
   private async preparePersistentAudio(word: string, data: YoudaoData): Promise<{
@@ -260,13 +308,16 @@ export class WordLookupModal extends Modal {
     const input = search.createEl("input", { type: "search", value: this.initial, attr: { placeholder: "英文单词", autocomplete: "off", "aria-label": "英文单词" } });
     const lookup = search.createEl("button", { text: "查词", cls: "mod-cta" });
     const output = this.contentEl.createDiv({ cls: "kn-language__result", attr: { "aria-live": "polite" } });
+    let lookupSequence = 0;
 
     const run = async (): Promise<void> => {
+      const currentLookup = ++lookupSequence;
       this.service.releaseTransientAudio();
       lookup.disabled = true;
       output.setText("查询中……");
       try {
-        const result = await this.service.lookup(input.value);
+        let result = await this.service.lookup(input.value);
+        const missingExampleCells = new Map<number, HTMLTableCellElement>();
         output.empty();
         const heading = output.createDiv({ cls: "kn-language__heading" });
         heading.createEl("h2", { text: result.data.word });
@@ -275,14 +326,34 @@ export class WordLookupModal extends Modal {
         if (result.data.ukPhonetic) phonetics.createSpan({ text: `英 ${result.data.ukPhonetic}` });
         if (result.data.usPhonetic) phonetics.createSpan({ text: `美 ${result.data.usPhonetic}` });
         const actions = output.createDiv({ cls: "kn-quiz__actions kn-language__actions" });
-        const audioAction = (label: string, url: string): void => {
-          actions.createEl("button", { text: label }).addEventListener("click", async () => {
-            try { await this.service.playAudio(url); }
-            catch (error) { new Notice(error instanceof Error ? error.message : String(error), 7000); }
+        const audioAction = (root: HTMLElement, label: string, url: string, className = ""): void => {
+          const button = root.createEl("button", { text: label, cls: className });
+          button.addEventListener("click", async () => {
+            let errorReported = false;
+            const reset = (): void => {
+              if (!button.isConnected) return;
+              button.disabled = false;
+              button.setText(label);
+            };
+            button.disabled = true;
+            button.setText("加载中……");
+            try {
+              await this.service.playAudio(url, (_reason, error) => {
+                reset();
+                if (error) {
+                  errorReported = true;
+                  new Notice(error.message, 7000);
+                }
+              });
+              if (button.isConnected && button.disabled) button.setText("播放中");
+            } catch (error) {
+              reset();
+              if (!errorReported) new Notice(error instanceof Error ? error.message : String(error), 7000);
+            }
           });
         };
-        audioAction("英音", youdaoWordVoiceUrl(result.data.word, "uk", result.data.ukVoiceKey));
-        audioAction("美音", youdaoWordVoiceUrl(result.data.word, "us", result.data.usVoiceKey));
+        audioAction(actions, "英音", youdaoWordVoiceUrl(result.data.word, "uk", result.data.ukVoiceKey));
+        audioAction(actions, "美音", youdaoWordVoiceUrl(result.data.word, "us", result.data.usVoiceKey));
         const save = actions.createEl("button", { text: "保存", cls: "mod-cta" });
         save.addEventListener("click", async () => {
           save.disabled = true;
@@ -298,36 +369,54 @@ export class WordLookupModal extends Modal {
         const sourceLink = actions.createEl("a", { text: "有道", cls: "kn-language__link", attr: { href: result.sourceUrl, target: "_blank", rel: "noopener" } });
 
         if (result.data.meanings.length > 0) {
-          const meanings = section(output, "释义").createEl("ul");
-          for (const item of result.data.meanings) meanings.createEl("li", { text: `${item.partOfSpeech ? `${item.partOfSpeech} ` : ""}${item.chinese}` });
+          const meanings = resultTable(section(output, "释义"), "中文释义", ["词性", "中文释义"]);
+          for (const item of result.data.meanings) {
+            const row = meanings.createEl("tr");
+            resultCell(row, "词性", item.partOfSpeech || "—", "kn-language__pos-cell");
+            resultCell(row, "中文释义", item.chinese);
+          }
         }
         if (result.data.forms.length > 0) {
           const forms = section(output, "变形").createDiv({ cls: "kn-language__chips" });
           for (const item of result.data.forms) forms.createSpan({ text: `${item.name} ${item.value}` });
         }
         if (result.data.definitions.length > 0) {
-          const definitions = section(output, "英英释义").createEl("ol");
+          const definitions = section(output, "英英释义").createEl("ol", { cls: "kn-language__definitions" });
           for (const item of result.data.definitions.slice(0, 12)) {
-            const row = definitions.createEl("li");
-            row.createSpan({ text: `${item.partOfSpeech ? `${item.partOfSpeech} ` : ""}${item.definition}${item.chinese ? `　${item.chinese}` : ""}` });
+            const row = definitions.createEl("li", { cls: "kn-language__definition" });
+            const meta = row.createDiv({ cls: "kn-language__definition-meta" });
+            if (item.partOfSpeech) meta.createSpan({ cls: "kn-language__pos", text: item.partOfSpeech });
+            if (item.source) meta.createSpan({ cls: "kn-language__definition-source", text: item.source });
+            if (item.definition) row.createEl("p", { cls: "kn-language__definition-en", text: item.definition });
+            if (item.chinese) row.createEl("p", { cls: "kn-language__definition-zh", text: item.chinese });
           }
         }
         if (result.data.examples.length > 0) {
-          const examples = section(output, "例句").createDiv();
-          result.data.examples.slice(0, 8).forEach((item) => {
-            const row = examples.createDiv({ cls: "kn-language__example" });
-            row.createEl("p", { text: item.english });
-            if (item.chinese) row.createEl("p", { cls: "kn-language__translation", text: item.chinese });
+          const examples = resultTable(section(output, "例句"), "中英对照例句", ["英文例句", "中文翻译", "发音"]);
+          result.data.examples.slice(0, 8).forEach((item, index) => {
+            const row = examples.createEl("tr");
+            const english = resultCell(row, "英文例句", item.english, "kn-language__example-en");
+            if (item.source) english.createDiv({ cls: "kn-language__example-source", text: item.source });
+            const chinese = resultCell(row, "中文翻译", item.chinese, "kn-language__example-zh");
+            if (item.translationProvider) chinese.createSpan({ cls: "kn-language__machine-badge", text: "自动翻译" });
+            if (!item.chinese) {
+              chinese.setText("翻译中……");
+              chinese.addClass("is-pending");
+              missingExampleCells.set(index, chinese);
+            }
+            const audio = resultCell(row, "发音", "", "kn-language__audio-cell");
             const voiceUrl = youdaoSentenceVoiceUrl(item.voiceKey);
-            if (voiceUrl) row.createEl("button", { text: "播放", cls: "kn-language__small-button" }).addEventListener("click", async () => {
-              try { await this.service.playAudio(voiceUrl); }
-              catch (error) { new Notice(error instanceof Error ? error.message : String(error), 7000); }
-            });
+            if (voiceUrl) audioAction(audio, "播放", voiceUrl, "kn-language__small-button");
+            else audio.setText("—");
           });
         }
         if (result.data.phrases.length > 0) {
-          const phrases = section(output, "搭配").createEl("ul");
-          for (const item of result.data.phrases.slice(0, 15)) phrases.createEl("li", { text: `${item.phrase}　${item.chinese}` });
+          const phrases = resultTable(section(output, "搭配"), "常用搭配", ["英文搭配", "中文释义"]);
+          for (const item of result.data.phrases.slice(0, 15)) {
+            const row = phrases.createEl("tr");
+            resultCell(row, "英文搭配", item.phrase, "kn-language__phrase");
+            resultCell(row, "中文释义", item.chinese || "—");
+          }
         }
         if (result.data.etymology.length > 0) {
           const etymology = section(output, "词源").createEl("ul");
@@ -340,6 +429,25 @@ export class WordLookupModal extends Modal {
         if (result.data.comparisons.length > 0) {
           const comparisons = section(output, "辨析").createEl("ul");
           for (const group of result.data.comparisons) for (const item of group.usages) comparisons.createEl("li", { text: `${item.word}：${item.usage}` });
+        }
+        if (missingExampleCells.size > 0) {
+          void this.service.translateMissingExamples(input.value, result).then((completed) => {
+            if (currentLookup !== lookupSequence || !output.isConnected) return;
+            result = completed;
+            for (const [index, cell] of missingExampleCells) {
+              const example = completed.data.examples[index];
+              cell.empty();
+              cell.removeClass("is-pending");
+              cell.setText(example?.chinese || "暂无中文");
+              if (example?.translationProvider) cell.createSpan({ cls: "kn-language__machine-badge", text: "自动翻译" });
+            }
+          }).catch(() => {
+            if (currentLookup !== lookupSequence || !output.isConnected) return;
+            for (const cell of missingExampleCells.values()) {
+              cell.removeClass("is-pending");
+              cell.setText("暂无中文");
+            }
+          });
         }
       } catch (error) { output.setText(error instanceof Error ? error.message : String(error)); }
       finally { lookup.disabled = false; }

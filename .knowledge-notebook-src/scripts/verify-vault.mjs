@@ -126,6 +126,7 @@ if (/_processReview|\.click\(\).*SRS|card_id/iu.test(customRuntime)) throw new E
 for (const command of ["create-note-from-chinese-title", "translate-focused-input", "translate-selection"]) if (!customRuntime.includes(command)) throw new Error(`custom plugin command missing: ${command}`);
 if (!customRuntime.includes("dict.youdao.com")) throw new Error("custom plugin is not using the approved Youdao dictionary path");
 if (!customRuntime.includes("normalizeYoudaoData")) throw new Error("custom plugin does not normalize Youdao results");
+for (const feature of ["translateMissingExamples", "translationProvider", "kn-language__table"]) if (!customRuntime.includes(feature)) throw new Error(`custom dictionary feature missing: ${feature}`);
 for (const configDir of [".obsidian", ".obsidian-mobile"]) {
   const languageSettings = JSON.parse(await readFile(resolve(vault, configDir, "plugins/knowledge-notebook-tools/data.json"), "utf8"));
   if (languageSettings.dictionaryDomain !== "dict.youdao.com" || "offlineDictionaryDomain" in languageSettings) throw new Error(`${configDir}: language settings are not Youdao-only`);
@@ -134,6 +135,7 @@ try {
   const languageSource = await readFile(resolve(vault, ".knowledge-notebook-src/plugin/src/language.ts"), "utf8");
   const playAudioSource = languageSource.match(/async playAudio\([\s\S]*?\n  releaseTransientAudio\(\)/u)?.[0] ?? "";
   if (!playAudioSource || /createBinary|adapter\.write/u.test(playAudioSource)) throw new Error("transient audio playback may persist data");
+  if (/await this\.request/u.test(playAudioSource) || !/new Audio\(url\)/u.test(playAudioSource)) throw new Error("preview audio may lose the user's playback gesture");
   if (!/async saveWord\([\s\S]*?createBinary/u.test(languageSource)) throw new Error("saved words do not persist downloaded audio");
   const youdaoSource = await readFile(resolve(vault, ".knowledge-notebook-src/plugin/src/youdao.ts"), "utf8");
   if (!/normalizeYoudaoData/u.test(languageSource) || !/normalizeYoudaoData/u.test(youdaoSource) || !/\\u200B-\\u200D\\u2060\\uFEFF/u.test(youdaoSource)) throw new Error("Youdao display, cache, and Markdown normalization is incomplete");
