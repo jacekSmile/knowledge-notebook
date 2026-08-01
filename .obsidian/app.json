@@ -1,0 +1,31 @@
+{
+  "attachmentFolderPath": "07 Attachments",
+  "alwaysUpdateLinks": true,
+  "newFileLocation": "folder",
+  "newFileFolderPath": "00 Inbox",
+  "useMarkdownLinks": false,
+  "newLinkFormat": "shortest",
+  "defaultViewMode": "source",
+  "livePreview": true,
+  "strictLineBreaks": false,
+  "foldHeading": true,
+  "foldIndent": true,
+  "showIndentGuide": true,
+  "tabSize": 4,
+  "useTab": false,
+  "spellcheck": false,
+  "autoPairBrackets": true,
+  "autoPairMarkdown": true,
+  "smartIndentList": true,
+  "showInlineTitle": true,
+  "readableLineLength": true,
+  "trashOption": "local",
+  "promptDelete": true,
+  "showUnsupportedFiles": false,
+  "userIgnoreFilters": [
+    "07 Attachments/"
+  ],
+  "vimMode": true,
+  "showLineNumber": true,
+  "propertiesInDocument": "visible"
+}

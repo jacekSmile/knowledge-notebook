@@ -1,0 +1,10 @@
+{
+  "theme": "obsidian",
+  "accentColor": "#82aaff",
+  "baseFontSize": 17,
+  "showViewHeader": true,
+  "nativeMenus": false,
+  "enabledCssSnippets": [
+    "tokyonight-moon-nvim"
+  ]
+}

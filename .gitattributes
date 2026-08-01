@@ -1,0 +1,24 @@
+# Preserve the exact bytes written by the formatter on every platform.
+* -text
+
+# Keep readable diffs without Git line-ending conversion.
+*.md -text diff
+*.html -text diff
+*.css -text diff
+*.js -text diff
+*.mjs -text diff
+*.ts -text diff
+*.json -text diff
+*.txt -text diff
+*.yml -text diff
+*.yaml -text diff
+
+# Binary assets.
+*.mp3 binary
+*.wav binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.pdf binary
+*.zip binary

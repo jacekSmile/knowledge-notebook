@@ -1,0 +1,5 @@
+{
+  "displayTemplate": "{{File name}} │ {{Total lines}}L │ {{Note count}} 字 │ Ln {{Cursor line}}:{{Cursor column}}",
+  "useThousandsSeparator": true,
+  "countingMode": "noWhitespace"
+}

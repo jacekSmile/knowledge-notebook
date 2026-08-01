@@ -1,0 +1,553 @@
+{
+  "choices": [
+    {
+      "id": "kn-inbox",
+      "name": "1 收件箱速记 Inbox",
+      "type": "Template",
+      "command": true,
+      "templatePath": "06 Templates/Inbox Template.md",
+      "fileNameFormat": {
+        "enabled": true,
+        "format": "{{VALUE:标题（中英文皆可）}}"
+      },
+      "folder": {
+        "enabled": true,
+        "folders": [
+          "00 Inbox"
+        ],
+        "chooseWhenCreatingNote": false,
+        "createInSameFolderAsActiveFile": false,
+        "chooseFromSubfolders": false
+      },
+      "appendLink": false,
+      "openFile": true,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "source",
+        "focus": true
+      },
+      "fileExistsBehavior": {
+        "kind": "prompt"
+      }
+    },
+    {
+      "id": "kn-concept",
+      "name": "2 概念笔记 Concept",
+      "type": "Template",
+      "command": true,
+      "templatePath": "06 Templates/Concept Template.md",
+      "fileNameFormat": {
+        "enabled": true,
+        "format": "{{VALUE:标题（中英文皆可）}}"
+      },
+      "folder": {
+        "enabled": true,
+        "folders": [
+          "00 Inbox"
+        ],
+        "chooseWhenCreatingNote": false,
+        "createInSameFolderAsActiveFile": false,
+        "chooseFromSubfolders": false
+      },
+      "appendLink": false,
+      "openFile": true,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "source",
+        "focus": true
+      },
+      "fileExistsBehavior": {
+        "kind": "prompt"
+      }
+    },
+    {
+      "id": "kn-article",
+      "name": "3 技术文章 Article",
+      "type": "Template",
+      "command": true,
+      "templatePath": "06 Templates/Technical Article Template.md",
+      "fileNameFormat": {
+        "enabled": true,
+        "format": "{{VALUE:标题（中英文皆可）}}"
+      },
+      "folder": {
+        "enabled": true,
+        "folders": [
+          "00 Inbox"
+        ],
+        "chooseWhenCreatingNote": false,
+        "createInSameFolderAsActiveFile": false,
+        "chooseFromSubfolders": false
+      },
+      "appendLink": false,
+      "openFile": true,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "source",
+        "focus": true
+      },
+      "fileExistsBehavior": {
+        "kind": "prompt"
+      }
+    },
+    {
+      "id": "kn-documentation",
+      "name": "4 文档笔记 Documentation",
+      "type": "Template",
+      "command": true,
+      "templatePath": "06 Templates/Documentation Template.md",
+      "fileNameFormat": {
+        "enabled": true,
+        "format": "{{VALUE:标题（中英文皆可）}}"
+      },
+      "folder": {
+        "enabled": true,
+        "folders": [
+          "00 Inbox"
+        ],
+        "chooseWhenCreatingNote": false,
+        "createInSameFolderAsActiveFile": false,
+        "chooseFromSubfolders": false
+      },
+      "appendLink": false,
+      "openFile": true,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "source",
+        "focus": true
+      },
+      "fileExistsBehavior": {
+        "kind": "prompt"
+      }
+    },
+    {
+      "id": "kn-paper",
+      "name": "5 论文笔记 Paper",
+      "type": "Template",
+      "command": true,
+      "templatePath": "06 Templates/Paper Template.md",
+      "fileNameFormat": {
+        "enabled": true,
+        "format": "{{VALUE:标题（中英文皆可）}}"
+      },
+      "folder": {
+        "enabled": true,
+        "folders": [
+          "02 Research/Papers"
+        ],
+        "chooseWhenCreatingNote": false,
+        "createInSameFolderAsActiveFile": false,
+        "chooseFromSubfolders": false
+      },
+      "appendLink": false,
+      "openFile": true,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "source",
+        "focus": true
+      },
+      "fileExistsBehavior": {
+        "kind": "prompt"
+      }
+    },
+    {
+      "id": "kn-project",
+      "name": "6 项目笔记 Project",
+      "type": "Template",
+      "command": true,
+      "templatePath": "06 Templates/Project Template.md",
+      "fileNameFormat": {
+        "enabled": true,
+        "format": "{{VALUE:标题（中英文皆可）}}"
+      },
+      "folder": {
+        "enabled": true,
+        "folders": [
+          "04 Projects"
+        ],
+        "chooseWhenCreatingNote": false,
+        "createInSameFolderAsActiveFile": false,
+        "chooseFromSubfolders": false
+      },
+      "appendLink": false,
+      "openFile": true,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "source",
+        "focus": true
+      },
+      "fileExistsBehavior": {
+        "kind": "prompt"
+      }
+    },
+    {
+      "id": "kn-english",
+      "name": "7 英语笔记 English",
+      "type": "Template",
+      "command": true,
+      "templatePath": "06 Templates/English Learning Template.md",
+      "fileNameFormat": {
+        "enabled": true,
+        "format": "{{VALUE:标题（中英文皆可）}}"
+      },
+      "folder": {
+        "enabled": true,
+        "folders": [
+          "03 English/Notes"
+        ],
+        "chooseWhenCreatingNote": false,
+        "createInSameFolderAsActiveFile": false,
+        "chooseFromSubfolders": false
+      },
+      "appendLink": false,
+      "openFile": true,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "source",
+        "focus": true
+      },
+      "fileExistsBehavior": {
+        "kind": "prompt"
+      }
+    },
+    {
+      "id": "kn-word",
+      "name": "8 单词卡 Word",
+      "type": "Template",
+      "command": true,
+      "templatePath": "06 Templates/Word Card Template.md",
+      "fileNameFormat": {
+        "enabled": true,
+        "format": "{{VALUE:标题（中英文皆可）}}"
+      },
+      "folder": {
+        "enabled": true,
+        "folders": [
+          "03 English/Vocabulary"
+        ],
+        "chooseWhenCreatingNote": false,
+        "createInSameFolderAsActiveFile": false,
+        "chooseFromSubfolders": false
+      },
+      "appendLink": false,
+      "openFile": true,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "source",
+        "focus": true
+      },
+      "fileExistsBehavior": {
+        "kind": "prompt"
+      }
+    },
+    {
+      "id": "kn-weekly",
+      "name": "9 每周复盘 Weekly",
+      "type": "Template",
+      "command": true,
+      "templatePath": "06 Templates/Weekly Review Template.md",
+      "fileNameFormat": {
+        "enabled": true,
+        "format": "{{DATE:gggg-[W]ww}}"
+      },
+      "folder": {
+        "enabled": true,
+        "folders": [
+          "08 Journal/Weekly"
+        ],
+        "chooseWhenCreatingNote": false,
+        "createInSameFolderAsActiveFile": false,
+        "chooseFromSubfolders": false
+      },
+      "appendLink": false,
+      "openFile": true,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "source",
+        "focus": true
+      },
+      "fileExistsBehavior": {
+        "kind": "prompt"
+      }
+    },
+    {
+      "id": "kn-book",
+      "name": "0 读书笔记 Book",
+      "type": "Template",
+      "command": true,
+      "templatePath": "06 Templates/Book Template.md",
+      "fileNameFormat": {
+        "enabled": true,
+        "format": "{{VALUE:标题（中英文皆可）}}"
+      },
+      "folder": {
+        "enabled": true,
+        "folders": [
+          "05 Reference/Books"
+        ],
+        "chooseWhenCreatingNote": false,
+        "createInSameFolderAsActiveFile": false,
+        "chooseFromSubfolders": false
+      },
+      "appendLink": false,
+      "openFile": true,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "source",
+        "focus": true
+      },
+      "fileExistsBehavior": {
+        "kind": "prompt"
+      }
+    },
+    {
+      "id": "kn-blog",
+      "name": "b 博客草稿 Blog",
+      "type": "Template",
+      "command": true,
+      "templatePath": "06 Templates/Blog Post Template.md",
+      "fileNameFormat": {
+        "enabled": true,
+        "format": "{{VALUE:标题（中英文皆可）}}"
+      },
+      "folder": {
+        "enabled": true,
+        "folders": [
+          "11 Blog/Drafts"
+        ],
+        "chooseWhenCreatingNote": false,
+        "createInSameFolderAsActiveFile": false,
+        "chooseFromSubfolders": false
+      },
+      "appendLink": false,
+      "openFile": true,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "source",
+        "focus": true
+      },
+      "fileExistsBehavior": {
+        "kind": "prompt"
+      }
+    },
+    {
+      "id": "kn-video",
+      "name": "v 视频 / 播客 Video",
+      "type": "Template",
+      "command": true,
+      "templatePath": "06 Templates/Video Note Template.md",
+      "fileNameFormat": {
+        "enabled": true,
+        "format": "{{VALUE:标题（中英文皆可）}}"
+      },
+      "folder": {
+        "enabled": true,
+        "folders": [
+          "00 Inbox"
+        ],
+        "chooseWhenCreatingNote": false,
+        "createInSameFolderAsActiveFile": false,
+        "chooseFromSubfolders": false
+      },
+      "appendLink": false,
+      "openFile": true,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "source",
+        "focus": true
+      },
+      "fileExistsBehavior": {
+        "kind": "prompt"
+      }
+    },
+    {
+      "id": "kn-repo",
+      "name": "g 开源项目 Repo",
+      "type": "Template",
+      "command": true,
+      "templatePath": "06 Templates/Repo Reading Template.md",
+      "fileNameFormat": {
+        "enabled": true,
+        "format": "{{VALUE:标题（中英文皆可）}}"
+      },
+      "folder": {
+        "enabled": true,
+        "folders": [
+          "00 Inbox"
+        ],
+        "chooseWhenCreatingNote": false,
+        "createInSameFolderAsActiveFile": false,
+        "chooseFromSubfolders": false
+      },
+      "appendLink": false,
+      "openFile": true,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "source",
+        "focus": true
+      },
+      "fileExistsBehavior": {
+        "kind": "prompt"
+      }
+    },
+    {
+      "id": "kn-ai",
+      "name": "i AI 对话 Session",
+      "type": "Template",
+      "command": true,
+      "templatePath": "06 Templates/AI Session Template.md",
+      "fileNameFormat": {
+        "enabled": true,
+        "format": "{{VALUE:标题（中英文皆可）}}"
+      },
+      "folder": {
+        "enabled": true,
+        "folders": [
+          "00 Inbox"
+        ],
+        "chooseWhenCreatingNote": false,
+        "createInSameFolderAsActiveFile": false,
+        "chooseFromSubfolders": false
+      },
+      "appendLink": false,
+      "openFile": true,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "source",
+        "focus": true
+      },
+      "fileExistsBehavior": {
+        "kind": "prompt"
+      }
+    },
+    {
+      "id": "kn-capture",
+      "name": "a 速记到今天的日志",
+      "type": "Capture",
+      "command": true,
+      "captureTo": "08 Journal/Daily/{{DATE:YYYY}}/{{DATE:YYYY-MM-DD}}.md",
+      "captureToActiveFile": false,
+      "createFileIfItDoesntExist": {
+        "enabled": true,
+        "createWithTemplate": true,
+        "template": "06 Templates/Daily Note Template.md"
+      },
+      "format": {
+        "enabled": true,
+        "format": "- `{{DATE:HH:mm}}` {{VALUE}}"
+      },
+      "insertAfter": {
+        "enabled": true,
+        "after": "## 速记 Capture",
+        "insertAtEnd": true,
+        "considerSubsections": false,
+        "createIfNotFound": true,
+        "createIfNotFoundLocation": "bottom"
+      },
+      "prepend": false,
+      "task": false,
+      "openFile": false,
+      "openFileInNewTab": {
+        "enabled": false,
+        "direction": "vertical",
+        "focus": true
+      },
+      "openFileInMode": "default"
+    },
+    {
+      "id": "kn-todo",
+      "name": "t 加一条待办到今天",
+      "type": "Capture",
+      "command": true,
+      "captureTo": "08 Journal/Daily/{{DATE:YYYY}}/{{DATE:YYYY-MM-DD}}.md",
+      "captureToActiveFile": false,
+      "createFileIfItDoesntExist": {
+        "enabled": true,
+        "createWithTemplate": true,
+        "template": "06 Templates/Daily Note Template.md"
+      },
+      "format": {
+        "enabled": true,
+        "format": "{{VALUE}}"
+      },
+      "insertAfter": {
+        "enabled": true,
+        "after": "## 下一步行动 Next Actions",
+        "insertAtEnd": true,
+        "considerSubsections": false,
+        "createIfNotFound": true,
+        "createIfNotFoundLocation": "bottom"
+      },
+      "prepend": false,
+      "task": true,
+      "openFile": false,
+      "openFileInNewTab": {
+        "enabled": false,
+        "direction": "vertical",
+        "focus": true
+      },
+      "openFileInMode": "default"
+    }
+  ],
+  "inputPrompt": "single-line",
+  "persistInputPromptDrafts": false,
+  "useSelectionAsCaptureValue": true,
+  "devMode": false,
+  "templateFolderPath": "06 Templates",
+  "announceUpdates": "major",
+  "version": "2.12.3",
+  "globalVariables": {},
+  "onePageInputEnabled": false,
+  "disableOnlineFeatures": true,
+  "enableRibbonIcon": true,
+  "showCaptureNotification": true,
+  "showInputCancellationNotification": false,
+  "enableTemplatePropertyTypes": false,
+  "dateAliases": {
+    "t": "today",
+    "tm": "tomorrow",
+    "yd": "yesterday",
+    "nw": "next week",
+    "nm": "next month",
+    "ny": "next year",
+    "lw": "last week",
+    "lm": "last month",
+    "ly": "last year"
+  },
+  "ai": {
+    "defaultModel": "Ask me",
+    "defaultSystemPrompt": "",
+    "promptTemplatesFolderPath": "",
+    "showAssistant": false,
+    "providers": []
+  },
+  "migrations": {
+    "migrateToMacroIDFromEmbeddedMacro": true,
+    "useQuickAddTemplateFolder": true,
+    "incrementFileNameSettingMoveToDefaultBehavior": true,
+    "consolidateFileExistsBehavior": true,
+    "repairTemplateFileExistsBehavior": true,
+    "mutualExclusionInsertAfterAndWriteToBottomOfFile": true,
+    "setVersionAfterUpdateModalRelease": true,
+    "addDefaultAIProviders": true,
+    "removeMacroIndirection": true,
+    "migrateFileOpeningSettings": true,
+    "backfillFileOpeningDefaults": true,
+    "setProviderModelDiscoveryMode": true,
+    "migrateProviderApiKeysToSecretStorage": true
+  }
+}

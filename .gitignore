@@ -1,0 +1,35 @@
+# Credentials and local secrets
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+06 Templates/Scripts/translate.config.json
+
+# Obsidian device state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian-mobile/workspace.json
+.obsidian-mobile/workspace-mobile.json
+
+# Device-local plugin data
+**/plugins/knowledge-notebook-tools/device-cache/
+**/plugins/knowledge-notebook-tools/recovery/
+**/plugins/knowledge-notebook-tools/*.local.json
+
+# Development dependencies and generated test output
+.knowledge-notebook-src/node_modules/
+.knowledge-notebook-src/dist/
+.knowledge-notebook-src/.cache/
+.knowledge-notebook-src/playwright-report/
+.knowledge-notebook-src/test-results/
+.knowledge-notebook-src/coverage/
+
+# Trash, platform files, and local caches
+.trash/
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
+
