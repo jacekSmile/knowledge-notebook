@@ -1,50 +1,35 @@
-<%* const kn = await tp.user.translate.title(tp); -%>
 ---
-type: project
-aliases: <% kn.aliasYaml %>
+aliases:
+  -
+tags:
+  - type/project
 status: active
 created: <% tp.date.now("YYYY-MM-DD") %>
-deadline:
-stack:
-repo:
-tags:
-  - project
+next_action:
+repository:
 ---
 
-## 目标
+# <% tp.file.title %>
 
-<% tp.file.cursor(1) %>
+## Outcome and done definition
 
-## 完成的定义 Definition of Done
 
-- [ ]
-- [ ]
 
-## 技术选型与理由
+## Constraints
 
-| 选择 | 理由 | 被否决的方案 |
-| --- | --- | --- |
-| | | |
 
-## 任务
+
+## Plan
 
 - [ ]
-- [ ]
 
-## 进展日志
+## Decision log
 
-### <% tp.date.now("YYYY-MM-DD") %>
+| Date | Decision | Evidence | Consequence |
+| --- | --- | --- | --- |
 
--
+## Verification evidence
 
-## 本项目沉淀出的知识
 
-- [[ ]]
 
-## 散落在其他笔记里、和本项目有关的待办
-
-```dataview
-TASK
-FROM [[]]
-WHERE !completed
-```
+## Retrospective

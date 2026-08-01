@@ -1,62 +1,19 @@
 ---
-type: moc
-obsidianUIMode: preview
-cssclasses:
-  - readonly
-domain: research
+aliases:
+  - 论文研究地图
 tags:
-  - moc
+  - moc/research
 ---
 
-## 当前研究主题
+# Research MOC
+
+- `Papers`：每篇论文一份结构化笔记
+- `Topics`：跨论文的问题、证据与结论
 
 ```dataview
-LIST
-FROM "02 Research/Topics"
-SORT file.mtime DESC
-```
-
-## 论文库
-
-```dataview
-TABLE WITHOUT ID file.link AS 论文, aliases[0] AS 中文, year AS 年份, venue AS 会议, status AS 阶段, rating AS 评分
+TABLE status AS "状态", source AS "来源", file.mtime AS "更新"
 FROM "02 Research/Papers"
-WHERE type = "paper"
-SORT year DESC, file.ctime DESC
-```
-
-## 按阅读阶段
-
-### 只扫过（skimmed）
-
-```dataview
-LIST
-FROM -"06 Templates" AND -"99 Archive"
-WHERE type = "paper" AND status = "skimmed"
-SORT file.ctime ASC
-```
-
-### 精读完（read）
-
-```dataview
-LIST
-FROM -"06 Templates" AND -"99 Archive"
-WHERE type = "paper" AND status = "read"
 SORT file.mtime DESC
 ```
 
-### 复现过（reproduced）
-
-```dataview
-LIST
-FROM -"06 Templates" AND -"99 Archive"
-WHERE type = "paper" AND status = "reproduced"
-```
-
-## 待追的参考文献
-
-```dataview
-TASK
-FROM "02 Research"
-WHERE !completed AND type != "moc"
-```
+研究顺序：提出问题 → 记录来源 → 区分原文与自己的判断 → 复现实验 → 跨论文综合 → 输出。

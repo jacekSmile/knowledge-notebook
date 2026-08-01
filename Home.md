@@ -1,92 +1,35 @@
 ---
-type: dashboard
-obsidianUIMode: preview
-tags: [system]
-cssclasses: [dashboard, readonly]
+aliases:
+  - 知识库主页
+tags:
+  - system/home
 ---
 
-## 导航
+# Knowledge Notebook
 
-|                         |                         |                     |
-| ----------------------- | ----------------------- | ------------------- |
-| [[Programming MOC\|编程]] | [[Research MOC\|研究与论文]] | [[English MOC\|英语]] |
-| [[Projects MOC\|项目]]    | [[Reference MOC\|参考资料]] | [[Blog MOC\|博客产出]]  |
-| [[复习队列\|复习队列]]          |                         |                     |
+> [!tip] 每次只做一件事
+> 先用 QuickAdd 捕获到 `00 Inbox`；学习结束再整理到对应领域；每天从 [[Review Hub|复习中心]] 开始复习。
 
-## 最近的日志
+## Daily entry
 
-```dataview
-TABLE WITHOUT ID file.link AS 日期, file.mtime AS 最后修改
-FROM "08 Journal/Daily"
-SORT file.day DESC
-LIMIT 5
-```
+- [[Review Hub|复习中心]]
+- [[Programming MOC|编程学习]]
+- [[Research MOC|论文研究]]
+- [[English MOC|英语学习]]
+- [[Projects MOC|项目实践]]
+- [[Blog MOC|博客输出]]
 
-## 收件箱（必须清空）
+## Other indexes
 
-```dataview
-TABLE WITHOUT ID file.link AS 笔记, aliases[0] AS 中文, source_type AS 渠道, created AS 收进来的日子
-FROM "00 Inbox"
-SORT file.ctime ASC
-LIMIT 30
-```
+- [[Reference MOC|参考资料]]
+- `00 Inbox`：尚未整理的唯一入口
+- `08 Journal/Daily`：每日记录
+- `08 Journal/Weekly`：每周复盘
+- `99 Archive`：不再活跃但仍需保留的内容
 
-## 需要长大的笔记
+## Today
 
-```dataview
-TABLE WITHOUT ID file.link AS 笔记, aliases[0] AS 中文, domain AS 领域, confidence AS 把握
-FROM -"06 Templates" AND -"99 Archive"
-WHERE status = "seedling"
-SORT file.mtime ASC
-LIMIT 12
-```
-
-## 该复习了
-
-```dataview
-TABLE WITHOUT ID file.link AS 笔记, aliases[0] AS 中文, reviewed AS 上次复习, review_interval AS 间隔天数
-FROM -"06 Templates" AND -"99 Archive"
-WHERE reviewed AND date(reviewed) + dur(review_interval + " days") <= date(today)
-SORT reviewed ASC
-LIMIT 15
-```
-
-## 进行中的项目
-
-```dataview
-TABLE WITHOUT ID file.link AS 项目, aliases[0] AS 中文, status AS 状态, deadline AS 截止
-FROM "04 Projects"
-WHERE type = "project" AND status = "active"
-SORT deadline ASC
-LIMIT 15
-```
-
-## 博客选题池
-
-```dataview
-TABLE WITHOUT ID file.link AS 概念, aliases[0] AS 中文, confidence AS 把握
-FROM -"06 Templates" AND -"99 Archive" AND -"11 Blog"
-WHERE status = "evergreen" AND !blogged
-SORT confidence DESC
-LIMIT 8
-```
-
-## 最近改过的
-
-```dataview
-TABLE WITHOUT ID file.link AS 笔记, aliases[0] AS 中文, file.mtime AS 修改时间
-FROM -"06 Templates" AND -"99 Archive"
-WHERE type != "daily" AND type != "system" AND type != "moc" AND type != "dashboard"
-SORT file.mtime DESC
-LIMIT 10
-```
-
-## 全库未完成待办
-
-```dataview
-TASK
-FROM -"06 Templates" AND -"99 Archive"
-WHERE !completed AND type != "moc"
-GROUP BY file.link
-LIMIT 30
-```
+1. 复习到期卡片。
+2. 从 Inbox 选择一个主题深入学习。
+3. 把结论写成自己的话，并创建可自动判定的题目。
+4. 把能独立解释和复现的成果转化为项目或博客。

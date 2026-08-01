@@ -1,48 +1,54 @@
-<%* const kn = await tp.user.translate.title(tp); -%>
 ---
-type: concept
-aliases: <% kn.aliasYaml %>
-domain:
-status: seedling
-created: <% tp.date.now("YYYY-MM-DD") %>
-reviewed:
-review_interval: 1
-confidence: 1
+aliases:
+  -
 tags:
-  - concept
+  - type/concept
+  - flashcards
+status: active
+created: <% tp.date.now("YYYY-MM-DD") %>
+source:
 ---
 
-## 一句话定义
+# <% tp.file.title %>
 
-<% tp.file.cursor(1) %>
+## One-sentence definition
 
-## 它解决什么问题
 
-## 直觉理解
 
-## 精确表述
+## Mental model
 
-## 最小可运行例子
+
+
+## Mechanism
+
+
+
+## Minimal example
+
+```text
 
 ```
 
+## Boundaries and counterexamples
+
+
+
+## Connections
+
+-
+
+## Verification
+
+- [ ] I can explain it without reading.
+- [ ] I reproduced the minimal example.
+- [ ] I recorded a failure boundary.
+
+## Review cards
+
+```kn-quiz
+type: true-false
+question: Replace this with a precise statement.
+answer: true
+hint: Add a hint that does not reveal the answer.
+explanation: Explain why the answer is correct.
 ```
-
-## 常见误解
-
-| 误解 | 实际 |
-| --- | --- |
-| | |
-
-## 边界与失效场景
-
-## 关联
-
-- 上位概念：
-- 相邻概念：
-- 依赖的前置知识：
-
-## 自测
-
-1.
-2.

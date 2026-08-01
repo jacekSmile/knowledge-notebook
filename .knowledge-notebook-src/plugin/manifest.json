@@ -1,0 +1,9 @@
+{
+  "id": "knowledge-notebook-tools",
+  "name": "Knowledge Notebook Tools",
+  "version": "1.0.0",
+  "minAppVersion": "1.10.0",
+  "description": "Deterministic quizzes, syntax-aware formatting, language lookup, and preflight checks for Knowledge Notebook.",
+  "author": "Knowledge Notebook",
+  "isDesktopOnly": false
+}

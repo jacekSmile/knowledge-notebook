@@ -1,46 +1,34 @@
-<%* const kn = await tp.user.translate.title(tp); -%>
 ---
-type: english
-aliases: <% kn.aliasYaml %>
-source_type: english
-skill: reading
-level:
-status: seedling
-created: <% tp.date.now("YYYY-MM-DD") %>
-reviewed:
-review_interval: 1
-source:
+aliases:
+  -
 tags:
-  - english
+  - english/learning
+  - flashcards
+created: <% tp.date.now("YYYY-MM-DD") %>
+source:
 ---
 
-`skill` 可选值：`reading` / `listening` / `speaking` / `writing` / `grammar` / `vocabulary`
+# <% tp.file.title %>
 
-## 语料 Source
+## Original context
 
-> <% tp.file.cursor(1) %>
 
-## 我读不懂的地方
 
-| 原文 | 卡在哪 | 弄清后的理解 |
-| --- | --- | --- |
-| | | |
+## My understanding in Chinese
 
-## 生词与词块
 
-| 词块 | 中文 | 原句 |
-| --- | --- | --- |
-| | | |
 
-## 句型 / 语法点
+## Vocabulary
 
-## 我的复述 Retell
+| Word or phrase | Meaning in context | Pronunciation | My sentence |
+| --- | --- | --- | --- |
 
-## 我的输出 Output
+## Grammar pattern
 
-1.
-2.
 
-## 关联
 
-- [[English MOC]]
+## Rewrite practice
+
+
+
+## Review cards

@@ -1,44 +1,17 @@
 ---
-type: moc
-obsidianUIMode: preview
-cssclasses:
-  - readonly
-domain: projects
+aliases:
+  - 项目实践地图
 tags:
-  - moc
+  - moc/projects
 ---
 
-## 进行中
+# Projects MOC
 
 ```dataview
-TABLE WITHOUT ID file.link AS 项目, aliases[0] AS 中文, deadline AS 截止, stack AS 技术栈
+TABLE status AS "状态", next_action AS "下一步", file.mtime AS "更新"
 FROM "04 Projects"
-WHERE type = "project" AND status = "active"
-SORT deadline ASC
-```
-
-## 暂停
-
-```dataview
-LIST
-FROM "04 Projects"
-WHERE type = "project" AND status = "paused"
-```
-
-## 已完成
-
-```dataview
-TABLE WITHOUT ID file.link AS 项目, aliases[0] AS 中文, file.mtime AS 收尾时间
-FROM "04 Projects"
-WHERE type = "project" AND status = "done"
+WHERE file.name != "Projects MOC"
 SORT file.mtime DESC
 ```
 
-## 所有项目的未完成任务
-
-```dataview
-TASK
-FROM "04 Projects"
-WHERE !completed AND type != "moc"
-GROUP BY file.link
-```
+每个项目必须有目标、完成定义、下一步行动、决策记录、验证证据和复盘。

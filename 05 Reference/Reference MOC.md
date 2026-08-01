@@ -1,34 +1,15 @@
 ---
-type: moc
-obsidianUIMode: preview
-cssclasses:
-  - readonly
-domain: reference
+aliases:
+  - 参考资料地图
 tags:
-  - moc
+  - moc/reference
 ---
 
-## 书
+# Reference MOC
+
+- `Books`：书籍及章节笔记
+- `Docs`：官方文档和稳定参考页
 
 ```dataview
-TABLE WITHOUT ID file.link AS 书, aliases[0] AS 中文, author AS 作者, status AS 状态, progress AS 进度, rating AS 评分
-FROM "05 Reference/Books"
-WHERE type = "book"
-SORT status ASC, file.mtime DESC
-```
-
-## 文档与速查
-
-```dataview
-LIST
-FROM "05 Reference/Docs"
-SORT file.name ASC
-```
-
-## 在读
-
-```dataview
-LIST
-FROM -"06 Templates" AND -"99 Archive"
-WHERE type = "book" AND status = "reading"
+LIST FROM "05 Reference" WHERE file.name != "Reference MOC" SORT file.mtime DESC
 ```

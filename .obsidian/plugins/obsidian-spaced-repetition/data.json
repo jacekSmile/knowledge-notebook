@@ -24,17 +24,17 @@
     "reviewReminderIntervalMinutes": 5,
     "reviewReminderCheckOnStartup": false,
     "reviewReminderMessage": "",
-    "reviewReminderAutoOpen": true,
-    "reviewReminderShowNotice": true,
-    "reviewReminderPlaySound": true,
-    "reviewReminderBounceDock": true,
-    "enableNoteReviewPaneOnStartup": true,
+    "reviewReminderAutoOpen": false,
+    "reviewReminderShowNotice": false,
+    "reviewReminderPlaySound": false,
+    "reviewReminderBounceDock": false,
+    "enableNoteReviewPaneOnStartup": false,
     "tagsToReview": [
       "#review"
     ],
     "noteTagsToIgnore": [],
     "noteFoldersToIgnore": [
-      "**/*.excalidraw.md"
+      "06 Templates"
     ],
     "openRandomNote": false,
     "autoNextNote": false,
@@ -43,8 +43,8 @@
     "maxNDaysNotesReviewQueue": 365,
     "showStatusBar": true,
     "showCardStatusBarItem": true,
-    "showNoteStatusBarItem": true,
-    "showUpdateAvailableStatusBarItem": true,
+    "showNoteStatusBarItem": false,
+    "showUpdateAvailableStatusBarItem": false,
     "initiallyExpandAllSubdecksInTree": true,
     "showContextInCards": true,
     "showIntervalInReviewButtons": true,
@@ -63,7 +63,7 @@
     "openViewInNewTabMobile": false,
     "useCustomHotkeys": false,
     "useCalloutsForSchedulingComments": false,
-    "algorithm": "SM-2-OSR",
+    "algorithm": "FSRS",
     "baseEase": 250,
     "lapsesIntervalChange": 0.5,
     "easyBonus": 1.3,
@@ -80,7 +80,7 @@
     "preferredDateFormatForNoteReviewQueue": "MMM DD YYYY",
     "preferredLocale": "-"
   },
-  "buryDate": "2026-08-01",
+  "buryDate": "",
   "buryList": [],
   "historyDeck": null,
   "scheduleData": {

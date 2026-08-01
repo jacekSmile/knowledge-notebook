@@ -1,42 +1,34 @@
-<%* const kn = await tp.user.translate.title(tp); -%>
 ---
-type: book
-aliases: <% kn.aliasYaml %>
-source_type: book
-author:
-year:
-status: reading
-progress: 0
-created: <% tp.date.now("YYYY-MM-DD") %>
-rating:
+aliases:
+  -
 tags:
-  - book
+  - type/book
+status: reading
+created: <% tp.date.now("YYYY-MM-DD") %>
+source:
+authors: []
 ---
 
-## 为什么读这本
+# <% tp.file.title %>
 
-<% tp.file.cursor(1) %>
+## Reading purpose
 
-## 读之前我以为
 
-## 章节笔记
 
-###
+## Structure
 
--
 
-## 核心观点
 
-1.
-2.
-3.
+## Chapter notes
 
-## 摘录
 
->
 
-## 读完之后的修正
+## Claims and evidence
 
-## 沉淀出的概念笔记
 
-- [[ ]]
+
+## My synthesis
+
+
+
+## Actions and review cards

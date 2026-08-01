@@ -1,14 +1,10 @@
 [
-  "templater-obsidian",
-  "quickadd",
   "dataview",
-  "obsidian-linter",
-  "obsidian-vimrc-support",
-  "status-words",
-  "table-editor-obsidian",
-  "various-complements",
-  "obsidian-style-settings",
-  "obsidian-excalidraw-plugin",
   "obsidian-spaced-repetition",
-  "read-only-view"
+  "quickadd",
+  "read-only-view",
+  "table-editor-obsidian",
+  "templater-obsidian",
+  "various-complements",
+  "knowledge-notebook-tools"
 ]

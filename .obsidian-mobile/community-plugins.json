@@ -1,11 +1,8 @@
 [
-  "templater-obsidian",
-  "quickadd",
-  "dataview",
-  "obsidian-linter",
-  "calendar",
   "cmdr",
-  "homepage",
-  "obsidian-git",
-  "obsidian-spaced-repetition"
+  "dataview",
+  "obsidian-spaced-repetition",
+  "quickadd",
+  "templater-obsidian",
+  "knowledge-notebook-tools"
 ]

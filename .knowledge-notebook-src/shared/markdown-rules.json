@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "ruleSetVersion": "1.0.0",
+  "rules": [
+    {
+      "id": "MD-EOF-001",
+      "mode": "fix",
+      "title": "文件末尾恰好一个换行",
+      "scope": "未禁用格式化且行尾风格单一的 Markdown 文件",
+      "correct": "正文\\n",
+      "incorrect": "正文或正文后存在多个空白行",
+      "result": "保留正文并以一个既有行尾结束",
+      "rejectWhen": "文件同时包含 LF 与 CRLF，或 format: false",
+      "vectors": ["missing-eof", "single-eof", "multiple-eof", "mixed-eol"]
+    },
+    {
+      "id": "MD-WS-001",
+      "mode": "fix",
+      "title": "空白行不包含空格或制表符",
+      "scope": "未保护的纯空白行",
+      "correct": "上一段\\n\\n下一段",
+      "incorrect": "上一段\\n   \\n下一段",
+      "result": "仅删除空白行中的空格和制表符",
+      "rejectWhen": "空白位于代码、表格、卡片、HTML 或其他保护区",
+      "vectors": ["blank-line", "code-blank-line", "table-blank-line"]
+    },
+    {
+      "id": "MD-SPACE-001",
+      "mode": "fix",
+      "title": "中文与英文或数字之间使用一个半角空格",
+      "scope": "普通文本节点中相邻的汉字与 ASCII 字母或数字",
+      "correct": "使用 Python 3 学习",
+      "incorrect": "使用Python3学习",
+      "result": "仅在相邻边界插入一个 U+0020",
+      "rejectWhen": "任一侧属于链接、代码、路径、命令、URL、数学、模板或未知扩展",
+      "vectors": ["han-latin", "han-digit", "inline-code", "url"]
+    },
+    {
+      "id": "MD-PUNC-ZH-001",
+      "mode": "fix",
+      "title": "明确中文上下文使用中文逗号、分号、冒号、问号和叹号",
+      "scope": "两个汉字之间的 ASCII , ; : ? !",
+      "correct": "原因：结果",
+      "incorrect": "原因:结果",
+      "result": "替换单个确定标点，不调整其他文本",
+      "rejectWhen": "不同时满足两侧均为汉字，或位于保护区",
+      "vectors": ["han-colon", "mixed-language", "code-colon"]
+    },
+    {
+      "id": "MD-PUNC-EN-001",
+      "mode": "fix",
+      "title": "明确英文上下文使用半角标点",
+      "scope": "两个 ASCII 字母或数字之间的全角 ，；：？！",
+      "correct": "input:output",
+      "incorrect": "input：output",
+      "result": "替换单个确定标点，不调整其他文本",
+      "rejectWhen": "不同时满足两侧均为 ASCII 字母或数字，或位于保护区",
+      "vectors": ["latin-colon", "mixed-language", "url"]
+    },
+    {
+      "id": "MD-ENC-001",
+      "mode": "validate",
+      "title": "新文件使用 UTF-8 无 BOM",
+      "scope": "新建或模板生成文件",
+      "correct": "UTF-8 without BOM",
+      "incorrect": "UTF-8 with BOM",
+      "result": "已有 BOM 只报告，不自动删除",
+      "rejectWhen": "任何自动迁移场景",
+      "vectors": ["new-no-bom", "existing-bom"]
+    },
+    {
+      "id": "MD-PROTECT-001",
+      "mode": "protect",
+      "title": "插件与代码语法保持原字节",
+      "scope": "YAML、代码、数学、链接、HTML、SR 注释、卡片、表格、Callout、嵌入、Dataview、Templater、Mermaid 和未知扩展",
+      "correct": "保护区运行前后逐字节相同",
+      "incorrect": "任何保护区内的自动重写",
+      "result": "跳过并在需要时报告",
+      "rejectWhen": "无",
+      "vectors": ["frontmatter", "fence", "inline-code", "math", "sr", "table", "callout", "embed", "templater"]
+    }
+  ]
+}

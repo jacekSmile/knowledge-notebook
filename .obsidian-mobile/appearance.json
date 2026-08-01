@@ -1,10 +1,1 @@
-{
-  "theme": "obsidian",
-  "accentColor": "#82aaff",
-  "baseFontSize": 17,
-  "showViewHeader": true,
-  "nativeMenus": false,
-  "enabledCssSnippets": [
-    "tokyonight-moon-nvim"
-  ]
-}
+{"accentColor":"#5b6ff9","baseFontSize":17,"cssTheme":"","enabledCssSnippets":["knowledge-notebook"],"interfaceFontFamily":"","textFontFamily":"","monospaceFontFamily":""}

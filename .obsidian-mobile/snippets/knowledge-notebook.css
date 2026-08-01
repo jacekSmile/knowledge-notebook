@@ -1,0 +1,4 @@
+/* Stable, theme-neutral refinements shared across desktop and Android. */
+.markdown-source-view.mod-cm6 .cm-content,.markdown-preview-view{font-variant-ligatures:contextual;line-height:1.72}.markdown-preview-view h1,.markdown-preview-view h2,.markdown-preview-view h3{scroll-margin-top:2rem}.markdown-preview-view table{display:block;max-width:100%;overflow-x:auto}.markdown-preview-view img{max-width:100%;height:auto}.callout{border-radius:10px}.metadata-container{border-radius:10px}.markdown-rendered code{overflow-wrap:anywhere}
+@media(max-width:600px){.markdown-preview-view{padding-inline:18px}.markdown-rendered pre{max-width:calc(100vw - 36px);overflow:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

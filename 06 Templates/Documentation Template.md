@@ -1,52 +1,33 @@
-<%* const kn = await tp.user.translate.title(tp); -%>
 ---
-type: documentation
-aliases: <% kn.aliasYaml %>
-source_type: doc
-tool:
-version:
-status: draft
-created: <% tp.date.now("YYYY-MM-DD") %>
+aliases:
+  -
 tags:
-  - documentation
+  - type/documentation
+created: <% tp.date.now("YYYY-MM-DD") %>
+source:
+version:
 ---
 
-## 适用范围
+# <% tp.file.title %>
 
-- 工具 / 库：
-- 版本：
-- 平台：
+## Problem answered
 
-## 我要用它做什么
 
-<% tp.file.cursor(1) %>
 
-## 最短可用路径
+## Version and environment
 
-```bash
 
-```
 
-## 关键配置
+## Verified procedure
 
-| 配置项 | 值 | 说明 |
-| --- | --- | --- |
-| | | |
+1.
 
-## 常用命令 / API 速查
+## Result
 
-```
 
-```
 
-## 踩过的坑
+## Failure modes
 
-- 现象：
-- 原因：
-- 解决：
 
-## 官方文档里容易漏掉的点
 
-## 相关笔记
-
-- [[ ]]
+## Source excerpts and links

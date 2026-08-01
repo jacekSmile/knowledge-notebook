@@ -1,52 +1,31 @@
 ---
-type: daily
+aliases:
+  - <% tp.date.now("YYYY年MM月DD日") %>
 tags:
   - journal/daily
-mood:
-energy:
+created: <% tp.date.now("YYYY-MM-DD") %>
 ---
 
-## 今日重点 Focus
+# <% tp.date.now("YYYY-MM-DD") %>
+
+## Focus
 
 - [ ]
 
-## 速记 Capture
+## Capture
 
-## 学习记录 Learning
 
-### 编程
 
-### 英语
+## Learning evidence
 
-### 论文 / 研究
 
-## 关键思考 Insight
 
-## 未解决问题 Open Questions
+## Next actions
 
 - [ ]
 
-## 下一步行动 Next Actions
+## End-of-day close
 
-- [ ]
-
----
-
-## 今天新建的笔记
-
-```dataview
-LIST
-FROM -"06 Templates" AND -"99 Archive"
-WHERE file.cday = this.file.day AND file.path != this.file.path
-SORT file.ctime ASC
-```
-
-## 今天修改过的笔记
-
-```dataview
-LIST
-FROM -"06 Templates" AND -"99 Archive"
-WHERE file.mday = this.file.day AND file.cday != this.file.day
-SORT file.mtime DESC
-LIMIT 15
-```
+- [ ] Inbox items were processed or deliberately deferred.
+- [ ] Due cards were reviewed.
+- [ ] Git diff was checked before any commit.

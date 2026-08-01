@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "types": ["true-false", "single", "multiple", "text"],
+  "recommendations": {
+    "wrong": "Again",
+    "blank": "Again",
+    "revealed": "Again",
+    "hintedCorrect": "Hard",
+    "correct": "Good"
+  },
+  "textMatching": {
+    "text": ["NFKC", "trim", "collapse-u0020", "lowercase", "explicit-ignore"],
+    "exact": []
+  }
+}

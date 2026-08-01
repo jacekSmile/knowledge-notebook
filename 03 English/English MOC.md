@@ -1,62 +1,22 @@
 ---
-type: moc
-obsidianUIMode: preview
-cssclasses:
-  - readonly
-domain: english
+aliases:
+  - 英语学习地图
 tags:
-  - moc
+  - moc/english
 ---
 
-## 学习笔记
+# English MOC
+
+- `Vocabulary`：一词一笔记；查词结果确认后保存
+- `Grammar`：句法规则、反例与改写练习
+- `Reading`：文章精读和语境证据
+- `Notes`：听说读写的专题整理
 
 ```dataview
-TABLE WITHOUT ID file.link AS 笔记, aliases[0] AS 中文, skill AS 技能, status AS 状态, file.mtime AS 更新
-FROM "03 English/Notes"
-WHERE type = "english"
+TABLE file.mtime AS "最近更新"
+FROM "03 English/Vocabulary"
 SORT file.mtime DESC
+LIMIT 20
 ```
 
-## 词汇
-
-```dataview
-TABLE WITHOUT ID file.link AS 单词, aliases[0] AS 中文, pos AS 词性, cefr AS 难度, confidence AS 把握, reviewed AS 上次复习
-FROM "03 English/Vocabulary"
-WHERE type = "word"
-SORT confidence ASC, file.ctime DESC
-```
-
-### 今天该复习的单词
-
-```dataview
-LIST
-FROM "03 English/Vocabulary"
-WHERE reviewed AND date(reviewed) + dur(review_interval + " days") <= date(today)
-SORT reviewed ASC
-```
-
-### 还没复习过的新词
-
-```dataview
-LIST
-FROM "03 English/Vocabulary"
-WHERE !reviewed
-SORT file.ctime ASC
-```
-
-## 阅读材料
-
-```dataview
-LIST
-FROM "03 English/Reading"
-SORT file.mtime DESC
-```
-
-## 按技能分组
-
-```dataview
-TABLE WITHOUT ID key AS 技能, length(rows) AS 数量
-FROM "03 English"
-WHERE type = "english"
-GROUP BY skill
-```
+学习顺序：在真实语境中遇到词或句型 → 手动查证 → 写自己的解释 → 创建题目 → FSRS 复习 → 在项目或博客中使用。

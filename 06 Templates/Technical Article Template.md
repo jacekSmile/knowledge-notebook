@@ -1,49 +1,32 @@
-<%* const kn = await tp.user.translate.title(tp); -%>
 ---
-type: article
-aliases: <% kn.aliasYaml %>
-source_type: blog
-status: reading
+aliases:
+  -
+tags:
+  - type/article
 created: <% tp.date.now("YYYY-MM-DD") %>
 source:
-author:
-rating:
-tags:
-  - article
 ---
 
-## 来源
+# <% tp.file.title %>
 
-- 链接：
-- 作者：
-- 读的时间：<% tp.date.now("YYYY-MM-DD") %>
+## Question
 
-## 它想解决的问题
 
-<% tp.file.cursor(1) %>
 
-## 核心论点（用我自己的话）
+## Author's claim
 
-1.
-2.
-3.
 
-## 值得摘录的原文
 
->
+## Evidence and examples
 
-## 我验证过的部分
 
-```
 
-```
+## My verification
 
-## 我不同意 / 存疑的地方
 
-## 由此产生的概念笔记
 
-- [[ ]]
+## What I accept, reject, or defer
 
-## 行动项
 
-- [ ]
+
+## Connections and review cards

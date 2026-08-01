@@ -1,66 +1,49 @@
-<%* const kn = await tp.user.translate.title(tp); -%>
 ---
-type: paper
-aliases: <% kn.aliasYaml %>
-source_type: paper
-status: skimmed
-created: <% tp.date.now("YYYY-MM-DD") %>
-authors:
-year:
-venue:
-doi:
-code:
-rating:
+aliases:
+  -
 tags:
-  - paper
+  - type/paper
+  - flashcards
+status: reading
+created: <% tp.date.now("YYYY-MM-DD") %>
+source:
+authors: []
+year:
 ---
 
-`status` 可选值：`skimmed` / `read` / `reproduced`
+# <% tp.file.title %>
 
-## 一句话概括
+## Research question
 
-<% tp.file.cursor(1) %>
 
-## 研究问题
 
-## 方法
+## Claimed contribution
 
-### 核心思想
 
-### 关键公式 / 结构
 
-$$
+## Method and assumptions
 
-$$
 
-### 与已有工作的区别
 
-| 维度 | 已有工作 | 本文 |
-| --- | --- | --- |
-| | | |
+## Evidence
 
-## 实验
 
-- 数据集：
-- 基线：
-- 主要指标与结果：
 
-## 我的评价
+## Results
 
-### 站得住的地方
 
-### 站不住 / 存疑的地方
 
-### 实验是否支撑结论
+## Limitations and threats
 
-## 可以借用到我自己工作里的点
 
--
 
-## 参考文献里值得追的
+## Reproduction
 
-- [ ]
+- [ ] Environment recorded.
+- [ ] Key result reproduced or failure documented.
 
-## 相关笔记
+## My synthesis
 
-- [[ ]]
+
+
+## Review cards

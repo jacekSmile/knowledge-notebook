@@ -13,7 +13,7 @@
   "showIndentGuide": true,
   "tabSize": 4,
   "useTab": false,
-  "spellcheck": false,
+  "spellcheck": true,
   "autoPairBrackets": true,
   "autoPairMarkdown": true,
   "smartIndentList": true,
@@ -22,10 +22,8 @@
   "trashOption": "local",
   "promptDelete": true,
   "showUnsupportedFiles": false,
-  "userIgnoreFilters": [
-    "07 Attachments/"
-  ],
-  "vimMode": true,
+  "userIgnoreFilters": ["07 Attachments/"],
+  "vimMode": false,
   "showLineNumber": true,
   "propertiesInDocument": "visible"
 }
