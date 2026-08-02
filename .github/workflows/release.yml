@@ -1,0 +1,49 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: .knowledge-notebook-src/package-lock.json
+      - name: Install, build, and verify
+        working-directory: .knowledge-notebook-src
+        run: |
+          npm ci
+          npm run build
+          npm test
+          npm run verify
+      - name: Build release assets
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME.TrimStart("v")
+          New-Item -ItemType Directory -Path release -Force | Out-Null
+          pwsh -NoProfile -File .knowledge-notebook-src/scripts/package-base.ps1 -Version $version -OutputPath "release/knowledge-notebook-base-v$version.zip"
+          Copy-Item -LiteralPath "knowledgenotebook完整手册.html" -Destination "release/knowledge-notebook-manual-v$version.html"
+          Copy-Item -LiteralPath "LICENSE" -Destination "release/knowledge-notebook-license-v$version.txt"
+          Copy-Item -LiteralPath "THIRD_PARTY_NOTICES.md" -Destination "release/knowledge-notebook-third-party-notices-v$version.md"
+          Compress-Archive -LiteralPath "LICENSES" -DestinationPath "release/knowledge-notebook-third-party-licenses-v$version.zip" -CompressionLevel Optimal
+          foreach ($asset in Get-ChildItem -LiteralPath release -File | Where-Object Extension -ne ".sha256") {
+            if (Test-Path -LiteralPath "$($asset.FullName).sha256") { continue }
+            $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $asset.FullName).Hash.ToLowerInvariant()
+            [IO.File]::WriteAllText("$($asset.FullName).sha256", "$hash *$($asset.Name)`n", [Text.UTF8Encoding]::new($false))
+          }
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $assets = Get-ChildItem -LiteralPath release -File | ForEach-Object FullName
+          gh release create $env:GITHUB_REF_NAME $assets --repo $env:GITHUB_REPOSITORY --verify-tag --generate-notes --title "Knowledge Notebook $env:GITHUB_REF_NAME"

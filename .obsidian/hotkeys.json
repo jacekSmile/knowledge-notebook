@@ -9,5 +9,6 @@
   "knowledge-notebook-tools:run-preflight": [{"modifiers": ["Mod", "Shift"], "key": "L"}],
   "file-explorer:reveal-active-file": [{"modifiers": ["Mod", "Shift"], "key": "E"}],
   "outline:open": [{"modifiers": ["Mod", "Shift"], "key": "O"}],
-  "backlink:open": [{"modifiers": ["Mod", "Shift"], "key": "B"}]
+  "backlink:open": [{"modifiers": ["Mod", "Shift"], "key": "B"}],
+  "knowledge-sync:open-source-control": [{"modifiers": ["Mod", "Shift"], "key": "G"}]
 }

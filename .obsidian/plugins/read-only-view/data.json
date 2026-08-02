@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "useGlobPatterns": false,
+  "caseSensitive": true,
+  "debug": false,
+  "debugVerbosePaths": false,
+  "includeRules": [
+    "Home.md",
+    "01 Programming/Programming MOC.md",
+    "02 Research/Research MOC.md",
+    "03 English/English MOC.md",
+    "04 Projects/Projects MOC.md",
+    "05 Reference/Reference MOC.md",
+    "09 Review/Review Hub.md",
+    "11 Blog/Blog MOC.md"
+  ],
+  "excludeRules": []
+}

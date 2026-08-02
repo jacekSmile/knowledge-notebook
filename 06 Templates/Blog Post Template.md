@@ -26,9 +26,4 @@ published_url:
 
 
 
-## Fact and source check
-
-- [ ] Every factual claim has evidence.
-- [ ] Commands and code were rerun.
-- [ ] Terminology and links were checked.
-- [ ] The conclusion answers the opening promise.
+## Verification

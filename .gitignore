@@ -17,6 +17,8 @@ id_ed25519*
 **/plugins/knowledge-notebook-tools/device-cache/
 **/plugins/knowledge-notebook-tools/recovery/
 **/plugins/knowledge-notebook-tools/*.local.json
+**/plugins/knowledge-sync/data.json
+.knowledge-sync-recovery/
 
 # Development dependencies and generated test output
 .knowledge-notebook-src/node_modules/

@@ -34,10 +34,9 @@ question: 根据中文含义写出英文单词。
 answer: <% tp.file.title %>
 case_sensitive: false
 ignore_characters: "-’'"
-hint: 写出词性或首字母，但不要泄露完整答案。
-explanation: 核对拼写后，再点击原生 SRS 评分。
+hint:
+explanation:
 ```
 
 <% tp.file.title %> 的中文含义是什么？
 ?
-请填写准确中文释义。

@@ -27,8 +27,3 @@ created: <% tp.date.now("YYYY-MM-DD") %>
 
 
 ## Maintenance
-
-- [ ] Inbox processed.
-- [ ] Broken links checked.
-- [ ] Git status and backup checked.
-- [ ] Next week has one primary learning outcome.

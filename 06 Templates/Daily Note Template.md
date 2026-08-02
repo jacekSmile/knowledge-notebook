@@ -23,9 +23,3 @@ created: <% tp.date.now("YYYY-MM-DD") %>
 ## Next actions
 
 - [ ]
-
-## End-of-day close
-
-- [ ] Inbox items were processed or deliberately deferred.
-- [ ] Due cards were reviewed.
-- [ ] Git diff was checked before any commit.

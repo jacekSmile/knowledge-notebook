@@ -209,8 +209,8 @@ export function formatMarkdown(text: string): FormatResult {
   const conflictPattern = /^(?:<<<<<<<|=======|>>>>>>>)(?: .*)?$/gmu;
   for (const match of formatted.matchAll(conflictPattern)) {
     diagnostics.push({
-      code: "GIT-CONFLICT-001",
-      message: "检测到未解决的 Git 冲突标记；已跳过自动处理。",
+      code: "MERGE-CONFLICT-001",
+      message: "检测到未解决的版本冲突标记；已跳过自动处理。",
       from: match.index ?? 0,
       to: (match.index ?? 0) + match[0].length,
       severity: "error",

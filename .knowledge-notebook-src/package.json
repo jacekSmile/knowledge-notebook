@@ -1,6 +1,6 @@
 {
   "name": "knowledge-notebook-build",
-  "version": "2.2.0",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -12,6 +12,7 @@
     "build:plugin": "node scripts/build-plugin.mjs",
     "build:manual": "node scripts/build-manual.mjs",
     "build": "npm run typecheck && npm run build:plugin && npm run build:manual",
+    "package:base": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-base.ps1",
     "test": "node --test tests/*.test.mjs",
     "test:browser": "playwright test",
     "verify": "node scripts/verify-build.mjs && node scripts/verify-vault.mjs"

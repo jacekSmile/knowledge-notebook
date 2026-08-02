@@ -4,5 +4,7 @@
   "obsidian-spaced-repetition",
   "quickadd",
   "templater-obsidian",
-  "knowledge-notebook-tools"
+  "knowledge-notebook-tools",
+  "knowledge-sync",
+  "read-only-view"
 ]

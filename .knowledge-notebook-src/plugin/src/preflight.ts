@@ -13,10 +13,10 @@ export async function runPreflight(app: App, files?: TFile[]): Promise<Preflight
   for (const file of targets) {
     const text = await app.vault.cachedRead(file);
     if (/^(?:<<<<<<<|=======|>>>>>>>)(?: .*)?$/mu.test(text)) {
-      issues.push({ path: file.path, kind: "conflict", message: "存在未解决的 Git 冲突标记" });
+      issues.push({ path: file.path, kind: "conflict", message: "存在未解决的版本冲突标记" });
     }
     if (credentialPatterns.some((pattern) => pattern.test(text))) {
-      issues.push({ path: file.path, kind: "credential", message: "疑似包含明文凭据，请在提交前人工核验" });
+      issues.push({ path: file.path, kind: "credential", message: "疑似包含明文凭据，请在提交版本前人工核验" });
     }
     if (/\u0000/u.test(text)) issues.push({ path: file.path, kind: "format", message: "包含 NUL 字符" });
   }

@@ -18,6 +18,7 @@ async function walk(directory) {
 }
 await walk(vault);
 const paths = files.map(rel);
+const sourceCheckout = paths.includes(".knowledge-notebook-src/package.json");
 
 const forbidden = [
   /^\.trash\//u,
@@ -26,9 +27,10 @@ const forbidden = [
   /\.(?:mp3|pem|key)$/iu,
 ];
 for (const path of paths) for (const pattern of forbidden) if (pattern.test(path)) throw new Error(`forbidden artifact: ${path}`);
-for (const documentation of ["README.md", "10 System/Architecture.md", "10 System/Recovery.md", "10 System/Third-Party.md", "10 System/Validation.md"]) {
+for (const documentation of ["10 System/Architecture.md", "10 System/Recovery.md", "10 System/Third-Party.md", "10 System/Validation.md"]) {
   if (paths.includes(documentation)) throw new Error(`Vault documentation must live in the HTML manual: ${documentation}`);
 }
+if (!sourceCheckout && paths.includes("README.md")) throw new Error("A release Base must not contain the GitHub README");
 
 let jsonCount = 0;
 for (const file of files.filter((path) => extname(path).toLowerCase() === ".json")) {
@@ -43,11 +45,31 @@ for (const configDir of [".obsidian", ".obsidian-mobile"]) {
     if (manifest.id !== id) throw new Error(`${configDir}: manifest mismatch for ${id}`);
   }
   if (enabled.includes("obsidian-git") || enabled.includes("obsidian-linter")) throw new Error(`${configDir}: removed plugin still enabled`);
+  for (const requiredPlugin of ["knowledge-sync", "knowledge-notebook-tools", "read-only-view", "obsidian-spaced-repetition"]) {
+    if (!enabled.includes(requiredPlugin)) throw new Error(`${configDir}: required plugin is not enabled: ${requiredPlugin}`);
+  }
+  if (!sourceCheckout && paths.includes(`${configDir}/plugins/knowledge-sync/data.json`)) throw new Error(`${configDir}: Base contains a Knowledge Sync device identity`);
   const appearance = JSON.parse(await readFile(resolve(vault, configDir, "appearance.json"), "utf8"));
   if (appearance.theme !== "obsidian" || appearance.accentColor !== "#82aaff") throw new Error(`${configDir}: original Tokyo Night base appearance changed`);
   if (appearance.enabledCssSnippets?.length !== 1 || appearance.enabledCssSnippets[0] !== "tokyonight-moon-nvim") throw new Error(`${configDir}: Tokyo Night snippet is not the sole enabled appearance snippet`);
   const app = JSON.parse(await readFile(resolve(vault, configDir, "app.json"), "utf8"));
   if (app.readableLineLength !== true) throw new Error(`${configDir}: controlled wide editor layout requires readableLineLength`);
+}
+
+const readOnlyPages = [
+  "Home.md",
+  "01 Programming/Programming MOC.md",
+  "02 Research/Research MOC.md",
+  "03 English/English MOC.md",
+  "04 Projects/Projects MOC.md",
+  "05 Reference/Reference MOC.md",
+  "09 Review/Review Hub.md",
+  "11 Blog/Blog MOC.md",
+];
+for (const configDir of [".obsidian", ".obsidian-mobile"]) {
+  const data = JSON.parse(await readFile(resolve(vault, configDir, "plugins/read-only-view/data.json"), "utf8"));
+  if (data.enabled !== true || data.useGlobPatterns !== false || data.caseSensitive !== true || data.excludeRules?.length) throw new Error(`${configDir}: Read Only View policy mismatch`);
+  if (JSON.stringify(data.includeRules) !== JSON.stringify(readOnlyPages)) throw new Error(`${configDir}: Read Only View pages mismatch`);
 }
 
 const desktopTheme = await readFile(resolve(vault, ".obsidian/snippets/tokyonight-moon-nvim.css"), "utf8");
@@ -135,7 +157,8 @@ try {
   const languageSource = await readFile(resolve(vault, ".knowledge-notebook-src/plugin/src/language.ts"), "utf8");
   const playAudioSource = languageSource.match(/async playAudio\([\s\S]*?\n  releaseTransientAudio\(\)/u)?.[0] ?? "";
   if (!playAudioSource || /createBinary|adapter\.write/u.test(playAudioSource)) throw new Error("transient audio playback may persist data");
-  if (/await this\.request/u.test(playAudioSource) || !/new Audio\(url\)/u.test(playAudioSource)) throw new Error("preview audio may lose the user's playback gesture");
+  if (/await this\.request/u.test(playAudioSource) || !/previewAudioUrls\.get\(url\)/u.test(playAudioSource) || !/new Audio\(playbackUrl\)/u.test(playAudioSource)) throw new Error("preview audio may lose the user's playback gesture");
+  if (!/async preloadAudio\([\s\S]*?this\.request\(url, true\)[\s\S]*?createObjectURL/u.test(languageSource) || !/releasePreviewAudio\([\s\S]*?revokeObjectURL/u.test(languageSource)) throw new Error("preview audio is not transiently preloaded and released");
   if (!/async saveWord\([\s\S]*?createBinary/u.test(languageSource)) throw new Error("saved words do not persist downloaded audio");
   const youdaoSource = await readFile(resolve(vault, ".knowledge-notebook-src/plugin/src/youdao.ts"), "utf8");
   if (!/normalizeYoudaoData/u.test(languageSource) || !/normalizeYoudaoData/u.test(youdaoSource) || !/\\u200B-\\u200D\\u2060\\uFEFF/u.test(youdaoSource)) throw new Error("Youdao display, cache, and Markdown normalization is incomplete");
@@ -144,10 +167,24 @@ try {
   if (!error || typeof error !== "object" || error.code !== "ENOENT") throw error;
 }
 if (/Webster|offlineDictionary|离线词典/iu.test(customRuntime)) throw new Error("removed local dictionary feature is present in the runtime plugin");
+const desktopSyncRuntime = await readFile(resolve(vault, ".obsidian/plugins/knowledge-sync/main.js"), "utf8");
+const mobileSyncRuntime = await readFile(resolve(vault, ".obsidian-mobile/plugins/knowledge-sync/main.js"), "utf8");
+if (desktopSyncRuntime !== mobileSyncRuntime) throw new Error("desktop and Android Knowledge Sync runtimes differ");
+for (const forbiddenRuntime of [/require\(["'](?:fs|electron|child_process)["']\)/u, /FileSystemAdapter/u, /simple-git/iu, /globalThis\.app/u, /\bfetch\(/u]) {
+  if (forbiddenRuntime.test(desktopSyncRuntime)) throw new Error(`Knowledge Sync contains a forbidden client dependency: ${forbiddenRuntime}`);
+}
+for (const feature of ["requestUrl", "notes: update {{numFiles}} {{fileWord}}", "open-source-control", "pair-device", "resolve-conflicts"]) {
+  if (!desktopSyncRuntime.includes(feature)) throw new Error(`Knowledge Sync runtime feature missing: ${feature}`);
+}
+for (const configDir of [".obsidian", ".obsidian-mobile"]) {
+  const manifest = JSON.parse(await readFile(resolve(vault, configDir, "plugins/knowledge-sync/manifest.json"), "utf8"));
+  if (manifest.id !== "knowledge-sync" || manifest.isDesktopOnly !== false) throw new Error(`${configDir}: Knowledge Sync manifest is not cross-platform`);
+}
 const desktopHotkeys = JSON.parse(await readFile(resolve(vault, ".obsidian/hotkeys.json"), "utf8"));
-if (!desktopHotkeys["knowledge-notebook-tools:create-note-from-chinese-title"] || !desktopHotkeys["quickadd:runQuickAdd"]) throw new Error("Chinese-title or QuickAdd fallback hotkey missing");
+if (!desktopHotkeys["knowledge-notebook-tools:create-note-from-chinese-title"] || !desktopHotkeys["quickadd:runQuickAdd"] || !desktopHotkeys["knowledge-sync:open-source-control"]) throw new Error("desktop creation, QuickAdd, or Knowledge Sync hotkey missing");
 const mobileApp = JSON.parse(await readFile(resolve(vault, ".obsidian-mobile/app.json"), "utf8"));
 if (!mobileApp.mobileToolbarCommands?.includes("knowledge-notebook-tools:create-note-from-chinese-title")) throw new Error("Android Chinese-title entry missing");
+if (!mobileApp.mobileToolbarCommands?.includes("knowledge-sync:open-source-control")) throw new Error("Android Knowledge Sync entry missing");
 const customStyles = await readFile(resolve(vault, ".obsidian/plugins/knowledge-notebook-tools/styles.css"), "utf8");
 for (const layoutRule of ["height:44px!important", "max-height:90vh", "overflow-x:hidden", "box-sizing:border-box", "line-height:normal!important"]) {
   if (!customStyles.includes(layoutRule)) throw new Error(`custom plugin layout rule missing: ${layoutRule}`);
@@ -157,6 +194,7 @@ const textExtensions = new Set([".md", ".json", ".ts", ".mjs", ".html", ".css", 
 const secretPatterns = [
   /-----BEGIN (?:OPENSSH|RSA|EC|DSA) PRIVATE KEY-----/u,
   /\b(?:api[_-]?key|token|password|secret)\s*[:=]\s*["'][A-Za-z0-9_\-]{16,}["']/iu,
+  /KSYNC-(?:INVITE|SERVER|CLIENT)-1:[A-Za-z0-9_-]{30,}/u,
 ];
 for (const file of files) {
   const info = await stat(file);
@@ -166,8 +204,12 @@ for (const file of files) {
   if (secretPatterns.some((pattern) => pattern.test(text))) throw new Error(`possible secret: ${rel(file)}`);
 }
 
-const html = await readFile(resolve(vault, "knowledgenotebook完整手册.html"), "utf8");
-if (/<(?:script|link|img)[^>]+(?:src|href)=["']https?:/iu.test(html)) throw new Error("manual has external runtime resource");
-for (const anchor of html.matchAll(/href=["']#([^"']+)["']/gu)) if (!html.includes(`id="${anchor[1]}"`)) throw new Error(`manual anchor missing: ${anchor[1]}`);
+if (paths.includes("knowledgenotebook完整手册.html")) {
+  const html = await readFile(resolve(vault, "knowledgenotebook完整手册.html"), "utf8");
+  if (/<(?:script|link|img)[^>]+(?:src|href)=["']https?:/iu.test(html)) throw new Error("manual has external runtime resource");
+  for (const anchor of html.matchAll(/href=["']#([^"']+)["']/gu)) if (!html.includes(`id="${anchor[1]}"`)) throw new Error(`manual anchor missing: ${anchor[1]}`);
+} else if (sourceCheckout) {
+  throw new Error("source checkout is missing the standalone HTML manual");
+}
 
 console.log(JSON.stringify({ files: files.length, json: jsonCount, markdown: markdown.length, wikiLinks: links, algorithm: "FSRS-6", dataStore: "NOTES", forbiddenArtifacts: 0 }, null, 2));

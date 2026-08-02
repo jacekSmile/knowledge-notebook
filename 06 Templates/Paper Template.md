@@ -39,9 +39,6 @@ year:
 
 ## Reproduction
 
-- [ ] Environment recorded.
-- [ ] Key result reproduced or failure documented.
-
 ## My synthesis
 
 

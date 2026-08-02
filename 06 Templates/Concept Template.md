@@ -37,12 +37,6 @@ source:
 
 -
 
-## Verification
-
-- [ ] I can explain it without reading.
-- [ ] I reproduced the minimal example.
-- [ ] I recorded a failure boundary.
-
 ## Review cards
 
 ```kn-quiz

@@ -577,7 +577,7 @@ body:not(.is-mobile) .cm-vim-mode:not(.cm-insertMode) .cm-cursorLayer .cm-cursor
 }
 
 /* 列表型属性（tags / aliases）渲染成小标签 */
-.metadata-property[data-property-type="multitext"] .multi-select-pill {
+.metadata-property .multi-select-pill {
     background: color-mix(in srgb, var(--tn-teal) 13%, transparent);
     border: 1px solid color-mix(in srgb, var(--tn-teal) 30%, transparent);
     color: var(--tn-teal);
@@ -590,16 +590,19 @@ body:not(.is-mobile) .cm-vim-mode:not(.cm-insertMode) .cm-cursorLayer .cm-cursor
     padding: 1px 6px;
     border-radius: 10px;
     vertical-align: middle;
+    box-sizing: border-box;
+    overflow: hidden;
 }
 
-.metadata-property[data-property-type="multitext"] .multi-select-pill-content {
+.metadata-property .multi-select-pill-content {
     display: inline-flex;
     align-items: center;
     line-height: 1.2;
+    min-width: 0;
 }
 
-.metadata-property[data-property-type="multitext"] .multi-select-pill-remove-button,
-.metadata-property[data-property-type="multitext"] .multi-select-pill .clickable-icon {
+.metadata-property .multi-select-pill-remove-button,
+.metadata-property .multi-select-pill .clickable-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -609,10 +612,12 @@ body:not(.is-mobile) .cm-vim-mode:not(.cm-insertMode) .cm-cursorLayer .cm-cursor
     margin: 0 -2px 0 1px;
     padding: 0;
     line-height: 1;
+    flex: 0 0 1.1em;
+    color: inherit;
 }
 
-.metadata-property[data-property-type="multitext"] .multi-select-pill-remove-button svg,
-.metadata-property[data-property-type="multitext"] .multi-select-pill .clickable-icon svg {
+.metadata-property .multi-select-pill-remove-button svg,
+.metadata-property .multi-select-pill .clickable-icon svg {
     display: block;
     width: 0.85em;
     height: 0.85em;
@@ -636,15 +641,12 @@ body:not(.is-mobile) .cm-vim-mode:not(.cm-insertMode) .cm-cursorLayer .cm-cursor
     opacity: 0.7;
 }
 
-/* 仪表盘和 MOC 这类只读页，属性带更淡 */
-.dashboard .metadata-container,
-.readonly .metadata-container {
-    opacity: 0.55;
-}
-
-.dashboard .metadata-container:hover,
-.readonly .metadata-container:hover {
-    opacity: 1;
+/* 仪表盘和 MOC 是导航界面，不重复显示文件标题与内部元数据。 */
+.dashboard .inline-title,
+.readonly .inline-title,
+.markdown-preview-view.dashboard .metadata-container,
+.markdown-preview-view.readonly .metadata-container {
+    display: none;
 }
 
 .markdown-source-view.mod-cm6 .cm-hmd-frontmatter {

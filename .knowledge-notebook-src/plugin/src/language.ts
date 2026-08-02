@@ -69,6 +69,9 @@ export class LanguageService {
   private readonly cachePath: string;
   private transientPlayer: HTMLAudioElement | null = null;
   private stopTransientAudio: ((reason: "ended" | "stopped" | "error", error?: Error) => void) | null = null;
+  private readonly previewAudioUrls = new Map<string, string>();
+  private readonly previewAudioLoads = new Map<string, Promise<void>>();
+  private previewAudioGeneration = 0;
 
   constructor(private readonly app: App, private readonly settings: KnowledgeNotebookSettings) {
     this.cacheRoot = normalizePath(`${app.vault.configDir}/plugins/knowledge-notebook-tools/device-cache`);
@@ -193,13 +196,39 @@ export class LanguageService {
     return { ...result, data };
   }
 
+  async preloadAudio(url: string): Promise<void> {
+    assertDomain(url, YOUDAO_AUDIO_DOMAIN);
+    if (this.previewAudioUrls.has(url)) return;
+    const existing = this.previewAudioLoads.get(url);
+    if (existing) return existing;
+    const generation = this.previewAudioGeneration;
+    const load = (async (): Promise<void> => {
+      const response = await this.request(url, true);
+      const objectUrl = URL.createObjectURL(new Blob([response.arrayBuffer], { type: "audio/mpeg" }));
+      if (generation !== this.previewAudioGeneration) {
+        URL.revokeObjectURL(objectUrl);
+        throw new Error("试听已取消。");
+      }
+      const replaced = this.previewAudioUrls.get(url);
+      if (replaced) URL.revokeObjectURL(replaced);
+      this.previewAudioUrls.set(url, objectUrl);
+    })();
+    this.previewAudioLoads.set(url, load);
+    try { await load; }
+    finally {
+      if (this.previewAudioLoads.get(url) === load) this.previewAudioLoads.delete(url);
+    }
+  }
+
   async playAudio(
     url: string,
     onFinished?: (reason: "ended" | "stopped" | "error", error?: Error) => void,
   ): Promise<void> {
     assertDomain(url, YOUDAO_AUDIO_DOMAIN);
     this.releaseTransientAudio();
-    const player = new Audio(url);
+    const playbackUrl = this.previewAudioUrls.get(url);
+    if (!playbackUrl) throw new Error("发音尚未载入，请重新查询后再试。");
+    const player = new Audio(playbackUrl);
     player.preload = "auto";
     this.transientPlayer = player;
     let settled = false;
@@ -231,6 +260,14 @@ export class LanguageService {
     this.stopTransientAudio?.("stopped");
     this.stopTransientAudio = null;
     this.transientPlayer = null;
+  }
+
+  releasePreviewAudio(): void {
+    this.releaseTransientAudio();
+    this.previewAudioGeneration += 1;
+    for (const objectUrl of this.previewAudioUrls.values()) URL.revokeObjectURL(objectUrl);
+    this.previewAudioUrls.clear();
+    this.previewAudioLoads.clear();
   }
 
   private async preparePersistentAudio(word: string, data: YoudaoData): Promise<{
@@ -312,7 +349,7 @@ export class WordLookupModal extends Modal {
 
     const run = async (): Promise<void> => {
       const currentLookup = ++lookupSequence;
-      this.service.releaseTransientAudio();
+      this.service.releasePreviewAudio();
       lookup.disabled = true;
       output.setText("查询中……");
       try {
@@ -327,7 +364,17 @@ export class WordLookupModal extends Modal {
         if (result.data.usPhonetic) phonetics.createSpan({ text: `美 ${result.data.usPhonetic}` });
         const actions = output.createDiv({ cls: "kn-quiz__actions kn-language__actions" });
         const audioAction = (root: HTMLElement, label: string, url: string, className = ""): void => {
-          const button = root.createEl("button", { text: label, cls: className });
+          const button = root.createEl("button", { text: `${label} · 载入中`, cls: className });
+          button.disabled = true;
+          void this.service.preloadAudio(url).then(() => {
+            if (!button.isConnected) return;
+            button.disabled = false;
+            button.setText(label);
+          }).catch((error) => {
+            if (!button.isConnected) return;
+            button.setText(`${label} · 不可用`);
+            button.title = error instanceof Error ? error.message : String(error);
+          });
           button.addEventListener("click", async () => {
             let errorReported = false;
             const reset = (): void => {
@@ -336,7 +383,7 @@ export class WordLookupModal extends Modal {
               button.setText(label);
             };
             button.disabled = true;
-            button.setText("加载中……");
+            button.setText("播放中");
             try {
               await this.service.playAudio(url, (_reason, error) => {
                 reset();
@@ -345,7 +392,6 @@ export class WordLookupModal extends Modal {
                   new Notice(error.message, 7000);
                 }
               });
-              if (button.isConnected && button.disabled) button.setText("播放中");
             } catch (error) {
               reset();
               if (!errorReported) new Notice(error instanceof Error ? error.message : String(error), 7000);
@@ -458,7 +504,7 @@ export class WordLookupModal extends Modal {
   }
 
   override onClose(): void {
-    this.service.releaseTransientAudio();
+    this.service.releasePreviewAudio();
     this.contentEl.empty();
   }
 }

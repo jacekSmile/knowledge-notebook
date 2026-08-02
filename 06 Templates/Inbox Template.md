@@ -18,5 +18,3 @@ source:
 
 
 ## Next action
-
-- [ ] Decide: delete, develop, reference, project, blog, or archive.

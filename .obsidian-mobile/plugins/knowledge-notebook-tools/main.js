@@ -4380,8 +4380,8 @@ function formatMarkdown(text) {
   const conflictPattern = /^(?:<<<<<<<|=======|>>>>>>>)(?: .*)?$/gmu;
   for (const match of formatted.matchAll(conflictPattern)) {
     diagnostics.push({
-      code: "GIT-CONFLICT-001",
-      message: "\u68C0\u6D4B\u5230\u672A\u89E3\u51B3\u7684 Git \u51B2\u7A81\u6807\u8BB0\uFF1B\u5DF2\u8DF3\u8FC7\u81EA\u52A8\u5904\u7406\u3002",
+      code: "MERGE-CONFLICT-001",
+      message: "\u68C0\u6D4B\u5230\u672A\u89E3\u51B3\u7684\u7248\u672C\u51B2\u7A81\u6807\u8BB0\uFF1B\u5DF2\u8DF3\u8FC7\u81EA\u52A8\u5904\u7406\u3002",
       from: match.index ?? 0,
       to: (match.index ?? 0) + match[0].length,
       severity: "error"
@@ -4827,6 +4827,9 @@ var LanguageService = class {
     this.settings = settings;
     this.transientPlayer = null;
     this.stopTransientAudio = null;
+    this.previewAudioUrls = /* @__PURE__ */ new Map();
+    this.previewAudioLoads = /* @__PURE__ */ new Map();
+    this.previewAudioGeneration = 0;
     this.cacheRoot = (0, import_obsidian.normalizePath)(`${app.vault.configDir}/plugins/knowledge-notebook-tools/device-cache`);
     this.cachePath = (0, import_obsidian.normalizePath)(`${this.cacheRoot}/youdao-cache-v2.json`);
   }
@@ -4947,10 +4950,36 @@ var LanguageService = class {
     }
     return { ...result, data };
   }
+  async preloadAudio(url) {
+    assertDomain(url, YOUDAO_AUDIO_DOMAIN);
+    if (this.previewAudioUrls.has(url)) return;
+    const existing = this.previewAudioLoads.get(url);
+    if (existing) return existing;
+    const generation = this.previewAudioGeneration;
+    const load = (async () => {
+      const response = await this.request(url, true);
+      const objectUrl = URL.createObjectURL(new Blob([response.arrayBuffer], { type: "audio/mpeg" }));
+      if (generation !== this.previewAudioGeneration) {
+        URL.revokeObjectURL(objectUrl);
+        throw new Error("\u8BD5\u542C\u5DF2\u53D6\u6D88\u3002");
+      }
+      const replaced = this.previewAudioUrls.get(url);
+      if (replaced) URL.revokeObjectURL(replaced);
+      this.previewAudioUrls.set(url, objectUrl);
+    })();
+    this.previewAudioLoads.set(url, load);
+    try {
+      await load;
+    } finally {
+      if (this.previewAudioLoads.get(url) === load) this.previewAudioLoads.delete(url);
+    }
+  }
   async playAudio(url, onFinished) {
     assertDomain(url, YOUDAO_AUDIO_DOMAIN);
     this.releaseTransientAudio();
-    const player = new Audio(url);
+    const playbackUrl = this.previewAudioUrls.get(url);
+    if (!playbackUrl) throw new Error("\u53D1\u97F3\u5C1A\u672A\u8F7D\u5165\uFF0C\u8BF7\u91CD\u65B0\u67E5\u8BE2\u540E\u518D\u8BD5\u3002");
+    const player = new Audio(playbackUrl);
     player.preload = "auto";
     this.transientPlayer = player;
     let settled = false;
@@ -4980,6 +5009,13 @@ var LanguageService = class {
     this.stopTransientAudio?.("stopped");
     this.stopTransientAudio = null;
     this.transientPlayer = null;
+  }
+  releasePreviewAudio() {
+    this.releaseTransientAudio();
+    this.previewAudioGeneration += 1;
+    for (const objectUrl of this.previewAudioUrls.values()) URL.revokeObjectURL(objectUrl);
+    this.previewAudioUrls.clear();
+    this.previewAudioLoads.clear();
   }
   async preparePersistentAudio(word, data) {
     const stem = safeAudioName(word);
@@ -5061,7 +5097,7 @@ var WordLookupModal = class extends import_obsidian.Modal {
     let lookupSequence = 0;
     const run = async () => {
       const currentLookup = ++lookupSequence;
-      this.service.releaseTransientAudio();
+      this.service.releasePreviewAudio();
       lookup.disabled = true;
       output.setText("\u67E5\u8BE2\u4E2D\u2026\u2026");
       try {
@@ -5076,7 +5112,17 @@ var WordLookupModal = class extends import_obsidian.Modal {
         if (result.data.usPhonetic) phonetics.createSpan({ text: `\u7F8E ${result.data.usPhonetic}` });
         const actions = output.createDiv({ cls: "kn-quiz__actions kn-language__actions" });
         const audioAction = (root, label, url, className = "") => {
-          const button = root.createEl("button", { text: label, cls: className });
+          const button = root.createEl("button", { text: `${label} \xB7 \u8F7D\u5165\u4E2D`, cls: className });
+          button.disabled = true;
+          void this.service.preloadAudio(url).then(() => {
+            if (!button.isConnected) return;
+            button.disabled = false;
+            button.setText(label);
+          }).catch((error) => {
+            if (!button.isConnected) return;
+            button.setText(`${label} \xB7 \u4E0D\u53EF\u7528`);
+            button.title = error instanceof Error ? error.message : String(error);
+          });
           button.addEventListener("click", async () => {
             let errorReported = false;
             const reset = () => {
@@ -5085,7 +5131,7 @@ var WordLookupModal = class extends import_obsidian.Modal {
               button.setText(label);
             };
             button.disabled = true;
-            button.setText("\u52A0\u8F7D\u4E2D\u2026\u2026");
+            button.setText("\u64AD\u653E\u4E2D");
             try {
               await this.service.playAudio(url, (_reason, error) => {
                 reset();
@@ -5094,7 +5140,6 @@ var WordLookupModal = class extends import_obsidian.Modal {
                   new import_obsidian.Notice(error.message, 7e3);
                 }
               });
-              if (button.isConnected && button.disabled) button.setText("\u64AD\u653E\u4E2D");
             } catch (error) {
               reset();
               if (!errorReported) new import_obsidian.Notice(error instanceof Error ? error.message : String(error), 7e3);
@@ -5210,7 +5255,7 @@ var WordLookupModal = class extends import_obsidian.Modal {
     input.focus();
   }
   onClose() {
-    this.service.releaseTransientAudio();
+    this.service.releasePreviewAudio();
     this.contentEl.empty();
   }
 };
@@ -5309,11 +5354,7 @@ var ChineseTitleNoteModal = class extends import_obsidian2.Modal {
       try {
         const alias = chinese.value.normalize("NFC").trim();
         if (!alias) throw new Error("\u4E2D\u6587 alias \u4E0D\u80FD\u4E3A\u7A7A\u3002");
-        if (!english.value.trim()) {
-          await generate();
-          return;
-        }
-        const filename = normalizeEnglishFileName(english.value);
+        const filename = english.value.trim() ? normalizeEnglishFileName(english.value) : await generate();
         if (!filename) throw new Error("\u82F1\u6587\u6587\u4EF6\u540D\u65E0\u6548\uFF1B\u5FC5\u987B\u81F3\u5C11\u5305\u542B\u4E00\u4E2A\u82F1\u6587\u5B57\u6BCD\u6216\u6570\u5B57\u3002");
         english.value = filename;
         const blueprint = selectedBlueprint();
@@ -5354,10 +5395,10 @@ async function runPreflight(app, files) {
   for (const file of targets) {
     const text = await app.vault.cachedRead(file);
     if (/^(?:<<<<<<<|=======|>>>>>>>)(?: .*)?$/mu.test(text)) {
-      issues.push({ path: file.path, kind: "conflict", message: "\u5B58\u5728\u672A\u89E3\u51B3\u7684 Git \u51B2\u7A81\u6807\u8BB0" });
+      issues.push({ path: file.path, kind: "conflict", message: "\u5B58\u5728\u672A\u89E3\u51B3\u7684\u7248\u672C\u51B2\u7A81\u6807\u8BB0" });
     }
     if (credentialPatterns.some((pattern) => pattern.test(text))) {
-      issues.push({ path: file.path, kind: "credential", message: "\u7591\u4F3C\u5305\u542B\u660E\u6587\u51ED\u636E\uFF0C\u8BF7\u5728\u63D0\u4EA4\u524D\u4EBA\u5DE5\u6838\u9A8C" });
+      issues.push({ path: file.path, kind: "credential", message: "\u7591\u4F3C\u5305\u542B\u660E\u6587\u51ED\u636E\uFF0C\u8BF7\u5728\u63D0\u4EA4\u7248\u672C\u524D\u4EBA\u5DE5\u6838\u9A8C" });
     }
     if (/\u0000/u.test(text)) issues.push({ path: file.path, kind: "format", message: "\u5305\u542B NUL \u5B57\u7B26" });
   }

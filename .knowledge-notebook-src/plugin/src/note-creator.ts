@@ -57,8 +57,9 @@ export class ChineseTitleNoteModal extends Modal {
       try {
         const alias = chinese.value.normalize("NFC").trim();
         if (!alias) throw new Error("中文 alias 不能为空。");
-        if (!english.value.trim()) { await generate(); return; }
-        const filename = normalizeEnglishFileName(english.value);
+        const filename = english.value.trim()
+          ? normalizeEnglishFileName(english.value)
+          : await generate();
         if (!filename) throw new Error("英文文件名无效；必须至少包含一个英文字母或数字。");
         english.value = filename;
         const blueprint = selectedBlueprint();

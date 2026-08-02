@@ -22,7 +22,9 @@
   "trashOption": "local",
   "promptDelete": true,
   "showUnsupportedFiles": false,
-  "userIgnoreFilters": ["07 Attachments/"],
+  "userIgnoreFilters": [
+    "07 Attachments/"
+  ],
   "vimMode": false,
   "showLineNumber": true,
   "propertiesInDocument": "visible"

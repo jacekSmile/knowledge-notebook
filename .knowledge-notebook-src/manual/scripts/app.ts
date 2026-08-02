@@ -11,7 +11,7 @@ interface ManualState {
   tests: Record<string, boolean>;
 }
 
-const STORAGE_KEY = "knowledge-notebook-manual:v2";
+const STORAGE_KEY = "knowledge-notebook-manual:v3";
 const defaultState: ManualState = { version: 2, theme: "system", fontScale: 1, readingWidth: "normal", lastSection: "welcome", positions: {}, completed: {}, bookmarks: [], collapsed: [], tests: {} };
 
 function safeRecord(value: unknown): Record<string, boolean> {
@@ -75,6 +75,15 @@ function createToc(): void {
     const heading = section.querySelector("h2"); if (!heading) continue;
     const link = document.createElement("a"); link.href = `#${section.id}`; link.textContent = heading.textContent ?? section.id; link.dataset.target = section.id;
     nav.append(link);
+    for (const [index, subheading] of [...section.querySelectorAll<HTMLElement>("h3")].entries()) {
+      if (!subheading.id) subheading.id = `${section.id}-sub-${index + 1}`;
+      const sublink = document.createElement("a");
+      sublink.href = `#${subheading.id}`;
+      sublink.textContent = subheading.textContent ?? `小节 ${index + 1}`;
+      sublink.className = "toc-sub";
+      sublink.dataset.target = subheading.id;
+      nav.append(sublink);
+    }
     const controls = document.createElement("span"); controls.className = "chapter-tools";
     const bookmark = document.createElement("button"); bookmark.type = "button"; bookmark.className = "icon-button bookmark"; bookmark.setAttribute("aria-label", "收藏本章"); bookmark.textContent = "☆";
     bookmark.addEventListener("click", () => {
@@ -110,11 +119,23 @@ function setupSearch(): void {
     results.replaceChildren();
     if (!query) { results.hidden = true; return; }
     const tokens = query.split(/\s+/u).filter(Boolean);
-    const matches = $$<HTMLElement>("section.chapter").filter((section) => tokens.every((token) => (section.textContent ?? "").normalize("NFKC").toLocaleLowerCase().includes(token))).slice(0, 30);
-    for (const section of matches) {
-      const a = document.createElement("a"); a.href = `#${section.id}`; a.className = "search-hit";
-      const title = section.querySelector("h2")?.textContent ?? section.id;
-      const body = (section.textContent ?? "").replace(/\s+/gu, " ");
+    const entries: { id: string; title: string; body: string }[] = [];
+    for (const section of $$<HTMLElement>("section.chapter[id]")) {
+      const chapterTitle = section.querySelector("h2")?.textContent ?? section.id;
+      const subheadings = [...section.querySelectorAll<HTMLElement>("h3[id]")];
+      if (!subheadings.length) entries.push({ id: section.id, title: chapterTitle, body: section.textContent ?? "" });
+      for (const subheading of subheadings) {
+        const parts = [subheading.textContent ?? ""];
+        let sibling = subheading.nextElementSibling;
+        while (sibling && sibling.tagName !== "H3") { parts.push(sibling.textContent ?? ""); sibling = sibling.nextElementSibling; }
+        entries.push({ id: subheading.id, title: `${chapterTitle} › ${subheading.textContent ?? subheading.id}`, body: parts.join(" ") });
+      }
+    }
+    const matches = entries.filter((entry) => tokens.every((token) => entry.body.normalize("NFKC").toLocaleLowerCase().includes(token))).slice(0, 30);
+    for (const entry of matches) {
+      const a = document.createElement("a"); a.href = `#${entry.id}`; a.className = "search-hit";
+      const title = entry.title;
+      const body = entry.body.replace(/\s+/gu, " ");
       const index = Math.max(0, body.toLocaleLowerCase().indexOf(tokens[0] ?? ""));
       a.innerHTML = `<strong></strong><span></span>`; a.querySelector("strong")!.textContent = title; a.querySelector("span")!.textContent = body.slice(Math.max(0, index - 50), index + 150);
       results.append(a);
@@ -139,10 +160,12 @@ function setupObservers(): void {
   const observer = new IntersectionObserver((entries) => {
     const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
     if (!visible) return;
-    const id = visible.target.id; state.lastSection = id; state.positions[id] = scrollY; save();
+    const id = visible.target.id;
+    const section = visible.target.matches("section.chapter") ? visible.target as HTMLElement : visible.target.closest<HTMLElement>("section.chapter");
+    if (section) { state.lastSection = section.id; state.positions[section.id] = scrollY; save(); }
     for (const link of links) { const active = link.dataset.target === id; link.classList.toggle("active", active); if (active) link.setAttribute("aria-current", "location"); else link.removeAttribute("aria-current"); }
   }, { rootMargin: "-20% 0px -65%", threshold: [0, .2, .6] });
-  for (const section of $$<HTMLElement>("section.chapter")) observer.observe(section);
+  for (const target of $$<HTMLElement>("section.chapter,h3[id]")) observer.observe(target);
 }
 
 function setupChecks(): void {

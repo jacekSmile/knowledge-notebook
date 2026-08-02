@@ -9,7 +9,7 @@
 :root[data-theme=dark]{--bg:#0f1420;--surface:#171e2d;--surface-2:#20293b;--text:#e7ebf3;--muted:#aeb7c8;--line:#303b52;--accent:#93a2ff;--accent-2:#bcc5ff;--good:#58d5ad;--warn:#ffc66d;--bad:#ff7f96;--code:#090d15;--code-text:#e9eeff;--shadow:0 18px 50px rgba(0,0,0,.35)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1420;--surface:#171e2d;--surface-2:#20293b;--text:#e7ebf3;--muted:#aeb7c8;--line:#303b52;--accent:#93a2ff;--accent-2:#bcc5ff;--good:#58d5ad;--warn:#ffc66d;--bad:#ff7f96;--code:#090d15;--code-text:#e9eeff;--shadow:0 18px 50px rgba(0,0,0,.35)}}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text)}body{min-height:100vh;line-height:1.72}a{color:var(--accent-2);text-underline-offset:.18em}button,input,select{font:inherit;color:inherit}button,select,input[type=search],input[type=file]{border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:.48rem .68rem}button{cursor:pointer}button:hover{border-color:var(--accent)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}.skip{position:fixed;left:1rem;top:-5rem;z-index:1000;background:var(--surface);padding:.7rem}.skip:focus{top:1rem}.progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:90;background:transparent}.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#34b99a)}
-.topbar{position:fixed;z-index:80;top:4px;left:var(--sidebar);right:0;min-height:3.7rem;display:flex;align-items:center;gap:.65rem;padding:.55rem 1rem;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.brand{font-weight:800;margin-right:auto}.topbar .compact{max-width:8rem}.topbar label{font-size:.78rem;color:var(--muted)}#menu{display:none}.sidebar{position:fixed;z-index:100;inset:4px auto 0 0;width:var(--sidebar);overflow:auto;background:var(--surface);border-right:1px solid var(--line);padding:1rem}.sidebar-head{display:flex;justify-content:space-between;gap:.5rem;align-items:center}.sidebar h1{font-size:1.05rem;margin:.3rem 0}.sidebar-close{display:none}.search-wrap{position:relative;margin:.75rem 0}.search-wrap input{width:100%}.search-results{position:fixed;z-index:120;left:calc(var(--sidebar) + 1rem);right:1rem;top:4.3rem;max-height:70vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:.7rem;box-shadow:var(--shadow)}.search-hit{display:grid;gap:.2rem;padding:.65rem;text-decoration:none;border-bottom:1px solid var(--line)}.search-hit span{color:var(--muted);font-size:.85rem}.toc{display:grid;gap:.12rem}.toc a{display:block;color:var(--muted);text-decoration:none;padding:.32rem .5rem;border-radius:7px;font-size:.84rem}.toc a.active{background:var(--surface-2);color:var(--accent-2);font-weight:700}.sidebar details{margin:.8rem 0}.sidebar summary{cursor:pointer;font-weight:700}.bookmark-list{display:grid;gap:.3rem}.bookmark-list a{font-size:.84rem}.privacy{font-size:.76rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.8rem}.sidebar-actions{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}.sidebar-actions label{display:block;text-align:center;border:1px solid var(--line);border-radius:9px;padding:.45rem;cursor:pointer}.sidebar-actions input{display:none}
+.topbar{position:fixed;z-index:80;top:4px;left:var(--sidebar);right:0;min-height:3.7rem;display:flex;align-items:center;gap:.65rem;padding:.55rem 1rem;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.brand{font-weight:800;margin-right:auto}.topbar .compact{max-width:8rem}.topbar label{font-size:.78rem;color:var(--muted)}#menu{display:none}.sidebar{position:fixed;z-index:100;inset:4px auto 0 0;width:var(--sidebar);overflow:auto;background:var(--surface);border-right:1px solid var(--line);padding:1rem}.sidebar-head{display:flex;justify-content:space-between;gap:.5rem;align-items:center}.sidebar h1{font-size:1.05rem;margin:.3rem 0}.sidebar-close{display:none}.search-wrap{position:relative;margin:.75rem 0}.search-wrap input{width:100%}.search-results{position:fixed;z-index:120;left:calc(var(--sidebar) + 1rem);right:1rem;top:4.3rem;max-height:70vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:.7rem;box-shadow:var(--shadow)}.search-hit{display:grid;gap:.2rem;padding:.65rem;text-decoration:none;border-bottom:1px solid var(--line)}.search-hit span{color:var(--muted);font-size:.85rem}.toc{display:grid;gap:.12rem}.toc a{display:block;color:var(--muted);text-decoration:none;padding:.32rem .5rem;border-radius:7px;font-size:.84rem}.toc a.toc-sub{padding:.22rem .5rem .22rem 1.25rem;font-size:.76rem;line-height:1.25}.toc a.toc-sub::before{content:"└ ";color:var(--line)}.toc a.active{background:var(--surface-2);color:var(--accent-2);font-weight:700}.sidebar details{margin:.8rem 0}.sidebar summary{cursor:pointer;font-weight:700}.bookmark-list{display:grid;gap:.3rem}.bookmark-list a{font-size:.84rem}.privacy{font-size:.76rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.8rem}.sidebar-actions{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}.sidebar-actions label{display:block;text-align:center;border:1px solid var(--line);border-radius:9px;padding:.45rem;cursor:pointer}.sidebar-actions input{display:none}
 .page{margin-left:var(--sidebar);padding:5.2rem clamp(1rem,4vw,4rem) 5rem}.content{max-width:var(--content);margin:auto}:root[data-width=narrow]{--content:42rem}:root[data-width=wide]{--content:68rem}.hero{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 14%,var(--surface)),var(--surface));border:1px solid var(--line);border-radius:22px;padding:clamp(1.4rem,5vw,3.5rem);box-shadow:var(--shadow);margin-bottom:2rem}.eyebrow{text-transform:uppercase;letter-spacing:.14em;color:var(--accent-2);font-weight:800;font-size:.78rem}.hero h1{font-size:clamp(2rem,7vw,4.4rem);line-height:1.05;margin:.4rem 0 1rem}.hero .lead{font-size:1.15rem;color:var(--muted);max-width:50rem}.remaining{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.8rem;margin-top:1.4rem}.remaining>div{background:var(--surface);border:1px solid var(--line);padding:1rem;border-radius:12px}.remaining strong{display:block}.chapter{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.1rem,4vw,2.4rem);margin:1.2rem 0;box-shadow:0 5px 20px rgba(20,30,55,.04);scroll-margin-top:5rem}.chapter h2{display:flex;align-items:center;gap:.5rem;font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.2;margin-top:0}.chapter h3{margin-top:2rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}.chapter h4{margin-top:1.3rem}.chapter-tools{display:flex;margin-left:auto;gap:.3rem}.icon-button{border:0;background:transparent;padding:.2rem .35rem}.is-collapsed>:not(h2){display:none}.callout{border-left:5px solid var(--accent);background:var(--surface-2);padding:.8rem 1rem;margin:1rem 0;border-radius:0 10px 10px 0}.callout.warning{border-color:var(--warn)}.callout.danger{border-color:var(--bad)}.callout.good{border-color:var(--good)}.callout strong:first-child{display:block}.steps{counter-reset:step;display:grid;gap:.65rem;padding:0}.steps>li{list-style:none;counter-increment:step;padding:.75rem .8rem .75rem 3.2rem;border:1px solid var(--line);border-radius:10px;position:relative}.steps>li::before{content:counter(step);position:absolute;left:.8rem;top:.7rem;width:1.7rem;height:1.7rem;display:grid;place-items:center;border-radius:50%;background:var(--accent);color:var(--surface);font-weight:800}.matrix,.spec{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.9rem}.matrix th,.matrix td,.spec th,.spec td{border:1px solid var(--line);padding:.58rem;text-align:left;vertical-align:top}.matrix th,.spec th{background:var(--surface-2)}.table-scroll{overflow:auto}.kbd,kbd{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:.08rem .35rem;background:var(--surface-2);white-space:nowrap}pre{position:relative;background:var(--code);color:var(--code-text);padding:1rem;border-radius:10px;overflow:auto;line-height:1.55}code{font-family:"Cascadia Code",Consolas,ui-monospace,monospace;font-size:.88em}p code,li code,td code{background:var(--surface-2);color:var(--text);padding:.08rem .3rem;border-radius:4px}.copy{position:absolute;right:.5rem;top:.5rem;background:#273149;color:#fff;border-color:#44506a;font-size:.75rem}.diagram{margin:1.2rem 0;border:1px solid var(--line);border-radius:12px;padding:.8rem;overflow:auto}.diagram svg{display:block;width:100%;min-width:42rem;height:auto}.diagram figcaption{color:var(--muted);font-size:.84rem;margin-top:.6rem}.diagram .box{fill:var(--surface-2);stroke:var(--line);stroke-width:2}.diagram .primary{fill:color-mix(in srgb,var(--accent) 18%,var(--surface));stroke:var(--accent)}.diagram .good{fill:color-mix(in srgb,var(--good) 16%,var(--surface));stroke:var(--good)}.diagram text{fill:var(--text);font:14px system-ui,sans-serif}.diagram .line{stroke:var(--muted);stroke-width:2;fill:none;marker-end:url(#arrow)}.checklist{display:grid;gap:.55rem}.check{display:grid;grid-template-columns:auto 1fr;gap:.65rem;border:1px solid var(--line);border-radius:10px;padding:.7rem}.check input{width:1.2rem;height:1.2rem;margin-top:.15rem}.test-case{border:1px solid var(--line);border-radius:12px;margin:.8rem 0}.test-case summary{cursor:pointer;padding:.8rem;font-weight:700;background:var(--surface-2)}.test-case>div{padding:0 1rem 1rem}.badge{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:.08rem .5rem;font-size:.75rem;font-weight:700}.badge.auto{color:var(--good)}.badge.device{color:var(--warn)}.footer{color:var(--muted);text-align:center;padding:2rem}.back-top{position:fixed;right:1rem;bottom:1rem;z-index:60;border-radius:50%;width:3rem;height:3rem;background:var(--accent);color:#fff;border:0;box-shadow:var(--shadow)}.noscript{margin:1rem;padding:1rem;border:2px solid var(--warn);background:var(--surface)}
 @media(max-width:900px){.topbar{left:0}.topbar .desktop-only{display:none}#menu{display:inline-block}.sidebar{transform:translateX(-105%);transition:transform .2s ease;width:min(88vw,22rem);box-shadow:var(--shadow)}.sidebar-close{display:block}body.sidebar-open .sidebar{transform:translateX(0)}.page{margin-left:0;padding-top:5rem}.search-results{left:1rem;top:4.2rem}.diagram svg{min-width:36rem}}@media(max-width:520px){.topbar{gap:.3rem;padding-inline:.5rem}.brand{font-size:.8rem}.topbar label{display:none}.page{padding-inline:.65rem}.chapter{padding:1rem}.hero{padding:1.25rem}.steps>li{padding-left:2.8rem}.matrix,.spec{font-size:.82rem}.chapter-tools{gap:0}.icon-button{padding:.15rem}.remaining{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
@@ -44,31 +44,31 @@
 <section id="welcome" class="hero chapter">
   <p class="eyebrow">Offline · Cross-platform · Recoverable</p>
   <h1>从第一次记录，到长期掌握</h1>
-  <p class="lead">这是一份与当前 Vault 完全对应的教程、参考书和最终验收中心。即使你从未使用过 Markdown、Obsidian、Git 或间隔重复，也可以按“新手课程”逐步练习；熟悉以后，可用目录和全文搜索直接查操作。</p>
-  <div class="callout good"><strong>已经在仓库中完成</strong>正式目录、模板、纯导航主页与 MOC、中文标题创建英文文件、完整中文 alias、FSRS-6 配置、四类客观题、主观映射、自动格式化、查词与手动翻译、桌面与 Android 配置、Git 本地仓库、插件源代码、自动测试和 Base ZIP 构建流程。</div>
+  <p class="lead">这是一份与当前 Vault 完全对应的教程、参考书和最终验收中心。即使你从未使用过 Markdown、Obsidian、版本管理或间隔重复，也可以按“新手课程”逐步练习；熟悉以后，可用目录和全文搜索直接查操作。</p>
+  <div class="callout good"><strong>已经在仓库中完成</strong>正式目录、模板、纯导航主页与 MOC、中文标题一键生成英文文件、完整中文 alias、FSRS-6 配置、四类客观题、自动格式化、有道查词与翻译、Knowledge Sync 版本中心、桌面与 Android 配置、自动测试，以及由 GitHub Actions 自动生成 Base ZIP、独立 HTML 手册、SHA-256 与 Release 的发布流程。</div>
   <h3>首次启用剩余步骤</h3>
   <div class="remaining">
-    <div><strong>在真实设备打开</strong>Windows 可先打开 Base；Linux、macOS 和 Android 需要你按验收中心做实机确认。</div>
-    <div><strong>连接私有 Git</strong>在设备本机建立 SSH 密钥和远端；任何私钥、口令、主机敏感信息都不要写入 Vault。</div>
-    <div><strong>Android 安装 GitSync</strong>使用核验版本 1.8.60，关闭全部 AI 和自动触发，只执行明确点击的同步。</div>
+    <div><strong>打开 Base</strong>安装 Obsidian、解压 ZIP、把目录作为 Vault 打开；客户端不安装 Git、SSH、Rust、GitSync 或伴随程序。</div>
+    <div><strong>连接 Knowledge Sync</strong>第一台设备粘贴服务端生成的一次性邀请；以后的设备由任一已连接设备在 Obsidian 设置中生成邀请。</div>
+    <div><strong>理解保护与版本</strong>编辑会自动形成远端保护快照，但只有你明确 Commit / Push 才建立正式版本并推进共享分支。</div>
     <div><strong>语言联网按需启用</strong>查词、翻译和发音只会在点击后联网；先阅读数据边界。</div>
   </div>
-  <p>推荐第一次从 <a href="#course">新手实操课程</a> 开始。若只想马上记笔记：按 <kbd>Ctrl/⌘</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd>，选择笔记类型，输入中文标题，点击“生成英文文件名”，检查后创建。系统生成跨平台安全的英文文件名，并把未经缩写的中文标题写入 `aliases`。</p>
+  <p>推荐第一次从 <a href="#course">新手实操课程</a> 开始。若只想马上记笔记：按 <kbd>Ctrl/⌘</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd>，选择笔记类型，输入中文标题，直接点击“创建”。系统会先生成跨平台安全的英文文件名，并把未经缩写的中文标题写入 `aliases`；需要术语控制时，也可先点“生成英文文件名”并手工修正预览。</p>
 </section>
 
 <section id="principles" class="chapter">
   <h2>1. 系统目标与不可破坏的边界</h2>
-  <p>系统服务于六件事：快速捕获、深入学习、结构化整理、快速检索、长期复习和公开输出。它不追求插件数量，而追求每一份长期数据都能在普通 Markdown 中读懂、在 Git 中比较、在所有设备上恢复。</p>
+  <p>系统服务于六件事：快速捕获、深入学习、结构化整理、快速检索、长期复习和公开输出。它不追求插件数量，而追求每一份长期数据都能在普通 Markdown 中读懂、在 Knowledge Sync 中比较、在所有设备上恢复。</p>
   <h3>四个唯一真源</h3>
   <div class="table-scroll"><table class="spec"><thead><tr><th>数据</th><th>唯一真源</th><th>不能替代它的东西</th></tr></thead><tbody>
     <tr><td>知识、题目、答案、单词</td><td>Markdown 文件</td><td>插件缓存、集中题库 JSON</td></tr>
     <tr><td>复习调度</td><td>每张卡片相邻的原生 `&lt;!--SR:!fsrs,...--&gt;`</td><td>自定义 UUID、第二套难度或历史</td></tr>
-    <tr><td>版本和合并</td><td>Git</td><td>不透明的一键覆盖、设备工作区文件</td></tr>
+    <tr><td>版本和合并</td><td>Knowledge Sync 共享分支；服务端标准 bare Git 仓库</td><td>保护快照、设备工作区文件、系统 Git 客户端</td></tr>
     <tr><td>本手册阅读状态</td><td>当前浏览器 localStorage</td><td>Vault、FSRS、云端账号</td></tr>
   </tbody></table></div>
-  <figure id="data-source-diagram" class="diagram"><svg viewBox="0 0 900 330" role="img" aria-labelledby="ds-title ds-desc"><title id="ds-title">数据真源架构图</title><desc id="ds-desc">Markdown、SR 注释、Git 与浏览器本地状态彼此分工，不建立重复数据库。</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="currentColor"/></marker></defs><rect class="box primary" x="40" y="45" width="230" height="90" rx="12"/><text x="155" y="80" text-anchor="middle">Markdown</text><text x="155" y="106" text-anchor="middle">笔记 · 题目 · 答案 · 单词</text><rect class="box good" x="335" y="45" width="230" height="90" rx="12"/><text x="450" y="80" text-anchor="middle">SR 注释</text><text x="450" y="106" text-anchor="middle">唯一 FSRS-6 状态</text><rect class="box" x="630" y="45" width="230" height="90" rx="12"/><text x="745" y="80" text-anchor="middle">Git</text><text x="745" y="106" text-anchor="middle">版本 · 合并 · 跨设备</text><path class="line" d="M270 90 H330"/><path class="line" d="M565 90 H625"/><rect class="box" x="335" y="205" width="230" height="80" rx="12"/><text x="450" y="238" text-anchor="middle">浏览器本地状态</text><text x="450" y="262" text-anchor="middle">只属于手册界面</text><path class="line" d="M450 205 V145"/></svg><figcaption>箭头表示同一 Markdown 文件中卡片与调度注释被 Git 一起版本化；浏览器状态不流入知识库。</figcaption></figure>
+  <figure id="data-source-diagram" class="diagram"><svg viewBox="0 0 900 330" role="img" aria-labelledby="ds-title ds-desc"><title id="ds-title">数据真源架构图</title><desc id="ds-desc">Markdown、SR 注释、Knowledge Sync 版本与浏览器本地状态彼此分工，不建立重复数据库。</desc><defs><marker id="diagram-arrow-1" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="currentColor"/></marker></defs><rect class="box primary" x="40" y="45" width="230" height="90" rx="12"/><text x="155" y="80" text-anchor="middle">Markdown</text><text x="155" y="106" text-anchor="middle">笔记 · 题目 · 答案 · 单词</text><rect class="box good" x="335" y="45" width="230" height="90" rx="12"/><text x="450" y="80" text-anchor="middle">SR 注释</text><text x="450" y="106" text-anchor="middle">唯一 FSRS-6 状态</text><rect class="box" x="630" y="45" width="230" height="90" rx="12"/><text x="745" y="80" text-anchor="middle">Knowledge Sync</text><text x="745" y="106" text-anchor="middle">版本 · 合并 · 跨设备</text><path class="line" style="marker-end:url(#diagram-arrow-1)" d="M270 90 H330"/><path class="line" style="marker-end:url(#diagram-arrow-1)" d="M565 90 H625"/><rect class="box" x="335" y="205" width="230" height="80" rx="12"/><text x="450" y="238" text-anchor="middle">浏览器本地状态</text><text x="450" y="262" text-anchor="middle">只属于手册界面</text><path class="line" style="marker-end:url(#diagram-arrow-1)" d="M450 205 V145"/></svg><figcaption>同一 Markdown 文件中的卡片正文和相邻调度注释由 Knowledge Sync 一起版本化；浏览器状态不流入知识库。</figcaption></figure>
   <h3>明确禁止</h3>
-  <ul><li>不把私钥、令牌、密码或真实服务密钥写入 Vault、手册、日志或截图。</li><li>不让辅助插件点击 SRS 按钮、调用 `_processReview`、伪造 SR 注释或自动选择冲突一侧。</li><li>不在启动、后台或无提示状态联网；不使用 AI、遥测、私有逆向接口或静默回退。</li><li>不无限追加复习历史，不把缓存当成唯一数据，不在 Android 内运行 Obsidian Git。</li></ul>
+  <ul><li>不把邀请、设备私钥、令牌、密码或真实服务密钥写入可同步 Markdown、手册、日志或截图。</li><li>不让辅助插件点击 SRS 按钮、调用 `_processReview`、伪造 SR 注释或自动选择冲突一侧。</li><li>查词与翻译只在用户明确操作时联网；Knowledge Sync 只在已配对后连接指定服务器，不使用 AI、遥测、私有 Obsidian API 或静默切换服务。</li><li>不无限追加复习历史，不把缓存或保护快照当成正式版本；客户端不依赖系统 Git、SSH、GitSync、命令行或伴随程序。</li></ul>
 </section>
 
 <section id="structure" class="chapter">
@@ -89,8 +89,7 @@
 ├─ 11 Blog/                    # Drafts, Published
 ├─ 99 Archive/                 # 冷归档
 ├─ .obsidian/                  # PC 完整配置
-├─ .obsidian-mobile/           # Android 复习优先配置
-└─ knowledgenotebook完整手册.html</code></pre>
+└─ .obsidian-mobile/           # Android 复习优先配置</code></pre>
   <h3>应该从哪里开始</h3>
   <div class="table-scroll"><table class="matrix"><thead><tr><th>你正在做什么</th><th>入口</th><th>结束时放哪里</th></tr></thead><tbody>
     <tr><td>突然想到、暂时无法分类</td><td>QuickAdd → Inbox</td><td>删除、转领域笔记、项目、博客或归档</td></tr>
@@ -105,38 +104,735 @@
 </section>
 
 <section id="markdown" class="chapter">
-  <h2>3. Markdown 从零开始</h2>
-  <p>Markdown 是带少量符号的纯文本。源代码模式能看到符号，阅读模式显示排版。即使所有插件失效，任何文本编辑器仍可打开内容。</p>
-  <h3>本系统允许的常用写法</h3>
-  <pre><code># 一级标题：一篇笔记只能有一个
-## 二级标题：主要结构
-### 三级标题：二级标题的细分
+  <h2>3. Markdown 与 Obsidian 语法百科</h2>
+  <p>Markdown 是给纯文本添加结构的轻量标记语言。文件本体仍是可迁移的 <code>.md</code> 文本；编辑模式显示或半隐藏符号，阅读模式显示排版结果。本章以 2026-08-02 的 Obsidian 官方文档为语法基线，覆盖官方列出的 CommonMark、GitHub Flavored Markdown（GFM）、LaTeX/MathJax 与 Obsidian 扩展，并把本 Vault 的插件语法单独标明。熟悉以后可直接搜索符号或名称，把本章当速查表。</p>
+  <div class="callout good"><strong>先记住最小集合</strong>第一次使用只需要会：标题 <code>#</code>、段落空行、列表 <code>-</code>、任务 <code>- [ ]</code>、强调 <code>**…**</code>、行内代码 <code>`…`</code>、内部链接 <code>[[…]]</code>、代码块和模板属性。其余语法遇到真实需要时再查，不必先背完。</div>
 
-普通段落之间留一个空行。中文语境使用全角标点，English context uses ASCII punctuation.
+  <h3>3.1 四层语法与失效后的结果</h3>
+  <div class="table-scroll"><table class="spec"><thead><tr><th>层级</th><th>代表语法</th><th>由谁解释</th><th>停用后的结果</th></tr></thead><tbody>
+    <tr><td>标准 Markdown / GFM</td><td>标题、列表、强调、代码、引用、表格、任务</td><td>Obsidian 与大多数 Markdown 工具</td><td>纯文本仍完整，跨工具兼容性最高</td></tr>
+    <tr><td>Obsidian 原生扩展</td><td><code>[[链接]]</code>、<code>![[嵌入]]</code>、<code>%%注释%%</code>、Callout、块引用、属性</td><td>Obsidian 核心</td><td>别的编辑器可能显示原始符号，但不丢内容</td></tr>
+    <tr><td>Obsidian 内置渲染</td><td>MathJax、Mermaid、<code>query</code> 查询块</td><td>Obsidian 阅读视图或核心插件</td><td>显示为源码或普通代码块</td></tr>
+    <tr><td>本 Vault 插件语法</td><td><code>dataview</code>、<code>kn-quiz</code>、Templater、SRS 卡与 SR 注释</td><td>固定版本的社区插件</td><td>Markdown 原文仍在；动态结果、判题或调度界面停止</td></tr>
+  </tbody></table></div>
+  <p><strong>判断方法：</strong>不确定某段文字是什么时，先切到源码模式。能直接读懂的正文是数据；由插件临时画出来的列表、按钮或图表是视图。不要把动态视图当成唯一内容来源。</p>
 
-- 无序列表
-1. 有顺序的步骤
+  <h3>3.2 三种视图与换行</h3>
+  <div class="table-scroll"><table class="spec"><thead><tr><th>视图</th><th>看见什么</th><th>适合做什么</th></tr></thead><tbody>
+    <tr><td>实时预览（Live Preview）</td><td>光标附近显示语法，其他位置接近阅读结果</td><td>日常编辑；桌面与 Android 默认选择</td></tr>
+    <tr><td>源码模式（Source mode）</td><td>完整 Markdown、YAML、插件注释</td><td>排查语法、核对差异；不要手改 SR 注释</td></tr>
+    <tr><td>阅读视图（Reading view）</td><td>最终排版、嵌入、查询与交互组件</td><td>阅读、检查 Callout/表格/数学/脚注和复习题</td></tr>
+  </tbody></table></div>
+  <pre><code>第一段第一行
+第一段第二行
+
+第二段：用一个空行与上一段分开。
+
+需要强制换行时，在行尾输入两个半角空格再按 Enter，
+或按 Shift+Enter。</code></pre>
+  <ul><li>一个空行建立新段落；连续多个空行在阅读视图中通常仍折叠为一个段落间距。</li><li>普通单次 <kbd>Enter</kbd> 在严格换行规则下只是同一段的源码换行；不要用大量空行控制版面。</li><li>本 Vault 的稳定写法是“段落之间一个空行”；只有诗歌、地址或必须逐行显示的内容才强制换行。</li><li><code>&lt;br&gt;</code> 和 <code>&amp;nbsp;</code> 能强制换行或不换行空格，但可移植性较差，只在 Markdown 无法表达时使用。</li></ul>
+
+  <h3>3.3 标题、段落与分隔线</h3>
+  <pre><code># 一级标题
+## 二级标题
+### 三级标题
+#### 四级标题
+##### 五级标题
+###### 六级标题
+
+---
+</code></pre>
+  <ul><li><code>#</code> 后必须有一个空格。一级标题表示整篇主题；本系统一篇正式笔记只保留一个一级标题。</li><li>二级标题划分主要论证，三级标题细分步骤或证据。四至六级标题虽然受支持，但层级太深时优先拆分笔记。</li><li>独占一行的三个或更多连字符、星号或下划线可生成水平分隔线；本 Vault 统一写 <code>---</code>，但不要把正文中的分隔线误放到文件第一行——第一行的 <code>---</code> 可能开始 YAML 属性区。</li><li>CommonMark 也兼容“标题下一行写 <code>===</code> 或 <code>---</code>”的 Setext 标题；为避免和 YAML/分隔线混淆，本 Vault 不采用。</li></ul>
+
+  <h3>3.4 行内文字格式</h3>
+  <div class="table-scroll"><table class="spec"><thead><tr><th>目的</th><th>源码</th><th>意义与本系统规则</th></tr></thead><tbody>
+    <tr><td>粗体</td><td><code>**关键结论**</code> 或 <code>__关键结论__</code></td><td>表示关键词或结论；统一使用星号写法</td></tr>
+    <tr><td>斜体</td><td><code>*术语*</code> 或 <code>_术语_</code></td><td>轻度强调、作品名或术语；统一使用星号写法</td></tr>
+    <tr><td>粗斜体</td><td><code>***非常重要***</code></td><td>极少使用，避免整段加粗</td></tr>
+    <tr><td>删除线</td><td><code>~~旧结论~~</code></td><td>只在保留修订痕迹有意义时使用；正式更正应说明原因</td></tr>
+    <tr><td>高亮</td><td><code>==待验证==</code></td><td>Obsidian 扩展；用于短暂注意，不代替标签或状态</td></tr>
+    <tr><td>行内代码</td><td><code>`torch.Tensor`</code></td><td>命令、变量、API、文件名、属性名和短代码</td></tr>
+    <tr><td>带反引号的代码</td><td><code>``代码里有 ` 符号``</code></td><td>外层使用更多反引号</td></tr>
+    <tr><td>下划线</td><td><code>&lt;u&gt;文本&lt;/u&gt;</code></td><td>HTML 写法；一般不使用，以免与链接混淆</td></tr>
+  </tbody></table></div>
+  <p>标记必须成对，且不要把外层空格包进去：写 <code>**结论**</code>，不写 <code>** 结论 **</code>。中文标点通常放在强调标记外，除非标点本身属于被引用内容。</p>
+
+  <h3>3.5 转义、注释与原样显示</h3>
+  <pre><code>\*这不是斜体\*
+\# 这不是标题
+1\. 这不是有序列表
+表格中的竖线：\|
+
+这句话包含 %%只在编辑模式可见%% 的说明。
+
+%%
+整段 Obsidian 注释。
+可以跨多行。
+%%
+
+&lt;!-- 可供其他 Markdown 工具识别的 HTML 注释 --&gt;</code></pre>
+  <ul><li>反斜杠可转义 <code>* _ # ` | ~</code> 等 Markdown 符号；有序列表要转义句点，即 <code>1\.</code>。</li><li><code>%%…%%</code> 是 Obsidian 注释，只在编辑视图显示；可行内或跨行。</li><li>HTML 注释跨工具兼容性更好。本 Vault 的 <code>&lt;!--SR:…--&gt;</code>、<code>&lt;!-- kn-format: off --&gt;</code> 与 <code>&lt;!-- kn-format: on --&gt;</code> 都是机器状态或控制标记，不是普通说明文字。</li><li>需要展示整段 Markdown 示例时使用代码围栏，不要逐字符转义。</li></ul>
+
+  <h3>3.6 无序、有序、嵌套与任务列表</h3>
+  <pre><code>- 第一项
+- 第二项
+  - 子项：缩进两个或四个空格，保持同一文件一致
+
+1. 第一步
+2. 第二步
+   1. 子步骤
+
 - [ ] 尚未完成
 - [x] 已完成
+- [ ] 父任务
+  - [ ] 子任务</code></pre>
+  <ul><li>Obsidian 接受 <code>-</code>、<code>*</code>、<code>+</code> 作为无序列表。本 Vault 统一使用 <code>-</code>，减少 Git diff 噪声。</li><li>有序列表可写 <code>1.</code> 或 <code>1)</code>；统一使用 <code>1.</code>。步骤发生顺序有意义时才用有序列表。</li><li>任务格式是连字符、空格、方括号、空格或状态字符：<code>- [ ]</code>。官方允许方括号内任意字符被视作完成状态，但本 Vault 只使用空格和小写 <code>x</code>，确保主题与插件一致。</li><li>列表项下面继续写段落、引用或代码时必须保持缩进；若阅读视图突然退出列表，先检查空行和缩进。</li><li>分类、短并列项使用无序列表；固定字段对照使用表格；完整解释仍写段落。</li></ul>
 
-**加粗用于关键词**，*斜体用于轻微强调*，`inline code` 用于命令、变量和文件名。
+  <h3>3.7 引用与 Callout</h3>
+  <pre><code>&gt; 这是外部原文或需要明确区分的引用。
+&gt;
+&gt; 第二段仍属于同一引用。
 
-[[Programming MOC|编程知识地图]]
-![[]] 仅在确实需要嵌入时使用
+&gt; [!note] 补充说明
+&gt; 不打断主论证的背景。
 
-> [!warning] 警告标题
-> 警告正文。</code></pre>
+&gt; [!warning]- 默认折叠的风险
+&gt; 点击标题后展开。
+
+&gt; [!question] 外层问题
+&gt; &gt; [!example] 内层示例
+&gt; &gt; 嵌套时每层增加一个 &gt;。</code></pre>
+  <div class="table-scroll"><table class="spec"><thead><tr><th>Callout 类型</th><th>常见别名</th><th>在本系统中的用途</th></tr></thead><tbody>
+    <tr><td><code>note</code>、<code>info</code></td><td>—</td><td>补充信息与上下文</td></tr>
+    <tr><td><code>abstract</code></td><td><code>summary</code>、<code>tldr</code></td><td>摘要；不能代替正文结论</td></tr>
+    <tr><td><code>todo</code></td><td>—</td><td>局部待办；项目动作仍写属性</td></tr>
+    <tr><td><code>tip</code></td><td><code>hint</code>、<code>important</code></td><td>技巧或关键提醒</td></tr>
+    <tr><td><code>success</code></td><td><code>check</code>、<code>done</code></td><td>验证通过的结果</td></tr>
+    <tr><td><code>question</code></td><td><code>help</code>、<code>faq</code></td><td>待回答问题</td></tr>
+    <tr><td><code>warning</code></td><td><code>caution</code>、<code>attention</code></td><td>风险与前置条件</td></tr>
+    <tr><td><code>failure</code></td><td><code>fail</code>、<code>missing</code></td><td>失败实验或缺失证据</td></tr>
+    <tr><td><code>danger</code></td><td><code>error</code></td><td>可能造成数据损坏的操作</td></tr>
+    <tr><td><code>bug</code>、<code>example</code></td><td>—</td><td>缺陷复现或最小示例</td></tr>
+    <tr><td><code>quote</code></td><td><code>cite</code></td><td>带来源的引用</td></tr>
+  </tbody></table></div>
+  <p>类型后写 <code>+</code> 表示可折叠且默认展开，写 <code>-</code> 表示默认折叠；没有符号则不可折叠。未知类型会按 <code>note</code> 显示。Callout 内每一行都要保留 <code>&gt;</code>；长篇内容不要全部塞进 Callout。</p>
+
+  <h3>3.8 行内代码、代码块与嵌套围栏</h3>
+  <pre><code>运行 `python -m pytest`，预期退出码为 0。
+
+```python
+def add(a: int, b: int) -&gt; int:
+    return a + b
+```
+
+~~~text
+当示例内部已经包含三个反引号时，
+外层可以改用波浪号或四个反引号。
+~~~</code></pre>
+  <ul><li>围栏开头的语言名只控制语法高亮，不会执行代码。源码与实时预览的高亮可能和阅读视图不同。</li><li>反引号或波浪号至少三个，结束围栏必须与开头同类型且数量不少于开头。</li><li>文档中展示“包含代码块的 Markdown”时，外层使用四个反引号，内层使用三个。</li><li>本系统的代码示例还必须记录运行环境、版本、输入、预期结果和实际结果；只有漂亮代码而没有验证证据不算学习完成。</li></ul>
+
+  <h3>3.9 外部链接、自动链接与图片</h3>
+  <pre><code>[Obsidian 官方帮助](https://obsidian.md/help)
+[带空格的地址](&lt;https://example.com/a path/&gt;)
+&lt;https://example.com&gt;
+&lt;name@example.com&gt;
+
+![替代文字](https://example.com/image.png)
+![替代文字|320](https://example.com/image.png)
+
+[官方帮助][help]
+[help]: https://obsidian.md/help "可选标题"</code></pre>
+  <ul><li>外部链接由方括号中的可读文字和圆括号中的 URL 组成。URL 含空格时使用 <code>%20</code>，或把整个地址放进尖括号。</li><li>CommonMark 自动链接与引用式链接受支持，但本 Vault 普通正文优先使用行内链接，读源码和查看差异更直接。</li><li>图片比普通链接多一个前导 <code>!</code>；替代文字描述内容，不能留空。外部图片可能失效、泄露访问行为或离线不可用，长期证据应下载到 <code>07 Attachments</code> 并记录来源。</li><li>Obsidian 的外部图片宽度可写在替代文字后，如 <code>![图|320](URL)</code>。不要用超大原图撑破 Android 页面。</li></ul>
+
+  <h3>3.10 内部链接、alias、标题锚点与块引用</h3>
+  <pre><code>[[python-object-model]]
+[[python-object-model|Python 对象模型]]
+[[01 Programming/Concepts/python-object-model|Python 对象模型]]
+[[python-object-model#对象与类型]]
+[[#当前笔记中的标题]]
+
+一个可以被精确引用的段落。 ^object-model-definition
+
+[[python-object-model#^object-model-definition]]
+[[## object]]</code></pre>
+  <ul><li>输入 <code>[[</code> 后从建议中选择，避免手写错路径。显示文字可使用链接后的 <code>|alias</code>；本 Vault 的 YAML <code>aliases</code> 也会参与搜索与补全。</li><li>文件夹路径始终从 Vault 根开始并使用正斜杠 <code>/</code>，即使在 Windows 上也不要写反斜杠。</li><li><code>#标题</code> 链接到标题，<code>#^block-id</code> 链接到段落、引用或列表块。简单段落的块 ID 放在行末并与正文隔一个空格；列表的块 ID 放在列表结束后的独立行。</li><li><code>[[## 关键词]]</code> 可跨 Vault 搜索标题。链接目标包含 <code># | ^ : %% [[ ]]</code> 等字符容易失效，应从命令补全选择并遵守安全文件名。</li><li>重命名笔记必须在 Obsidian 内完成，并保持“自动更新内部链接”开启；不要在文件管理器中批量改名。</li><li>Markdown 链接形式 <code>[标题](path/note.md)</code> 也受支持，但必须对空格进行 URL 编码。本 Vault 统一用 Wikilink，缩短源码并保留 alias 体验。</li></ul>
+
+  <h3>3.11 嵌入笔记、图片、音频、视频、PDF、Canvas 与列表</h3>
+  <pre><code>![[python-object-model]]
+![[python-object-model#对象与类型]]
+![[python-object-model#^object-model-definition]]
+
+![[diagram.png]]
+![[diagram.png|480]]
+![[diagram.png|480x320]]
+![[pronunciation.mp3]]
+![[demo.mp4]]
+![[paper.pdf#page=3]]
+![[paper.pdf#height=500]]
+![[research-map.canvas]]</code></pre>
+  <ul><li>内部链接前加 <code>!</code> 就把目标内容显示在当前位置；源文件改变后嵌入自动更新。链接只是跳转，嵌入才会显示全文或媒体。</li><li>支持嵌入 Markdown、Base、Canvas、常见图片、音频、视频与 PDF。具体媒体能否播放仍取决于 Windows/macOS/Linux/Android 的系统编解码器。</li><li>PDF 可指定页码或查看高度；图片可指定宽度或宽高。移动端优先只给宽度，让高度按比例计算。</li><li>嵌入列表时，先在列表结束处定义块 ID，再用 <code>![[note#^list-id]]</code>。</li><li>正式附件统一进入 <code>07 Attachments</code>；查词试听音频只有点击“保存”后才成为正式附件。</li></ul>
+
+  <h3>3.12 表格：比较固定字段</h3>
+  <pre><code>| 概念 | 定义 | 证据 |
+| :--- | :---: | ---: |
+| identity | 对象是否相同 | `a is b` |
+| equality | 值是否相等 | `a == b` |
+
+| 链接 | 图片 |
+| --- | --- |
+| [[python-object-model\|对象模型]] | ![[diagram.png\|120]] |</code></pre>
+  <ul><li>第一行是表头，第二行至少用两个连字符定义列；两侧竖线可省略，但本 Vault 保留，便于源码阅读。</li><li>分隔行左边冒号表示左对齐，两边冒号表示居中，右边冒号表示右对齐。</li><li>单元格里需要真正的竖线时写 <code>\|</code>；Wikilink alias 或嵌入尺寸中的竖线在表格里也必须转义。</li><li>表格适合中英对照、固定属性、方案比较与实验矩阵；长解释、代码块、多层列表或频繁增删字段时改用标题与段落。</li><li>Android 上表格空间有限；重要结论不能只依赖横向浏览才能理解。</li></ul>
+
+  <h3>3.13 脚注</h3>
+  <pre><code>这个结论需要补充来源。[^paper]
+
+[^paper]: 作者，论文名，版本或页码，URL，访问日期。
+
+多行脚注。[^long]
+
+[^long]: 第一行。
+  后续行至少缩进两个空格。
+
+也可以使用行内脚注。^[只适合很短的补充。]</code></pre>
+  <ul><li>数字脚注和命名脚注最终都会按数字显示；命名 ID 更适合维护。</li><li>脚注定义可以放在正文附近或文末；同一笔记保持一致。本 Vault 的学术来源优先写进模板的来源字段和参考资料区，脚注用于精确到句子的补充。</li><li>行内脚注只在阅读视图完整工作，实时预览可能不渲染；重要信息不能只藏在行内脚注。</li></ul>
+
+  <h3>3.14 数学公式（LaTeX / MathJax）</h3>
+  <p>Obsidian 使用 MathJax 解释 TeX/LaTeX 风格的数学记号。这里的“LaTeX”不是完整的论文排版系统：它只负责公式，不负责文档类、宏包安装、章节、参考文献或页面布局。MathJax 只实现受支持的命令子集，因此从论文复制公式时应先在测试笔记中验证。</p>
+
+  <h4>先理解三种组成</h4>
+  <div class="table-scroll"><table class="spec"><thead><tr><th>组成</th><th>例子</th><th>含义</th></tr></thead><tbody>
+    <tr><td>定界符</td><td><code>$...$</code>、<code>$$...$$</code></td><td>告诉 Obsidian 哪一段是数学</td></tr>
+    <tr><td>普通字符</td><td><code>x + 1 = 2</code></td><td>变量、数字和部分运算符直接书写</td></tr>
+    <tr><td>命令与分组</td><td><code>\frac{a+b}{c}</code></td><td>反斜杠开始命令，花括号把多个字符当成一个参数</td></tr>
+  </tbody></table></div>
+  <pre><code>行内公式：$E = mc^2$。
+
+$$
+\operatorname{softmax}(x_i)=\frac{e^{x_i}}{\sum_j e^{x_j}}
+$$
+
+$$
+\begin{bmatrix}
+a &amp; b \\
+c &amp; d
+\end{bmatrix}
+$$</code></pre>
+  <ul><li>行内公式用单个美元符号包围，适合嵌入一句话；块公式用独占行的双美元符号包围，适合推导、矩阵或重要结论。</li><li>美元金额可能被误解析时写 <code>\$20</code>。公式定界符必须成对；一个漏掉的 <code>$</code> 可能让后续整段排版异常。</li><li>花括号决定命令作用范围：<code>x^10</code> 只把 <code>1</code> 当上标，正确写法是 <code>x^{10}</code>；下标同理。</li></ul>
+
+  <h4>上下标、分数、根式与括号</h4>
+  <div class="table-scroll"><table class="spec"><thead><tr><th>目的</th><th>源码</th><th>说明</th></tr></thead><tbody>
+    <tr><td>上标 / 下标</td><td><code>x^2</code>、<code>x_i</code>、<code>x_i^{(t)}</code></td><td>多字符参数必须用花括号</td></tr>
+    <tr><td>分数</td><td><code>\frac{a+b}{c+d}</code></td><td>第一个参数是分子，第二个是分母</td></tr>
+    <tr><td>平方根 / n 次根</td><td><code>\sqrt{x}</code>、<code>\sqrt[n]{x}</code></td><td>方括号提供根指数</td></tr>
+    <tr><td>自动伸缩括号</td><td><code>\left(\frac{a}{b}\right)</code></td><td>长分式、矩阵外层使用；左右必须配对</td></tr>
+    <tr><td>绝对值 / 范数</td><td><code>\lvert x\rvert</code>、<code>\lVert x\rVert_2</code></td><td>比直接写竖线语义清楚</td></tr>
+    <tr><td>组合数</td><td><code>\binom{n}{k}</code></td><td>二项式系数</td></tr>
+  </tbody></table></div>
+  <pre><code>$$
+\left\lVert \frac{x-\mu}{\sigma} \right\rVert_2
+= \sqrt{\sum_{i=1}^{n}\left(\frac{x_i-\mu_i}{\sigma_i}\right)^2}
+$$</code></pre>
+
+  <h4>希腊字母、关系、集合与逻辑</h4>
+  <div class="table-scroll"><table class="spec"><thead><tr><th>类别</th><th>常用源码</th><th>结果含义</th></tr></thead><tbody>
+    <tr><td>小写希腊字母</td><td><code>\alpha \beta \gamma \delta \epsilon \theta \lambda \mu \pi \rho \sigma \tau \phi \omega</code></td><td>参数、角度、分布与统计量</td></tr>
+    <tr><td>大写希腊字母</td><td><code>\Gamma \Delta \Theta \Lambda \Pi \Sigma \Phi \Omega</code></td><td>求和、集合、变换或矩阵</td></tr>
+    <tr><td>比较与近似</td><td><code>\ne \le \ge \approx \equiv \propto</code></td><td>不等、上下界、近似、恒等、正比</td></tr>
+    <tr><td>集合</td><td><code>\in \notin \subset \subseteq \cup \cap \emptyset</code></td><td>属于、包含、并集、交集、空集</td></tr>
+    <tr><td>数集</td><td><code>\mathbb{N} \mathbb{Z} \mathbb{Q} \mathbb{R} \mathbb{C}</code></td><td>自然数、整数、有理数、实数、复数</td></tr>
+    <tr><td>逻辑</td><td><code>\neg \land \lor \implies \iff \forall \exists</code></td><td>非、且、或、蕴含、当且仅当、任意、存在</td></tr>
+    <tr><td>箭头</td><td><code>\to \rightarrow \leftarrow \mapsto \Rightarrow</code></td><td>映射、方向、推导</td></tr>
+  </tbody></table></div>
+  <p>命令名区分大小写：<code>\Delta</code> 与 <code>\delta</code> 不同。并非每个小写希腊字母都有不同的大写命令；外观与拉丁字母相同的通常直接使用拉丁字符。</p>
+
+  <h4>大型运算、函数与微积分</h4>
+  <div class="table-scroll"><table class="spec"><thead><tr><th>目的</th><th>源码</th><th>本系统中的典型用途</th></tr></thead><tbody>
+    <tr><td>求和 / 连乘</td><td><code>\sum_{i=1}^{n}</code>、<code>\prod_{i=1}^{n}</code></td><td>损失、概率、复杂度推导</td></tr>
+    <tr><td>极限</td><td><code>\lim_{x\to 0}</code></td><td>收敛与渐近性质</td></tr>
+    <tr><td>积分</td><td><code>\int_a^b f(x)\,dx</code></td><td>连续概率与面积</td></tr>
+    <tr><td>偏导 / 梯度</td><td><code>\frac{\partial L}{\partial w}</code>、<code>\nabla_\theta L</code></td><td>优化与反向传播</td></tr>
+    <tr><td>常用函数</td><td><code>\sin \cos \tan \log \ln \exp \max \min \arg\max</code></td><td>使用直立函数名，避免把字母误当变量相乘</td></tr>
+    <tr><td>自定义函数名</td><td><code>\operatorname{softmax}(x)</code></td><td>MathJax 不认识的函数用 <code>\operatorname</code></td></tr>
+  </tbody></table></div>
+  <pre><code>$$
+\nabla_\theta \mathcal{L}(\theta)
+= \frac{1}{N}\sum_{i=1}^{N}
+\nabla_\theta \ell\!\left(f_\theta(x_i), y_i\right)
+$$
+
+$$
+\Pr(Y=k\mid X=x)
+= \frac{\exp(z_k)}{\sum_{j=1}^{K}\exp(z_j)}
+$$</code></pre>
+
+  <h4>矩阵、向量、分段函数与多行推导</h4>
+  <div class="table-scroll"><table class="spec"><thead><tr><th>环境</th><th>外观</th><th>用途</th></tr></thead><tbody>
+    <tr><td><code>matrix</code></td><td>无括号矩阵</td><td>嵌入其他定界符</td></tr>
+    <tr><td><code>pmatrix</code></td><td>圆括号</td><td>一般矩阵或向量</td></tr>
+    <tr><td><code>bmatrix</code></td><td>方括号</td><td>线性代数常用</td></tr>
+    <tr><td><code>vmatrix</code> / <code>Vmatrix</code></td><td>单/双竖线</td><td>行列式或范数</td></tr>
+    <tr><td><code>cases</code></td><td>左大括号分支</td><td>分段函数与条件定义</td></tr>
+    <tr><td><code>aligned</code></td><td>按 <code>&amp;</code> 对齐多行</td><td>逐步推导</td></tr>
+  </tbody></table></div>
+  <pre><code>$$
+A = \begin{bmatrix}
+a_{11} &amp; a_{12} \\
+a_{21} &amp; a_{22}
+\end{bmatrix},
+\qquad
+\mathbf{x} = \begin{bmatrix}x_1 \\ x_2\end{bmatrix}
+$$
+
+$$
+f(x)=
+\begin{cases}
+x^2, &amp; x \ge 0 \\
+-x,  &amp; x &lt; 0
+\end{cases}
+$$
+
+$$
+\begin{aligned}
+(a+b)^2
+&amp;= (a+b)(a+b) \\
+&amp;= a^2 + 2ab + b^2
+\end{aligned}
+$$</code></pre>
+  <ul><li><code>&amp;</code> 指定对齐列，<code>\\</code> 换到下一行。两个符号缺一都会造成矩阵或推导错位。</li><li>向量统一用 <code>\mathbf{x}</code> 或 <code>\boldsymbol{\theta}</code>；同一篇笔记不要混用粗体、箭头和普通字母表达同一种对象。</li><li>矩阵维度在正文说明，例如“<code>X\in\mathbb{R}^{N\times d}</code>”，不要让读者从上下文猜形状。</li></ul>
+
+  <h4>字体、文字、单位、空格与标注</h4>
+  <div class="table-scroll"><table class="spec"><thead><tr><th>目的</th><th>源码</th><th>规则</th></tr></thead><tbody>
+    <tr><td>公式内普通文字</td><td><code>\text{if } x &gt; 0</code></td><td>自然语言放进 <code>\text{}</code></td></tr>
+    <tr><td>粗体 / 黑板体 / 花体</td><td><code>\mathbf{x}</code>、<code>\mathbb{R}</code>、<code>\mathcal{L}</code></td><td>分别表示向量、数集、损失等约定</td></tr>
+    <tr><td>帽、横线、波浪</td><td><code>\hat{y}</code>、<code>\bar{x}</code>、<code>\tilde{x}</code></td><td>估计值、均值或变体，必须在正文定义</td></tr>
+    <tr><td>可控空格</td><td><code>\, \; \quad \qquad</code></td><td>从小到大；不要用普通空格堆版面</td></tr>
+    <tr><td>单位</td><td><code>t = 20\,\mathrm{ms}</code></td><td>数值与直立单位之间保留小空格</td></tr>
+    <tr><td>上/下括注</td><td><code>\underbrace{a+b}_{\text{residual}}</code></td><td>解释公式组成，不宜嵌套过深</td></tr>
+  </tbody></table></div>
+
+  <h4>机器学习笔记的完整公式示例</h4>
+  <pre><code>设批量输入 $X\in\mathbb{R}^{N\times d}$，权重
+$W_Q,W_K,W_V\in\mathbb{R}^{d\times d_k}$。
+
+$$
+Q=XW_Q,\qquad K=XW_K,\qquad V=XW_V
+$$
+
+$$
+\operatorname{Attention}(Q,K,V)
+= \operatorname{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V
+$$
+
+其中 $QK^\top\in\mathbb{R}^{N\times N}$，每一行表示一个
+query 对所有 key 的相似度。除以 $\sqrt{d_k}$ 是为了控制点积尺度。</code></pre>
+  <p>完整记录顺序是：先在正文定义符号和形状，再给公式，再用普通语言解释每一项的作用、成立条件和边界，最后用可运行代码或数值例子验证。只保存一个无法口述的漂亮公式，不算掌握。</p>
+
+  <h4>常见错误与诊断顺序</h4>
+  <div class="table-scroll"><table class="spec"><thead><tr><th>症状</th><th>原因</th><th>修复</th></tr></thead><tbody>
+    <tr><td>后续文字全部变成公式</td><td><code>$</code> 或 <code>$$</code> 没有闭合</td><td>从当前段向前找最近定界符</td></tr>
+    <tr><td>只显示命令名或红色错误</td><td>命令拼错、MathJax 不支持或缺少参数</td><td>缩小到单一命令，查受支持命令，不安装本地 LaTeX 宏包</td></tr>
+    <tr><td>上下标只有一个字符</td><td>漏写花括号</td><td><code>x_10</code> 改为 <code>x_{10}</code></td></tr>
+    <tr><td>矩阵列数不一致</td><td>每行 <code>&amp;</code> 数量不同</td><td>逐行数列分隔符</td></tr>
+    <tr><td>多行公式不换行</td><td>只写了一个反斜杠</td><td>在环境内使用 <code>\\</code></td></tr>
+    <tr><td>普通文字变成变量连乘</td><td>公式内直接写 English</td><td>改为 <code>\text{English}</code> 或 <code>\operatorname{name}</code></td></tr>
+    <tr><td>复制自论文后无法渲染</td><td>依赖未受支持宏包或自定义宏</td><td>改写为基础 MathJax 命令并记录原始来源</td></tr>
+    <tr><td>Android 横向溢出</td><td>单行公式、矩阵或文本过长</td><td>拆成 <code>aligned</code> 多行并减少装饰</td></tr>
+  </tbody></table></div>
+  <div class="callout warning"><strong>MathJax 不是完整 LaTeX</strong>不要把 <code>\documentclass</code>、<code>\usepackage</code>、<code>\begin{document}</code> 或本机宏包放进 Obsidian 公式。若一个命令只在特定论文模板中存在，把它改写为本章基础语法，而不是让知识笔记依赖不可同步的本机环境。</div>
+
+  <h4>LaTeX/MathJax 实操</h4>
+  <ol class="steps"><li>写出行内式 <code>$x_i^{(t)}$</code>，确认上标和下标范围正确。</li><li>用 <code>\frac</code>、<code>\sum</code> 与 <code>\sqrt</code> 写出均方根；在正文解释每个符号。</li><li>用 <code>bmatrix</code> 写一个 <code>2\times2</code> 矩阵，再故意删掉一个 <code>&amp;</code> 观察错误并撤销。</li><li>用 <code>cases</code> 写 ReLU，用 <code>aligned</code> 写两步推导；检查 Windows 和 Android 均不横向溢出。</li><li>把同一公式对应到一段可运行代码或手算数值，验证维度和结果。</li></ol>
+
+  <h3>3.15 Mermaid 图表</h3>
+  <p>Mermaid 是“文本生成图”的语言：代码块第一行声明图类型，后续行定义节点、参与者、状态或实体及其关系。它适合表达结构、关系、状态和时序；不适合像素级排版、手绘草图或把整篇正文塞进节点。</p>
+
+  <h4>通用结构、注释与版本边界</h4>
+  <pre><code>```mermaid
+flowchart LR
+    A[捕获] --&gt; B[理解]
+    B --&gt; C[自测]
+    C --&gt; D[复习]
+```
+
+```mermaid
+sequenceDiagram
+    participant PC
+    participant Server
+    PC-&gt;&gt;Server: Pull
+    Server--&gt;&gt;PC: encrypted changes
+```</code></pre>
+  <ul><li>把源码放进语言名为 <code>mermaid</code> 的代码块。围栏之外仍是普通 Markdown。</li><li>每张图以 <code>flowchart</code>、<code>sequenceDiagram</code>、<code>classDiagram</code> 等类型声明开始；拼错关键字通常让整图失败，拼错参数有时会被静默忽略。</li><li>独占一行的 <code>%% 注释</code> 不渲染。不要在注释里写类似配置指令的 <code>%%{ }%%</code> 组合。</li><li>节点文字包含括号、冒号、方括号、特殊符号或保留词时用引号包裹，例如 <code>A["FSRS（复习）"]</code>。小写单词 <code>end</code> 在某些图型中会破坏解析，应改写或加引号。</li><li>Obsidian 内置的 Mermaid 版本随 Obsidian 发布变化，不等于 Mermaid 官网当天的最新版本。本手册重点使用长期稳定语法；官网标为新功能、beta 或实验性的图型必须先在 Windows 与 Android 测试。</li></ul>
+
+  <h4>选哪一种图</h4>
+  <div class="table-scroll"><table class="spec"><thead><tr><th>要表达的关系</th><th>图类型声明</th><th>典型场景</th></tr></thead><tbody>
+    <tr><td>步骤、分支、依赖</td><td><code>flowchart</code></td><td>学习流程、数据管线、故障处理</td></tr>
+    <tr><td>参与者随时间交换消息</td><td><code>sequenceDiagram</code></td><td>API、同步、函数调用</td></tr>
+    <tr><td>对象的静态结构</td><td><code>classDiagram</code></td><td>类、字段、方法与继承</td></tr>
+    <tr><td>状态及状态转换</td><td><code>stateDiagram-v2</code></td><td>项目、连接、任务生命周期</td></tr>
+    <tr><td>数据库实体与基数</td><td><code>erDiagram</code></td><td>表、主外键与数据模型</td></tr>
+    <tr><td>日期、持续时间与依赖</td><td><code>gantt</code></td><td>有明确时间轴的项目计划</td></tr>
+    <tr><td>层级发散</td><td><code>mindmap</code></td><td>主题拆解；权威知识关系仍用链接</td></tr>
+    <tr><td>事件顺序</td><td><code>timeline</code></td><td>版本、实验或研究历史</td></tr>
+    <tr><td>少量占比</td><td><code>pie</code></td><td>类别比例；精确比较优先表格</td></tr>
+  </tbody></table></div>
+
+  <h4>流程图：方向、节点、连线与分组</h4>
+  <div class="table-scroll"><table class="spec"><thead><tr><th>构件</th><th>源码</th><th>意义</th></tr></thead><tbody>
+    <tr><td>方向</td><td><code>TB/TD</code>、<code>BT</code>、<code>LR</code>、<code>RL</code></td><td>从上到下、下到上、左到右、右到左</td></tr>
+    <tr><td>矩形</td><td><code>A[处理]</code></td><td>动作或步骤</td></tr>
+    <tr><td>圆角</td><td><code>A(开始)</code></td><td>开始/结束或柔和状态</td></tr>
+    <tr><td>判定</td><td><code>A{是否成功？}</code></td><td>分支条件</td></tr>
+    <tr><td>数据库</td><td><code>A[(仓库)]</code></td><td>持久存储</td></tr>
+    <tr><td>实线箭头</td><td><code>A --&gt; B</code></td><td>主要方向</td></tr>
+    <tr><td>带标签箭头</td><td><code>A --&gt;|成功| B</code></td><td>条件或消息</td></tr>
+    <tr><td>无箭头 / 虚线 / 粗线</td><td><code>A --- B</code>、<code>A -.-&gt; B</code>、<code>A ==&gt; B</code></td><td>关联、弱依赖、强调</td></tr>
+  </tbody></table></div>
+  <pre><code>```mermaid
+flowchart LR
+    Start([开始学习]) --&gt; Pull[Pull / 刷新]
+    Pull --&gt; Edit[记录与自测]
+    Edit --&gt; Check{预检通过？}
+    Check --&gt;|否| Fix[修复具体问题]
+    Fix --&gt; Check
+    Check --&gt;|是| Commit[Commit]
+    Commit --&gt; Push[Push]
+
+    subgraph Local[当前设备]
+        Edit
+        Check
+        Fix
+    end
+```
+</code></pre>
+  <ul><li>节点 ID（如 <code>Check</code>）应短、稳定、只含安全字符；方括号内才是可读标签。修改显示文字时不必重写所有连线。</li><li><code>subgraph 标题 ... end</code> 把节点分组；可在组内写 <code>direction TB</code>，但当组内节点连接到外部时，子图方向可能继承父图。</li><li>一张图尽量控制在 5–12 个核心节点。更多细节拆成第二张图或回到正文，否则 Android 上只能缩得很小。</li></ul>
+
+  <h4>让流程图节点打开 Obsidian 笔记</h4>
+  <pre><code>```mermaid
+flowchart LR
+    P[Programming MOC] --&gt; C[python-object-model]
+    class P,C internal-link;
+```</code></pre>
+  <ul><li>Obsidian 通过 <code>internal-link</code> 类把节点文字解释为内部链接；节点文字必须能解析到真实文件名或 alias。</li><li>节点含特殊字符时使用引号。图内链接不会计入 Obsidian 关系图谱和反向链接；正文仍要写 <code>[[python-object-model|Python 对象模型]]</code> 才是可检索知识关系。</li><li>不要在 Mermaid 中加入执行脚本或外部点击行为；图只负责导航与表达。</li></ul>
+
+  <h4>时序图：参与者、消息、激活与分支</h4>
+  <div class="table-scroll"><table class="spec"><thead><tr><th>源码</th><th>意义</th></tr></thead><tbody>
+    <tr><td><code>participant C as Client</code></td><td>声明顺序稳定的参与者与显示名</td></tr>
+    <tr><td><code>C-&gt;&gt;S: request</code></td><td>实线带箭头消息</td></tr>
+    <tr><td><code>S--&gt;&gt;C: response</code></td><td>虚线返回消息</td></tr>
+    <tr><td><code>activate S</code> / <code>deactivate S</code></td><td>显示参与者正在处理</td></tr>
+    <tr><td><code>loop ... end</code></td><td>重复过程</td></tr>
+    <tr><td><code>alt ... else ... end</code></td><td>互斥分支</td></tr>
+    <tr><td><code>opt ... end</code></td><td>可选分支</td></tr>
+    <tr><td><code>par ... and ... end</code></td><td>并行过程</td></tr>
+    <tr><td><code>Note over C,S: text</code></td><td>跨参与者注释</td></tr>
+  </tbody></table></div>
+  <pre><code>```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Obsidian Client
+    participant S as Sync Server
+    C-&gt;&gt;+S: Pull(current head)
+    alt remote unchanged
+        S--&gt;&gt;C: no changes
+    else remote advanced
+        S--&gt;&gt;C: encrypted chunks + head
+        C-&gt;&gt;C: verify and merge
+    end
+    C-&gt;&gt;S: Push(expected head, new commit)
+    S--&gt;&gt;-C: accepted or conflict
+```</code></pre>
+  <p>时序图从上到下表示时间，不用箭头位置表达速度。消息文字写“做什么/传什么”，协议细节放正文或表格；参与者第一次出现的顺序会影响布局，因此重要图应显式声明参与者。</p>
+
+  <h4>状态图：生命周期与事件</h4>
+  <pre><code>```mermaid
+stateDiagram-v2
+    [*] --&gt; Unconfigured
+    Unconfigured --&gt; Connected: pair succeeds
+    Connected --&gt; Offline: network lost
+    Offline --&gt; Connected: reconnect
+    Connected --&gt; Revoked: device revoked
+    Revoked --&gt; [*]
+```</code></pre>
+  <ul><li><code>[*]</code> 表示开始或结束，<code>A --&gt; B: 事件</code> 表示由事件触发的转换。</li><li>状态应该是可持续的情形，如“离线”“已配对”；“点击按钮”是事件，不是状态。</li><li>复杂状态可以用 <code>state Name { ... }</code> 建立复合状态；跨多个复合状态的内部跳转很难读，优先拆图。</li></ul>
+
+  <h4>类图：字段、方法与 UML 关系</h4>
+  <pre><code>```mermaid
+classDiagram
+    class Note {
+        +string path
+        +string[] aliases
+        +save() void
+    }
+    class ReviewCard {
+        +string question
+        +string answer
+        +grade(rating) void
+    }
+    Note "1" *-- "0..*" ReviewCard : contains
+    ReviewCard ..&gt; Scheduler : uses
+```</code></pre>
+  <div class="table-scroll"><table class="spec"><thead><tr><th>关系</th><th>源码方向</th><th>含义</th></tr></thead><tbody>
+    <tr><td>继承</td><td><code>Base &lt;|-- Child</code></td><td>Child 是 Base 的一种</td></tr>
+    <tr><td>组合</td><td><code>Whole *-- Part</code></td><td>Part 的生命周期依赖 Whole</td></tr>
+    <tr><td>聚合</td><td><code>Whole o-- Part</code></td><td>拥有关系较弱，Part 可独立存在</td></tr>
+    <tr><td>关联</td><td><code>A --&gt; B</code></td><td>A 知道或导航到 B</td></tr>
+    <tr><td>依赖</td><td><code>A ..&gt; B</code></td><td>A 临时使用 B</td></tr>
+    <tr><td>实现</td><td><code>Interface &lt;|.. Impl</code></td><td>Impl 实现接口</td></tr>
+  </tbody></table></div>
+  <p>成员前的 <code>+</code>、<code>-</code>、<code>#</code>、<code>~</code> 分别表示 public、private、protected、package/internal。类图描述静态结构，不描述实际调用顺序；调用顺序改用时序图。</p>
+
+  <h4>ER 图：实体、属性与基数</h4>
+  <pre><code>```mermaid
+erDiagram
+    NOTE ||--o{ REVIEW_CARD : contains
+    NOTE {
+        string path PK
+        string alias
+        date created
+    }
+    REVIEW_CARD {
+        string card_id PK
+        string note_path FK
+        string state
+    }
+```</code></pre>
+  <div class="table-scroll"><table class="spec"><thead><tr><th>端点符号</th><th>基数</th></tr></thead><tbody>
+    <tr><td><code>||</code></td><td>恰好一个</td></tr>
+    <tr><td><code>o|</code></td><td>零或一个</td></tr>
+    <tr><td><code>|{</code></td><td>一个或多个</td></tr>
+    <tr><td><code>o{</code></td><td>零或多个</td></tr>
+  </tbody></table></div>
+  <p>关系写成“实体 A、A 端基数、连线、B 端基数、实体 B、冒号、动词”。先用自然语言读一遍，例如“一个 NOTE 包含零到多张 REVIEW_CARD”，再确认两端符号。</p>
+
+  <h4>甘特图、时间线、思维导图与饼图</h4>
+  <pre><code>```mermaid
+gantt
+    title 论文复现计划
+    dateFormat YYYY-MM-DD
+    section 阅读
+    论文精读 :a1, 2026-08-03, 3d
+    section 实验
+    最小复现 :after a1, 5d
+```
+
+```mermaid
+timeline
+    title Knowledge Notebook 版本
+    2026-08-01 : Base 3.0
+               : Windows / Android 验证
+    2026-08-02 : Markdown 百科扩充
+```
+
+```mermaid
+mindmap
+  root((对象模型))
+    身份
+    类型
+    行为
+    生命周期
+```
+
+```mermaid
+pie showData
+    title 错题原因
+    "概念混淆" : 45
+    "边界遗漏" : 35
+    "记忆错误" : 20
+```</code></pre>
+  <ul><li>甘特图适合已经有日期、持续时间与依赖的计划；没有真实日期时使用任务列表，不要制造虚假精确度。</li><li>时间线适合少量关键事件；详细版本历史仍由 Knowledge Sync 提交和正文证据承担。</li><li>思维导图适合初步拆解，不是长期知识结构的唯一真源；稳定关系写进 MOC 与 Wikilink。</li><li>饼图只适合类别少、总和有意义的占比；比较接近数值时用表格或条形图更可靠。</li></ul>
+
+  <h4>样式、主题与可维护性</h4>
+  <ul><li>默认让 Mermaid 跟随当前 Obsidian 主题。不要在每张图里硬编码大量颜色，否则 Tokyo Night、亮色模式、打印和 Android 可能出现低对比度。</li><li>节点 ID 使用英文安全标识，显示文字可用中文；每条语句一行，缩进只帮助阅读，不用极端压缩的一行图。</li><li>关系线交叉过多时，先改变方向、拆分子图或减少关系；不要用大量不可见边强行“像素级排版”。</li><li>图下面必须有一段文字结论。插件停用、导出到不支持 Mermaid 的工具或打印失败时，读者仍能理解核心信息。</li><li>最新版 Mermaid 官网包含 beta/实验图型与新形状，当前 Obsidian 可能尚未内置。手册中的稳定示例优先于官网最新炫技语法。</li></ul>
+
+  <h4>错误定位</h4>
+  <div class="table-scroll"><table class="spec"><thead><tr><th>症状</th><th>检查顺序</th></tr></thead><tbody>
+    <tr><td>整图显示语法错误</td><td>图类型声明 → 围栏闭合 → 保留词 <code>end</code> → 引号/括号 → 最近新增行</td></tr>
+    <tr><td>节点消失或文字截断</td><td>节点 ID 是否重复；特殊字符是否放入引号；标签是否过长</td></tr>
+    <tr><td>线指向错误节点</td><td>区分稳定节点 ID 与显示标签；逐条展开压缩连线</td></tr>
+    <tr><td>时序参与者顺序异常</td><td>在顶部显式声明 <code>participant</code></td></tr>
+    <tr><td>子图方向不生效</td><td>检查是否有节点连接到子图外部；必要时拆图</td></tr>
+    <tr><td>桌面能显示、Android 不能</td><td>Obsidian/内置 Mermaid 版本、实验图型、节点数量、特殊字符</td></tr>
+    <tr><td>图能点击但没有反向链接</td><td>这是 Obsidian 图内链接限制；在正文补正式 Wikilink</td></tr>
+  </tbody></table></div>
+  <p><strong>最小化诊断：</strong>先复制到临时笔记，只保留图类型声明和两个节点；确认能渲染后逐段加回。每加一段就检查一次，第一次失败的段就是最小可复现输入。</p>
+
+  <h4>Mermaid 实操</h4>
+  <ol class="steps"><li>把一次真实学习会话画成 5–8 个节点的 <code>flowchart LR</code>，包含一个判定和一条回路。</li><li>把 Knowledge Sync 的 Pull/Push 画成时序图，加入 <code>alt</code> 表示“远端未变/已变化”。</li><li>任选一个项目对象画类图，明确继承、组合和依赖中哪一种才符合真实关系。</li><li>为项目或连接状态画状态图；逐条检查节点是“状态”还是误写成“动作”。</li><li>在 Windows 和 Android 阅读视图检查字体、横向滚动和暗色对比；停用渲染后确认图下文字仍能表达结论。</li></ol>
+
+  <h3>3.16 属性（YAML / Properties）完整语法</h3>
+  <pre><code>---
+aliases:
+  - Python 对象模型
+tags:
+  - type/concept
+  - flashcards
+status: active
+created: 2026-08-02
+reviewed: 2026-08-02T09:30:00
+confidence: 3
+verified: false
+related:
+  - "[[python-data-model]]"
+source: https://docs.python.org/3/reference/datamodel.html
+---</code></pre>
+  <div class="table-scroll"><table class="spec"><thead><tr><th>Obsidian 类型</th><th>示例</th><th>规则</th></tr></thead><tbody>
+    <tr><td>Text</td><td><code>status: active</code></td><td>一行原子值；属性里不渲染 Markdown</td></tr>
+    <tr><td>List</td><td><code>aliases:</code> 后每项写 <code>- 值</code></td><td>一项一行最稳定；不要把多值塞进长字符串</td></tr>
+    <tr><td>Number</td><td><code>confidence: 3</code></td><td>不加引号才是数字</td></tr>
+    <tr><td>Checkbox</td><td><code>verified: false</code></td><td>使用小写 <code>true</code>/<code>false</code></td></tr>
+    <tr><td>Date</td><td><code>created: 2026-08-02</code></td><td>统一 ISO <code>YYYY-MM-DD</code></td></tr>
+    <tr><td>Date &amp; time</td><td><code>reviewed: 2026-08-02T09:30:00</code></td><td>跨时区事件需要带偏移量</td></tr>
+    <tr><td>Tags</td><td><code>tags:</code> 列表</td><td>不要在 YAML 值前再写 <code>#</code></td></tr>
+  </tbody></table></div>
+  <ul><li>属性区必须从文件第一个字符开始，以 <code>---</code> 开始并以 <code>---</code> 结束。属性名后是英文冒号和一个空格；同一属性名在一篇笔记中只能出现一次。</li><li>同名属性在整个 Vault 中只有一种类型。Obsidian 不支持在属性 UI 中可靠编辑嵌套对象，也不在属性值中渲染粗体、代码等 Markdown。</li><li>内部链接作为属性值时必须加引号，例如 <code>related: "[[note]]"</code>。含冒号、<code>#</code>、前导零或容易被 YAML 误判的文本也应加引号。</li><li>现代字段是 <code>aliases</code>、<code>tags</code>、<code>cssclasses</code>；不要使用已经废弃的 <code>alias</code>、<code>tag</code>、<code>cssclass</code>。</li><li>本 Vault 的正式模板定义允许字段及类型。不要随意创建同义属性；需要新增全局属性时先更新模板、查询、格式化测试与本手册。</li></ul>
+
+  <h3>3.17 标签与嵌套标签</h3>
+  <pre><code>#programming
+#programming/python
+#paper/to-read
+
+---
+tags:
+  - type/concept
+  - flashcards
+---</code></pre>
+  <ul><li>正文标签以 <code>#</code> 开头；YAML <code>tags</code> 列表不写 <code>#</code>。标签可含字母、数字、下划线、连字符、正斜杠与常见 Unicode 字符，但至少包含一个非数字字符。</li><li>标签不允许空格；多词标签使用 <code>kebab-case</code>。标签不区分大小写，因此不能用大小写表示不同类别。</li><li>正斜杠建立层级，例如 <code>#programming/python</code>。不要把每个临时主题都变成标签；本系统优先使用模板已有的稳定类型标签、MOC 与链接。</li><li>标签用于聚合“同一类”，链接用于表达“与哪一个具体概念相关”。</li></ul>
+
+  <h3>3.18 HTML：支持范围与安全边界</h3>
+  <p>HTML 是 Markdown 无法表达时的最后补充，不是本 Vault 的常规书写语言。Obsidian 会清理不安全 HTML；能显示的标签也可能在其他 Markdown 工具、移动端或导出流程中表现不同。</p>
+  <pre><code>&lt;u&gt;下划线&lt;/u&gt;
+&lt;mark&gt;原生 HTML 高亮&lt;/mark&gt;
+&lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;P&lt;/kbd&gt;
+H&lt;sub&gt;2&lt;/sub&gt;O 与 x&lt;sup&gt;2&lt;/sup&gt;
+&lt;details&gt;
+&lt;summary&gt;展开标题&lt;/summary&gt;
+完整 HTML 正文，内部不写 Markdown。
+&lt;/details&gt;
+&lt;span class="term"&gt;自定义样式文本&lt;/span&gt;
+
+&lt;!-- HTML 注释 --&gt;</code></pre>
+  <div class="table-scroll"><table class="spec"><thead><tr><th>需求</th><th>优先方案</th><th>HTML 只在何时使用</th></tr></thead><tbody>
+    <tr><td>强调 / 高亮</td><td><code>**…**</code>、<code>==…==</code></td><td>一般不需要 HTML</td></tr>
+    <tr><td>上下标</td><td>数学内容用 MathJax</td><td>化学式、语言学等非数学行内内容可用 <code>sub/sup</code></td></tr>
+    <tr><td>折叠说明</td><td>Callout <code>[!note]-</code></td><td>需要原生 <code>details/summary</code> 且跨端已验证</td></tr>
+    <tr><td>表格</td><td>Markdown 表格</td><td>复杂跨行/跨列通常应重构内容，不引入 HTML 表格</td></tr>
+    <tr><td>按键</td><td>普通行内代码</td><td>确需按键外观时用 <code>kbd</code></td></tr>
+    <tr><td>自定义样式</td><td>全局主题与既有 snippet</td><td>经测试的稳定 class；不写内联颜色</td></tr>
+  </tbody></table></div>
+  <ul><li>Obsidian 会清理 HTML，危险脚本不会按普通网页方式运行。不要尝试放 <code>&lt;script&gt;</code>、事件处理器、远程跟踪像素或未知 iframe。</li><li>Markdown 不会在 HTML 元素内部继续解析；<code>&lt;div&gt;**不会加粗**&lt;/div&gt;</code> 不能按预期工作。HTML 内容必须从头到尾使用 HTML。</li><li>块级 HTML 必须自包含，内部空行可能结束 HTML 块。先写最小闭合结构，再添加内容。</li><li>HTML 标签必须成对、正确嵌套；属性值使用引号。源码出现版面异常时，从最近的未闭合标签开始检查。</li><li>HTML 可移植性、移动端表现和 diff 可读性都弱于 Markdown。本 Vault 默认不用；只有 Markdown 明确无法表达且 Windows 与 Android 都验证过时才使用。</li><li>不要以内联样式改变 Tokyo Night 主题；需要稳定样式时统一修改已审计的 CSS snippet，并同步更新手册与移动端验证。</li></ul>
+
+  <h3>3.19 内嵌搜索结果</h3>
+  <p><code>query</code> 代码块把 Obsidian 核心搜索语句保存进笔记并动态显示当前结果。它适合“内容是否满足条件”的即时列表；需要列出 alias、日期、计算列或排序表格时使用 Dataview。</p>
+  <pre><code>```query
+tag:#flashcards path:"01 Programming"
+```
+
+```query
+"待验证" OR "TODO"
+```</code></pre>
+  <h4>搜索表达式</h4>
+  <div class="table-scroll"><table class="spec"><thead><tr><th>需求</th><th>写法</th><th>解释</th></tr></thead><tbody>
+    <tr><td>所有词都出现</td><td><code>attention mechanism</code></td><td>默认 AND，可出现在文件不同位置</td></tr>
+    <tr><td>精确短语</td><td><code>"attention mechanism"</code></td><td>顺序和相邻关系固定</td></tr>
+    <tr><td>任一条件</td><td><code>transformer OR attention</code></td><td><code>OR</code> 必须大写</td></tr>
+    <tr><td>排除</td><td><code>attention -blog</code></td><td>排除含 <code>blog</code> 的结果</td></tr>
+    <tr><td>控制优先级</td><td><code>paper (attention OR transformer)</code></td><td>括号组合子表达式</td></tr>
+    <tr><td>正则表达式</td><td><code>/\d{4}-\d{2}-\d{2}/</code></td><td>使用 JavaScript 风格正则；复杂查询可能较慢</td></tr>
+  </tbody></table></div>
+  <h4>范围与属性操作符</h4>
+  <div class="table-scroll"><table class="spec"><thead><tr><th>操作符</th><th>示例</th><th>查什么</th></tr></thead><tbody>
+    <tr><td><code>file:</code></td><td><code>file:transformer</code></td><td>任意文件名</td></tr>
+    <tr><td><code>path:</code></td><td><code>path:"02 Research/Papers"</code></td><td>完整路径</td></tr>
+    <tr><td><code>content:</code></td><td><code>content:"future work"</code></td><td>笔记正文</td></tr>
+    <tr><td><code>tag:</code></td><td><code>tag:#flashcards</code></td><td>真实标签，忽略代码块中的同形文字</td></tr>
+    <tr><td><code>line:</code></td><td><code>line:(error recovery)</code></td><td>同一行同时满足条件</td></tr>
+    <tr><td><code>block:</code></td><td><code>block:(FSRS conflict)</code></td><td>同一 Markdown 块；大库中较慢</td></tr>
+    <tr><td><code>section:</code></td><td><code>section:(limitation evidence)</code></td><td>同一标题区间</td></tr>
+    <tr><td><code>task:</code></td><td><code>task:reproduce</code></td><td>任意状态任务</td></tr>
+    <tr><td><code>task-todo:</code></td><td><code>task-todo:verify</code></td><td>未完成任务</td></tr>
+    <tr><td><code>task-done:</code></td><td><code>task-done:publish</code></td><td>已完成任务</td></tr>
+    <tr><td>属性存在</td><td><code>[aliases]</code></td><td>含该属性的笔记</td></tr>
+    <tr><td>属性等值</td><td><code>[status:active]</code></td><td>属性值匹配</td></tr>
+    <tr><td>属性为空</td><td><code>[source:null]</code></td><td>属性存在但没有值</td></tr>
+    <tr><td>数值比较</td><td><code>[confidence:&gt;2]</code></td><td>大于、小于等比较必须放在属性括号或引号内</td></tr>
+  </tbody></table></div>
+  <pre><code>```query
+path:"02 Research/Papers" [status:active] section:(limitation OR weakness)
+```
+
+```query
+tag:#flashcards task-todo:(rewrite OR verify)
+```
+
+```query
+path:"03 English" -path:"03 English/Vocabulary" "present perfect"
+```</code></pre>
+  <ul><li><code>query</code> 只保存查询条件，不保存结果。搜索插件停用或换到别的 Markdown 编辑器时，源码仍在。</li><li>搜索默认不区分大小写；技术标识需要精确大小写时使用 <code>match-case:</code>。复杂条件先在全局搜索中使用“解释搜索词”确认逻辑，再复制到代码块。</li><li>不要把动态结果误写成“固定事实”；文件增加、删除、改标签后结果会变化。</li><li>正式 Home/MOC 当前主要使用 Dataview，因为需要读取 alias、类型、日期、排序与表格列；简单全文条件、任务或缺失字段检查才使用 <code>query</code>。</li><li>查询过慢时依次缩小路径、标签和属性范围，再使用 <code>block:</code>、<code>section:</code> 或正则；不要让每次打开主页都全库执行高成本模糊正则。</li></ul>
+
+  <h3>3.20 本 Vault 的插件语法：不要误认为原生 Markdown</h3>
+  <div class="table-scroll"><table class="spec"><thead><tr><th>语法</th><th>职责</th><th>权威数据</th><th>停用插件后</th></tr></thead><tbody>
+    <tr><td><code>```dataview</code></td><td>按属性动态列出笔记</td><td>各 Markdown 的 YAML 与路径</td><td>只显示查询源码，笔记不丢失</td></tr>
+    <tr><td><code>```kn-quiz</code></td><td>判断、单选、多选、输入题的确定性判定</td><td>题块中的题干、选项与显式答案</td><td>题目 YAML 仍可读</td></tr>
+    <tr><td><code>&lt;% … %&gt;</code></td><td>Templater 插入日期、标题或模板值</td><td>展开后的 Markdown</td><td>未展开标记只显示为文本</td></tr>
+    <tr><td>题干、独占行 <code>?</code>、答案</td><td>Spaced Repetition 多行卡</td><td>正文与相邻原生 SR 注释</td><td>问答内容可读，调度界面停止</td></tr>
+    <tr><td><code>&lt;!--SR:!fsrs,…--&gt;</code></td><td>FSRS-6 当前调度状态</td><td>该相邻注释本身</td><td>注释留在 Markdown，可恢复</td></tr>
+    <tr><td><code>&lt;!-- kn-format: off/on --&gt;</code></td><td>禁止自动格式化指定区域</td><td>两个标记之间的原字节</td><td>正文不受影响</td></tr>
+  </tbody></table></div>
+  <pre><code>```dataview
+TABLE aliases[0] AS 中文, file.mtime AS 修改时间
+FROM "01 Programming/Concepts"
+SORT file.mtime DESC
+```
+
+```kn-quiz
+type: single
+question: Python 中哪个运算符比较对象身份？
+options:
+  - "=="
+  - is
+answer: is
+```
+
+什么是对象身份？
+?
+两个引用是否指向同一个对象。
+&lt;!--SR:!fsrs,...--&gt;</code></pre>
+  <div class="callout warning"><strong>不可手工制造插件状态</strong>可以按题型章节编写题干、答案和卡片正文；不要复制、拼接或“美化” <code>&lt;!--SR:!fsrs,…--&gt;</code>。Templater 标记应在创建时展开，正式笔记不应长期残留未知模板表达式。</div>
+
+  <h3>3.21 常见格式错误与修复</h3>
+  <div class="table-scroll"><table class="spec"><thead><tr><th>症状</th><th>常见原因</th><th>修复</th></tr></thead><tbody>
+    <tr><td>标题没有变大</td><td><code>#</code> 后没有空格，或位于代码块内</td><td>写成 <code>## 标题</code>，检查围栏是否闭合</td></tr>
+    <tr><td>后续正文全变成代码</td><td>代码围栏缺少结束标记</td><td>用相同反引号/波浪号闭合</td></tr>
+    <tr><td>列表突然从 1 重新开始</td><td>缩进、空行或中间段落脱离列表</td><td>保持子内容缩进，必要时重新编号</td></tr>
+    <tr><td>Callout 只有第一行有样式</td><td>后续行漏写 <code>&gt;</code></td><td>Callout 内每行保留引用前缀</td></tr>
+    <tr><td>表格多出一列</td><td>单元格中的 <code>|</code> 未转义</td><td>改成 <code>\|</code></td></tr>
+    <tr><td>YAML 整段显示为正文</td><td>不在文件开头、结束线缺失或缩进错误</td><td>恢复首尾 <code>---</code>，用源码模式检查</td></tr>
+    <tr><td>链接创建了错误新笔记</td><td>手写名称或路径拼错</td><td>撤销并使用 <code>[[</code> 自动补全</td></tr>
+    <tr><td>图片/附件只在一台设备可见</td><td>使用 Vault 外绝对路径或附件未同步</td><td>移入 <code>07 Attachments</code>，使用内部嵌入</td></tr>
+    <tr><td>数学或 Mermaid 显示源码</td><td>围栏/美元符号不配对，或语法错误</td><td>缩小到最小示例逐行恢复</td></tr>
+    <tr><td>出现大量无意义版本差异</td><td>混用列表符号、换行、表格对齐或外部格式化器</td><td>停止提交，按本章统一写法最小修复</td></tr>
+  </tbody></table></div>
+
+  <h3>3.22 本 Vault 的严格书写规范</h3>
   <h3>严格记录规则</h3>
   <ol><li>先写问题或目的，再写解释；不要堆砌没有上下文的摘抄。</li><li>区分来源事实、自己的推理和仍不确定的内容。外部事实填写 `source`。</li><li>每个代码或命令示例记录版本、环境、预期结果和实际结果。</li><li>一个概念一份权威笔记；其他位置用链接，不复制维护两份结论。</li><li>学习结束至少写一个边界或反例，并决定是否创建机器可判题。</li><li>表格只用于固定字段比较；长叙述用标题和段落。</li></ol>
-  <h3>中英文混排</h3>
+  <ul><li>结构符号统一：无序列表只用 <code>-</code>，有序列表只用 <code>1.</code>，完成任务只用 <code>[x]</code>，标题只用 ATX <code>#</code> 形式。</li><li>一个空行分段；不使用空格堆出缩进，不用多个空行制造视觉高度。</li><li>链接使用 Wikilink 与中文显示名；附件使用 Vault 内相对嵌入；不保存设备绝对路径。</li><li>代码、YAML、表格、数学、URL、路径、卡片与插件注释属于保护区，不进行标点“美化”。</li><li>自动格式化只修复确定的普通文本空格与标点；格式化后必须在 Knowledge Sync 差异视图确认没有语义变化。</li></ul>
+  <h3>3.23 中英文混排</h3>
   <p>中文与英文单词、数字之间保留一个半角空格，例如“学习 Python 3”。中文句子使用`，。；：？！`，完整英文句子使用`, . ; : ? !`。代码、URL、路径、数学、YAML、链接目标、卡片与 SR 注释保持原字节。含义不确定时，自动格式化只报告、不猜测。</p>
   <div class="callout warning"><strong>不要为了排版手改 SR 注释</strong>`&lt;!--SR:!fsrs,...--&gt;` 是插件状态。移动笔记或改题干时让 Obsidian 正常更新；冲突时按冲突章节处理。</div>
+
+  <h3>3.24 从零练习：一次覆盖主要语法</h3>
+  <ol class="steps"><li>在教学用临时 Base 中创建 <code>markdown-syntax-lab.md</code>，添加中文 alias“Markdown 语法实验”；不要在准备正式使用的干净 Base 中保留练习笔记。</li><li>写一个一级标题、两个二级标题、两个段落、一个无序列表、一个任务列表和一段粗体结论；在实时预览与源码模式之间切换。</li><li>链接一篇已有概念笔记，并分别链接它的标题和一个由自动补全生成的块；重命名目标笔记，确认链接自动更新。</li><li>把一张测试图片复制进 <code>07 Attachments</code>，以 320 像素宽度嵌入；再嵌入目标笔记的一个标题。检查 Android 无横向溢出。</li><li>建立一个三列表格，在单元格中加入带 alias 的 Wikilink并转义竖线；故意去掉反斜杠观察错误，再撤销。</li><li>加入一个可折叠 Callout、一个命名脚注、一条行内公式和一个最小 Mermaid 流程图；在阅读视图验证结果。</li><li>复制一类 <code>kn-quiz</code> 题与一张 SRS 卡，确认插件语法和原生 Markdown 的差别；不得手写 SR 注释。</li><li>运行安全预检和格式化，打开 Knowledge Sync 差异逐行检查。完成学习后删除整个练习 Vault，再从 Base ZIP 解压干净实例正式使用。</li></ol>
+  <div class="callout"><strong>练习验收</strong>源码模式下所有结构符号成对且可读；阅读视图没有裸露围栏、断裂表格或错误嵌入；停用 Dataview、KN Tools 与 Spaced Repetition 后，正文、题干、答案、链接和附件仍能理解；Windows 与 Android 均无横向溢出。</div>
+
+  <h3>3.25 官方语法来源与版本核对</h3>
+  <p>本章依据 Obsidian 官方的 <a href="https://obsidian.md/help/obsidian-flavored-markdown">Obsidian Flavored Markdown</a>、<a href="https://obsidian.md/help/syntax">基础格式语法</a>、<a href="https://obsidian.md/help/advanced-syntax">高级格式语法</a>、<a href="https://obsidian.md/help/links">内部链接</a>、<a href="https://obsidian.md/help/embeds">文件嵌入</a>、<a href="https://obsidian.md/help/callouts">Callout</a>、<a href="https://obsidian.md/help/properties">属性</a>、<a href="https://obsidian.md/help/tags">标签</a>、<a href="https://obsidian.md/help/html">HTML</a> 与 <a href="https://obsidian.md/help/Plugins/Search">搜索</a> 页面核对；公式细节以 <a href="https://docs.mathjax.org/en/latest/input/tex/index.html">MathJax TeX 输入文档</a> 为边界，图表细节以 <a href="https://mermaid.js.org/intro/syntax-reference.html">Mermaid 官方语法索引</a> 为参考。手册正文完全离线；点击这些链接才会联网。升级 Obsidian 后若官方语法、属性类型、MathJax、Mermaid 或移动端渲染变化，先在测试 Vault 验证，再更新本章、模板与自动测试。</p>
 </section>
 
 <section id="naming-yaml" class="chapter">
   <h2>4. 英文文件名、中文 alias 与 YAML</h2>
   <p>英文文件名避免跨系统编码、大小写和工具兼容问题；中文 alias 让搜索、链接和界面仍以自然中文显示。文件名应使用稳定概念，不使用“最终版2”“新建文档”等临时词。主入口允许直接输入中文：只有点击翻译或确认创建后才把标题发送到许可翻译域名，结果规范化为小写 ASCII `kebab-case`，移除跨平台非法符号、合并连字符、限制长度并避开 Windows 保留名。</p>
-  <h3>中文标题创建的完整过程</h3><ol class="steps"><li>运行“中文标题创建笔记”，先选择 Inbox、概念、论文、英语、单词、项目、书籍、技术文档、仓库阅读、技术文章、视频或博客。</li><li>在“中文标题”输入真实标题；这一字符串是 alias 的权威值，不因英文翻译而缩写。</li><li>点击“生成英文文件名”。此时才联网；失败时不创建文件，也不静默换服务。</li><li>检查“英文文件名”。例如 `Python 对象模型` 可得到 `python-object-model`；术语翻译不准确时直接修改。</li><li>点击“创建”。工具做不区分大小写的重名检查，读取对应正式模板，替换日期和标题，写入完整中文 alias，再打开新文件。</li><li>若英文文件名为空，第一次点击“创建”只生成文件名，不会跳过确认直接创建。</li></ol>
+  <h3>中文标题创建的完整过程</h3><ol class="steps"><li>运行“中文标题创建笔记”，先选择 Inbox、概念、论文、英语、单词、项目、书籍、技术文档、仓库阅读、技术文章、视频或博客。</li><li>在“中文标题”输入真实标题；这一字符串是 alias 的权威值，不因英文翻译而缩写。</li><li>直接点击“创建”即可一键完成：英文文件名为空时，工具先请求翻译、规范化结果，然后继续创建，不需要第二次点击。</li><li>需要控制术语时，先点击“生成英文文件名”，检查并修改预览。例如 `Python 对象模型` 可得到 `python-object-model`。翻译或网络失败时不创建文件，也不静默换服务。</li><li>创建前工具做不区分大小写的重名检查，读取对应正式模板，替换日期和标题，写入完整中文 alias，再打开新文件。</li><li>英文预览只是文件名；任何输入英文文件名、翻译文本或查词的弹窗都可通过“翻译当前输入框”用中文辅助，但发送前必须理解联网边界。</li></ol>
   <pre><code>---
 aliases:
   - Python 对象模型
@@ -156,8 +852,8 @@ source: https://docs.python.org/
 
 <section id="workflow" class="chapter">
   <h2>5. 记录、整理、复习、输出与归档</h2>
-  <figure class="diagram"><svg viewBox="0 0 980 240" role="img" aria-labelledby="flow-title flow-desc"><title id="flow-title">知识生命周期</title><desc id="flow-desc">知识从 Inbox 捕获，经过学习整理、自测和复习，最终进入项目或博客，并在不活跃时归档。</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="currentColor"/></marker></defs><g><rect class="box" x="20" y="70" width="135" height="70" rx="12"/><text x="87" y="110" text-anchor="middle">捕获 Inbox</text><rect class="box primary" x="185" y="70" width="135" height="70" rx="12"/><text x="252" y="100" text-anchor="middle">深入学习</text><text x="252" y="123" text-anchor="middle">来源与实验</text><rect class="box" x="350" y="70" width="135" height="70" rx="12"/><text x="417" y="110" text-anchor="middle">结构化整理</text><rect class="box good" x="515" y="70" width="135" height="70" rx="12"/><text x="582" y="100" text-anchor="middle">题目 + FSRS</text><text x="582" y="123" text-anchor="middle">长期复习</text><rect class="box primary" x="680" y="70" width="135" height="70" rx="12"/><text x="747" y="100" text-anchor="middle">项目 / 博客</text><text x="747" y="123" text-anchor="middle">公开检验</text><rect class="box" x="845" y="70" width="115" height="70" rx="12"/><text x="902" y="110" text-anchor="middle">归档</text><path class="line" d="M155 105 H180"/><path class="line" d="M320 105 H345"/><path class="line" d="M485 105 H510"/><path class="line" d="M650 105 H675"/><path class="line" d="M815 105 H840"/><path class="line" d="M747 145 C700 205 335 205 275 145"/></g></svg><figcaption>输出发现的漏洞会回到学习阶段；归档只是退出活跃视图，不是删除。</figcaption></figure>
-  <h3>一次学习会话</h3><ol class="steps"><li>明确问题：今天要能解释、实现或判断什么？</li><li>从一手来源阅读，保留 URL、版本和访问日期；区分摘录与自己的话。</li><li>运行最小实验，记录环境、输入、输出和失败边界。</li><li>用自己的话压缩成一条主结论，并链接前置与相邻概念。</li><li>创建一至数道能自动判定的题；只有确实需要时保留主观卡。</li><li>把笔记移到稳定目录，更新相应 MOC；Inbox 不作为长期存储。</li><li>关闭会话前检查 diff；到合适时机显式提交 Git。</li></ol>
+  <figure class="diagram"><svg viewBox="0 0 980 240" role="img" aria-labelledby="flow-title flow-desc"><title id="flow-title">知识生命周期</title><desc id="flow-desc">知识从 Inbox 捕获，经过学习整理、自测和复习，最终进入项目或博客，并在不活跃时归档。</desc><defs><marker id="diagram-arrow-2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="currentColor"/></marker></defs><g><rect class="box" x="20" y="70" width="135" height="70" rx="12"/><text x="87" y="110" text-anchor="middle">捕获 Inbox</text><rect class="box primary" x="185" y="70" width="135" height="70" rx="12"/><text x="252" y="100" text-anchor="middle">深入学习</text><text x="252" y="123" text-anchor="middle">来源与实验</text><rect class="box" x="350" y="70" width="135" height="70" rx="12"/><text x="417" y="110" text-anchor="middle">结构化整理</text><rect class="box good" x="515" y="70" width="135" height="70" rx="12"/><text x="582" y="100" text-anchor="middle">题目 + FSRS</text><text x="582" y="123" text-anchor="middle">长期复习</text><rect class="box primary" x="680" y="70" width="135" height="70" rx="12"/><text x="747" y="100" text-anchor="middle">项目 / 博客</text><text x="747" y="123" text-anchor="middle">公开检验</text><rect class="box" x="845" y="70" width="115" height="70" rx="12"/><text x="902" y="110" text-anchor="middle">归档</text><path class="line" style="marker-end:url(#diagram-arrow-2)" d="M155 105 H180"/><path class="line" style="marker-end:url(#diagram-arrow-2)" d="M320 105 H345"/><path class="line" style="marker-end:url(#diagram-arrow-2)" d="M485 105 H510"/><path class="line" style="marker-end:url(#diagram-arrow-2)" d="M650 105 H675"/><path class="line" style="marker-end:url(#diagram-arrow-2)" d="M815 105 H840"/><path class="line" style="marker-end:url(#diagram-arrow-2)" d="M747 145 C700 205 335 205 275 145"/></g></svg><figcaption>输出发现的漏洞会回到学习阶段；归档只是退出活跃视图，不是删除。</figcaption></figure>
+  <h3>一次学习会话</h3><ol class="steps"><li>在变更中心先 Pull，确认没有待处理冲突。</li><li>明确问题：今天要能解释、实现或判断什么？</li><li>从一手来源阅读，保留 URL、版本和访问日期；区分摘录与自己的话。</li><li>运行最小实验，记录环境、输入、输出和失败边界。</li><li>用自己的话压缩成一条主结论，并链接前置与相邻概念。</li><li>创建一至数道能自动判定的题；只有确实需要时保留主观 SRS 卡。</li><li>把笔记移到稳定目录，更新相应 MOC；Inbox 不作为长期存储。</li><li>关闭会话前检查 Knowledge Sync 差异，Commit、再次 Pull，再 Push。</li></ol>
   <h3>每周整理</h3><p>处理 Inbox、检查长期未更新项目、观察 Again 集中的主题、重写含糊卡片、修复断链、选择一个可以转化为博客的主题。不要按“复习次数”自动删除内容。</p>
 </section>
 
@@ -179,7 +875,7 @@ path:"02 Research/Papers" status:reading
   <h3>正式模板职责</h3>
   <div class="table-scroll"><table class="matrix"><thead><tr><th>模板</th><th>用途</th><th>关键验证</th></tr></thead><tbody>
     <tr><td>Inbox</td><td>快速捕获</td><td>写来源、价值和下一步</td></tr><tr><td>Concept</td><td>编程概念</td><td>定义、机制、最小例、反例、自测</td></tr><tr><td>Paper</td><td>论文研究</td><td>问题、方法、证据、限制、复现</td></tr><tr><td>English Learning</td><td>语境、语法、改写</td><td>中英文理解与真实用法</td></tr><tr><td>Word Card</td><td>单词记忆</td><td>发音、语境义、词形、双向回忆</td></tr><tr><td>Project</td><td>项目实践</td><td>完成定义、下一步、决策、验证</td></tr><tr><td>Blog Post</td><td>公开输出</td><td>读者承诺、可复现例、事实检查</td></tr><tr><td>Daily / Weekly</td><td>日记与复盘</td><td>焦点、证据、行动、维护</td></tr><tr><td>Book / Documentation / Article / Video / Repo</td><td>不同来源的结构化阅读</td><td>来源与版本、主张、验证</td></tr><tr><td>AI Session</td><td>保存经人工核验的 AI 辅助过程</td><td>把输出视为不可信草稿，不写凭据</td></tr><tr><td>Quiz</td><td>四类题的语法参考</td><td>答案显式、判定确定</td></tr></tbody></table></div>
-  <h3>创建一篇概念笔记</h3><ol class="steps"><li>按 <kbd>Ctrl/⌘</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd>。</li><li>选择“编程概念”，输入中文标题。</li><li>生成并检查 `kebab-case` 英文文件名；术语不准确时手工修正。</li><li>创建后检查路径、英文文件名、完整中文 alias、日期和标题占位是否已经替换。</li><li>完成正文和题目；不要删除模板提供的 `flashcards` 标签。</li></ol>
+  <h3>创建一篇概念笔记</h3><ol class="steps"><li>按 <kbd>Ctrl/⌘</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd>。</li><li>选择“编程概念”，输入中文标题。</li><li>直接点“创建”可一键生成 `kebab-case` 文件名并创建；需要术语控制时先“生成英文文件名”并手工修正预览。</li><li>创建后检查路径、英文文件名、完整中文 alias、日期和标题占位是否已经替换。</li><li>完成正文和题目；不要删除模板提供的 `flashcards` 标签。</li></ol>
   <div class="callout warning"><strong>模板不是示例笔记</strong>`06 Templates` 中的占位文字是操作结构。不要把学习正文直接写在模板里；否则之后所有新笔记都会携带旧内容。</div>
 </section>
 
@@ -195,7 +891,7 @@ path:"02 Research/Papers" status:reading
 <section id="quiz" class="chapter">
   <h2>9. 四类客观题与主观自评</h2>
   <p>`knowledge-notebook-tools` 渲染 `kn-quiz` 代码块并做确定性判题。答案始终保存在当前 Markdown，不进入集中 JSON。辅助插件只显示结果和 Again/Hard/Good 建议；最终必须点击 Spaced Repetition 原生按钮。</p>
-  <figure class="diagram"><svg viewBox="0 0 940 270" role="img" aria-labelledby="quiz-title quiz-desc"><title id="quiz-title">客观题判题流程</title><desc id="quiz-desc">用户作答后执行明示的精确规则，输出建议，但不自动提交 SRS。</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="currentColor"/></marker></defs><rect class="box" x="25" y="85" width="150" height="75" rx="12"/><text x="100" y="118" text-anchor="middle">用户作答</text><text x="100" y="140" text-anchor="middle">或请求提示</text><rect class="box primary" x="215" y="85" width="180" height="75" rx="12"/><text x="305" y="115" text-anchor="middle">NFKC + 空白规则</text><text x="305" y="138" text-anchor="middle">显式大小写/忽略字符</text><rect class="box" x="435" y="85" width="160" height="75" rx="12"/><text x="515" y="116" text-anchor="middle">精确比较</text><text x="515" y="139" text-anchor="middle">集合或布尔值</text><rect class="box good" x="635" y="35" width="155" height="65" rx="12"/><text x="712" y="73" text-anchor="middle">完整正确 → Good</text><rect class="box" x="635" y="113" width="155" height="65" rx="12"/><text x="712" y="151" text-anchor="middle">提示后正确 → Hard</text><rect class="box" x="635" y="191" width="155" height="65" rx="12"/><text x="712" y="229" text-anchor="middle">错误/显示答案 → Again</text><rect class="box primary" x="820" y="85" width="105" height="85" rx="12"/><text x="872" y="116" text-anchor="middle">用户点击</text><text x="872" y="138" text-anchor="middle">原生 SRS</text><text x="872" y="158" text-anchor="middle">评分</text><path class="line" d="M175 122 H210"/><path class="line" d="M395 122 H430"/><path class="line" d="M595 122 C615 122 615 67 630 67"/><path class="line" d="M595 122 H630"/><path class="line" d="M595 122 C615 122 615 223 630 223"/><path class="line" d="M790 67 C810 67 805 105 815 112"/><path class="line" d="M790 145 H815"/><path class="line" d="M790 223 C810 223 805 160 815 153"/></svg><figcaption>Easy 从不自动建议，但原生按钮不会被隐藏；是否选择 Easy 完全由用户决定。</figcaption></figure>
+  <figure class="diagram"><svg viewBox="0 0 940 270" role="img" aria-labelledby="quiz-title quiz-desc"><title id="quiz-title">客观题判题流程</title><desc id="quiz-desc">用户作答后执行明示的精确规则，输出建议，但不自动提交 SRS。</desc><defs><marker id="diagram-arrow-3" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="currentColor"/></marker></defs><rect class="box" x="25" y="85" width="150" height="75" rx="12"/><text x="100" y="118" text-anchor="middle">用户作答</text><text x="100" y="140" text-anchor="middle">或请求提示</text><rect class="box primary" x="215" y="85" width="180" height="75" rx="12"/><text x="305" y="115" text-anchor="middle">NFKC + 空白规则</text><text x="305" y="138" text-anchor="middle">显式大小写/忽略字符</text><rect class="box" x="435" y="85" width="160" height="75" rx="12"/><text x="515" y="116" text-anchor="middle">精确比较</text><text x="515" y="139" text-anchor="middle">集合或布尔值</text><rect class="box good" x="635" y="35" width="155" height="65" rx="12"/><text x="712" y="73" text-anchor="middle">完整正确 → Good</text><rect class="box" x="635" y="113" width="155" height="65" rx="12"/><text x="712" y="151" text-anchor="middle">提示后正确 → Hard</text><rect class="box" x="635" y="191" width="155" height="65" rx="12"/><text x="712" y="229" text-anchor="middle">错误/显示答案 → Again</text><rect class="box primary" x="820" y="85" width="105" height="85" rx="12"/><text x="872" y="116" text-anchor="middle">用户点击</text><text x="872" y="138" text-anchor="middle">原生 SRS</text><text x="872" y="158" text-anchor="middle">评分</text><path class="line" style="marker-end:url(#diagram-arrow-3)" d="M175 122 H210"/><path class="line" style="marker-end:url(#diagram-arrow-3)" d="M395 122 H430"/><path class="line" style="marker-end:url(#diagram-arrow-3)" d="M595 122 C615 122 615 67 630 67"/><path class="line" style="marker-end:url(#diagram-arrow-3)" d="M595 122 H630"/><path class="line" style="marker-end:url(#diagram-arrow-3)" d="M595 122 C615 122 615 223 630 223"/><path class="line" style="marker-end:url(#diagram-arrow-3)" d="M790 67 C810 67 805 105 815 112"/><path class="line" style="marker-end:url(#diagram-arrow-3)" d="M790 145 H815"/><path class="line" style="marker-end:url(#diagram-arrow-3)" d="M790 223 C810 223 805 160 815 153"/></svg><figcaption>Easy 从不自动建议，但原生按钮不会被隐藏；是否选择 Easy 完全由用户决定。</figcaption></figure>
   <h3>判断题</h3><pre><code>```kn-quiz
 type: true-false
 question: Python 中的一切值都是对象。
@@ -205,17 +901,17 @@ explanation: 核对当前学习笔记中的对象模型定义。
 ```</code></pre>
   <h3>单选题</h3><pre><code>```kn-quiz
 type: single
-question: 哪个操作只改变 Git 工作区，不会创建提交？
+question: 哪个操作只查看 Knowledge Sync 工作区差异，不会创建提交？
 options:
-  - git diff
-  - git commit
-  - git push
-answer: git diff
-explanation: git diff 默认比较工作区差异。
+  - 查看差异
+  - Commit 已暂存
+  - Push
+answer: 查看差异
+explanation: 查看差异只读取当前变化；Commit 建立本地待发布版本，Push 才推进共享版本。
 ```</code></pre>
   <h3>多选题</h3><pre><code>```kn-quiz
 type: multiple
-question: 哪些内容不能进入 Git？
+question: 哪些内容不能进入 Knowledge Sync 共享版本？
 options:
   - 私钥
   - Markdown 笔记
@@ -241,28 +937,28 @@ hint: 两个单词，首字母分别是 f 和 c。
 <section id="fsrs" class="chapter">
   <h2>10. FSRS-6 复习系统</h2>
   <p>Spaced Repetition 1.15.4 内含 FSRS-6.0。桌面与 Android 都配置为 `algorithm: FSRS`、目标保持率 0.9、`dataStore: NOTES`、多行分隔符 `?`、注释另起一行。当前正式卡片和调度状态从零开始，因此不需要从 SM-2 迁移正式数据。</p>
-  <figure class="diagram"><svg viewBox="0 0 940 270" role="img" aria-labelledby="fsrs-title fsrs-desc"><title id="fsrs-title">卡片与 FSRS 注释绑定</title><desc id="fsrs-desc">题干、分隔符、答案与紧邻的原生 SR 注释共同存在一个 Markdown 文件中。</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="currentColor"/></marker></defs><rect class="box primary" x="45" y="45" width="360" height="180" rx="12"/><text x="70" y="82">Markdown 笔记</text><text x="70" y="115">题干：什么是对象模型？</text><text x="70" y="145">?</text><text x="70" y="175">答案：对象、类型与行为的组织规则。</text><text x="70" y="205">&lt;!--SR:!fsrs,...--&gt;</text><rect class="box good" x="530" y="55" width="350" height="70" rx="12"/><text x="705" y="86" text-anchor="middle">Spaced Repetition 读取/更新注释</text><text x="705" y="108" text-anchor="middle">唯一调度状态</text><rect class="box" x="530" y="160" width="350" height="70" rx="12"/><text x="705" y="190" text-anchor="middle">Git 版本化整份 Markdown</text><text x="705" y="212" text-anchor="middle">移动与导出后仍可恢复</text><path class="line" d="M405 112 H525"/><path class="line" d="M405 190 H525"/></svg><figcaption>永久 card_id 不额外创建；原生 FSRS 注释就是唯一调度身份与状态。</figcaption></figure>
-  <h3>每天如何复习</h3><ol class="steps"><li>确认当前设备已经 Pull，且没有冲突标记。</li><li>按 <kbd>Ctrl/⌘</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>，或在 Android 工具栏点复习。</li><li>先独立作答。客观题用“检查答案”；主观题先口述或写出完整解释。</li><li>根据事实选择 Again、Hard、Good 或 Easy。辅助建议不是自动提交。</li><li>一轮结束后，若题目含糊，先完成复习再编辑知识笔记。</li><li>等待自动格式化稳定，检查 Git diff，按显式同步流程提交。</li></ol>
+  <figure class="diagram"><svg viewBox="0 0 940 270" role="img" aria-labelledby="fsrs-title fsrs-desc"><title id="fsrs-title">卡片与 FSRS 注释绑定</title><desc id="fsrs-desc">题干、分隔符、答案与紧邻的原生 SR 注释共同存在一个 Markdown 文件中。</desc><defs><marker id="diagram-arrow-4" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="currentColor"/></marker></defs><rect class="box primary" x="45" y="45" width="360" height="180" rx="12"/><text x="70" y="82">Markdown 笔记</text><text x="70" y="115">题干：什么是对象模型？</text><text x="70" y="145">?</text><text x="70" y="175">答案：对象、类型与行为的组织规则。</text><text x="70" y="205">&lt;!--SR:!fsrs,...--&gt;</text><rect class="box good" x="530" y="55" width="350" height="70" rx="12"/><text x="705" y="86" text-anchor="middle">Spaced Repetition 读取/更新注释</text><text x="705" y="108" text-anchor="middle">唯一调度状态</text><rect class="box" x="530" y="160" width="350" height="70" rx="12"/><text x="705" y="190" text-anchor="middle">Knowledge Sync 版本化整份文件</text><text x="705" y="212" text-anchor="middle">移动与导出后仍可恢复</text><path class="line" style="marker-end:url(#diagram-arrow-4)" d="M405 112 H525"/><path class="line" style="marker-end:url(#diagram-arrow-4)" d="M405 190 H525"/></svg><figcaption>不建立第二个 card_id：每道题后相邻的原生 FSRS 注释就是该卡唯一调度身份与当前状态。</figcaption></figure>
+  <h3>每天如何复习</h3><ol class="steps"><li>先在 Knowledge Sync 变更中心执行 Pull / 刷新，确认没有待处理冲突。</li><li>按 <kbd>Ctrl/⌘</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>，或在 Android 工具栏点复习。</li><li>先独立作答。客观题用“检查答案”；主观 SRS 卡先口述或写出完整解释。</li><li>根据事实选择 Again、Hard、Good 或 Easy。客观题建议只帮助判断，不会替你点击 SRS 评分。</li><li>一轮结束后，若题目含糊，先完成复习再编辑知识笔记。</li><li>等待保存与自动格式化稳定，在变更中心查看差异、Commit，再 Pull / Push。</li></ol>
   <h3>评分含义</h3><div class="table-scroll"><table class="spec"><thead><tr><th>按钮</th><th>何时使用</th><th>不要误用</th></tr></thead><tbody><tr><td>Again</td><td>不知道、错误、不完整、已经显示答案</td><td>不要因“差一点”强行选 Hard</td></tr><tr><td>Hard</td><td>独立回忆很吃力，或仅使用不泄露答案的提示后完整正确</td><td>不是“答错但心情还行”</td></tr><tr><td>Good</td><td>未用提示、完整正确且理解</td><td>不是机械眼熟</td></tr><tr><td>Easy</td><td>明显过于简单且无需频繁出现，由你判断</td><td>辅助工具永不自动建议</td></tr></tbody></table></div>
   <h3>不要手动优化 FSRS</h3><p>第一阶段保留稳定默认保持率 0.9，不填写重复难度，不修改参数权重，不无限记录历史。难度与稳定性由真实答题逐渐校正。若将来升级插件，先在外部测试 Vault 复制真实卡片样本，验证注释兼容后再升级。</p>
 </section>
 
 <section id="formatter" class="chapter">
-  <h2>11. 自动格式化、保护区与最小 Git diff</h2>
+  <h2>11. 自动格式化、保护区与最小版本差异</h2>
   <p>Knowledge Notebook Tools 使用 Lezer Markdown + GFM 语法树识别源代码范围，再叠加 Obsidian 扩展保护规则。它不把 AST 重新序列化，不重排 YAML，不重排段落，只在普通文本的可证明区域做最小字符编辑。</p>
-  <figure class="diagram"><svg viewBox="0 0 980 250" role="img" aria-labelledby="fmt-title fmt-desc"><title id="fmt-title">自动格式化流程</title><desc id="fmt-desc">编辑事件经过去抖、解析、保护范围和诊断，只有安全的最小修改才写入，并先保留恢复快照。</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="currentColor"/></marker></defs><rect class="box" x="20" y="80" width="135" height="70" rx="12"/><text x="87" y="108" text-anchor="middle">新建 / 输入停止</text><text x="87" y="132" text-anchor="middle">切换 / 外部变化</text><rect class="box" x="185" y="80" width="120" height="70" rx="12"/><text x="245" y="120" text-anchor="middle">去抖 1000 ms</text><rect class="box primary" x="335" y="80" width="150" height="70" rx="12"/><text x="410" y="109" text-anchor="middle">语法树 + 扩展</text><text x="410" y="132" text-anchor="middle">建立保护范围</text><rect class="box" x="515" y="80" width="145" height="70" rx="12"/><text x="587" y="109" text-anchor="middle">确定性规则</text><text x="587" y="132" text-anchor="middle">生成最小 edits</text><rect class="box good" x="690" y="35" width="135" height="60" rx="12"/><text x="757" y="72" text-anchor="middle">0 diff → 不写</text><rect class="box primary" x="690" y="115" width="135" height="60" rx="12"/><text x="757" y="140" text-anchor="middle">先快照</text><text x="757" y="161" text-anchor="middle">再最小写入</text><rect class="box" x="855" y="195" width="105" height="45" rx="10"/><text x="907" y="223" text-anchor="middle">预检状态</text><path class="line" d="M155 115 H180"/><path class="line" d="M305 115 H330"/><path class="line" d="M485 115 H510"/><path class="line" d="M660 115 C675 115 675 65 685 65"/><path class="line" d="M660 115 C675 115 675 145 685 145"/><path class="line" d="M825 145 C850 145 835 217 850 217"/></svg><figcaption>只读、查词、音频播放和仅 SR 注释变化不会触发正文格式化写入。</figcaption></figure>
+  <figure class="diagram"><svg viewBox="0 0 980 250" role="img" aria-labelledby="fmt-title fmt-desc"><title id="fmt-title">自动格式化流程</title><desc id="fmt-desc">编辑事件经过去抖、解析、保护范围和诊断，只有安全的最小修改才写入，并先保留恢复快照。</desc><defs><marker id="diagram-arrow-5" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="currentColor"/></marker></defs><rect class="box" x="20" y="80" width="135" height="70" rx="12"/><text x="87" y="108" text-anchor="middle">新建 / 输入停止</text><text x="87" y="132" text-anchor="middle">切换 / 外部变化</text><rect class="box" x="185" y="80" width="120" height="70" rx="12"/><text x="245" y="120" text-anchor="middle">去抖 1000 ms</text><rect class="box primary" x="335" y="80" width="150" height="70" rx="12"/><text x="410" y="109" text-anchor="middle">语法树 + 扩展</text><text x="410" y="132" text-anchor="middle">建立保护范围</text><rect class="box" x="515" y="80" width="145" height="70" rx="12"/><text x="587" y="109" text-anchor="middle">确定性规则</text><text x="587" y="132" text-anchor="middle">生成最小 edits</text><rect class="box good" x="690" y="35" width="135" height="60" rx="12"/><text x="757" y="72" text-anchor="middle">0 diff → 不写</text><rect class="box primary" x="690" y="115" width="135" height="60" rx="12"/><text x="757" y="140" text-anchor="middle">先快照</text><text x="757" y="161" text-anchor="middle">再最小写入</text><rect class="box" x="855" y="195" width="105" height="45" rx="10"/><text x="907" y="223" text-anchor="middle">预检状态</text><path class="line" style="marker-end:url(#diagram-arrow-5)" d="M155 115 H180"/><path class="line" style="marker-end:url(#diagram-arrow-5)" d="M305 115 H330"/><path class="line" style="marker-end:url(#diagram-arrow-5)" d="M485 115 H510"/><path class="line" style="marker-end:url(#diagram-arrow-5)" d="M660 115 C675 115 675 65 685 65"/><path class="line" style="marker-end:url(#diagram-arrow-5)" d="M660 115 C675 115 675 145 685 145"/><path class="line" style="marker-end:url(#diagram-arrow-5)" d="M825 145 C850 145 835 217 850 217"/></svg><figcaption>只读、查词、音频播放和仅 SR 注释变化不会触发正文格式化写入。</figcaption></figure>
   <h3>自动触发</h3><ul><li>新建 Markdown、编辑停止 1000 ms、切换笔记、外部文件变化稳定后。</li><li>模板插入后的编辑变化由同一去抖流程处理。</li><li>活动编辑器用逆序最小范围替换，后台文件使用 Vault 的原子 `process` 回调。</li></ul>
   <h3>保护区</h3><p>YAML、行内/围栏代码、未知代码块、数学、URL、路径、命令、HTML 与注释、原生 SR 注释、block ID、整张卡片、表格、blockquote/callout、wiki 链接与嵌入、Dataview、Templater、Mermaid 和 `kn-quiz` 块保持原字节。可在极端区域使用 `&lt;!-- kn-format: off --&gt;` 与 `&lt;!-- kn-format: on --&gt;` 明确关闭。</p>
   <figure class="diagram"><svg viewBox="0 0 900 300" role="img" aria-labelledby="diff-title diff-desc"><title id="diff-title">保护区与最小 diff</title><desc id="diff-desc">普通文本中的一个空格被插入，代码和 SR 注释完全不变。</desc><rect class="box" x="30" y="35" width="395" height="225" rx="12"/><text x="55" y="70">修改前</text><text x="55" y="105">学习Python 3。</text><text x="55" y="140">`变量中文A`  ← 保护</text><text x="55" y="175">https://example.com/a中文  ← 保护</text><text x="55" y="210">&lt;!--SR:!fsrs,...--&gt;  ← 保护</text><rect class="box good" x="475" y="35" width="395" height="225" rx="12"/><text x="500" y="70">修改后</text><text x="500" y="105">学习 Python 3。</text><text x="500" y="140">`变量中文A`  ← 字节相同</text><text x="500" y="175">https://example.com/a中文  ← 字节相同</text><text x="500" y="210">&lt;!--SR:!fsrs,...--&gt;  ← 字节相同</text></svg><figcaption>只有“学习”和“Python”之间插入一个字符；重复运行第二次为零变化。</figcaption></figure>
-  <h3>恢复</h3><p>每次自动写入前，插件把精确 preimage 保存到设备配置目录，单文件最多 20 份、总量最多 50 MiB；该目录被 Git 忽略。运行“恢复当前笔记的最近格式化快照”会先保存当前版本再恢复。它是短期撤销，不替代 Git 和完整备份。</p>
+  <h3>恢复</h3><p>每次自动写入前，插件把精确 preimage 保存到当前设备配置目录，单文件最多 20 份、总量最多 50 MiB；该目录被 Knowledge Sync 硬性排除。运行“恢复当前笔记的最近格式化快照”会先保存当前版本再恢复。它是短期撤销，不替代正式提交、服务端历史和完整备份。</p>
 </section>
 
 <section id="language" class="chapter">
   <h2>12. 查词、翻译、发音、缓存与单词笔记</h2>
-  <p>查词采用有道两级来源：先访问 `dict.youdao.com` 的词典数据接口，结构无效或请求失败时再解析 `www.youdao.com/result`。词典数据、翻译与保存音频使用 Obsidian `requestUrl`，不直接调用浏览器 `fetch`，因此桌面与 Android 走相同数据路径并避开 CORS。试听发音使用通过域名白名单校验的 `dict.youdao.com` 媒体地址，并在点击事件中立即调用播放器，避免等待下载后丢失系统授予的播放手势。翻译使用 `api.mymemory.translated.net`。本系统不包含、下载或维护本地词典。</p>
-  <figure class="diagram"><svg viewBox="0 0 980 270" role="img" aria-labelledby="lang-title lang-desc"><title id="lang-title">有道查词、临时试听和保存流程</title><desc id="lang-desc">查词先读设备响应缓存，未命中才请求有道；试听音频只在当前媒体会话中，保存单词时才写入 Markdown 与音频文件。</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="currentColor"/></marker></defs><rect class="box primary" x="20" y="100" width="120" height="65" rx="12"/><text x="80" y="138" text-anchor="middle">点击查词</text><rect class="box" x="175" y="100" width="145" height="65" rx="12"/><text x="247" y="128" text-anchor="middle">设备响应缓存</text><text x="247" y="150" text-anchor="middle">仅当前设备</text><rect class="box primary" x="355" y="100" width="145" height="65" rx="12"/><text x="427" y="128" text-anchor="middle">缓存未命中</text><text x="427" y="150" text-anchor="middle">请求有道</text><rect class="box good" x="535" y="100" width="145" height="65" rx="12"/><text x="607" y="128" text-anchor="middle">完整词条</text><text x="607" y="150" text-anchor="middle">释义 / 例句 / 搭配</text><rect class="box" x="715" y="35" width="145" height="65" rx="12"/><text x="787" y="63" text-anchor="middle">试听发音</text><text x="787" y="85" text-anchor="middle">临时媒体会话</text><rect class="box primary" x="715" y="170" width="145" height="65" rx="12"/><text x="787" y="198" text-anchor="middle">点击保存</text><text x="787" y="220" text-anchor="middle">才写文件</text><rect class="box good" x="890" y="170" width="75" height="65" rx="12"/><text x="927" y="198" text-anchor="middle">笔记</text><text x="927" y="220" text-anchor="middle">+ 音频</text><path class="line" d="M140 132 H170"/><path class="line" d="M320 132 H350"/><path class="line" d="M500 132 H530"/><path class="line" d="M680 125 C700 125 695 67 710 67"/><path class="line" d="M680 140 C700 140 695 202 710 202"/><path class="line" d="M860 202 H885"/></svg><figcaption>查词文字响应会进入被 Git 忽略的设备缓存；试听只维持当前播放器对象，播放结束、重新查询或关闭窗口即停止并释放，未点击“保存”就不会生成音频文件或 Markdown。</figcaption></figure>
+  <p>查词采用有道两级来源：先访问 `dict.youdao.com` 的词典数据接口，结构无效或请求失败时再解析 `www.youdao.com/result`。词典数据、翻译与音频都使用 Obsidian `requestUrl`，不直接调用浏览器 `fetch`，因此桌面与 Android 走相同数据路径并避开 CORS。查询完成后，插件把许可域名上的发音预加载到内存 Blob URL；按钮就绪后才允许点击，播放、换词或关闭弹窗时释放。只有点击“保存”才把音频写入 Vault。翻译使用 `api.mymemory.translated.net`。本系统不包含、下载或维护本地词典。</p>
+  <figure class="diagram"><svg viewBox="0 0 980 270" role="img" aria-labelledby="lang-title lang-desc"><title id="lang-title">有道查词、临时试听和保存流程</title><desc id="lang-desc">查词先读设备响应缓存，未命中才请求有道；试听音频只在内存 Blob 和当前播放器中，保存单词时才写入 Markdown 与音频文件。</desc><defs><marker id="diagram-arrow-6" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="currentColor"/></marker></defs><rect class="box primary" x="20" y="100" width="120" height="65" rx="12"/><text x="80" y="138" text-anchor="middle">点击查词</text><rect class="box" x="175" y="100" width="145" height="65" rx="12"/><text x="247" y="128" text-anchor="middle">设备响应缓存</text><text x="247" y="150" text-anchor="middle">仅当前设备</text><rect class="box primary" x="355" y="100" width="145" height="65" rx="12"/><text x="427" y="128" text-anchor="middle">缓存未命中</text><text x="427" y="150" text-anchor="middle">请求有道</text><rect class="box good" x="535" y="100" width="145" height="65" rx="12"/><text x="607" y="128" text-anchor="middle">完整词条</text><text x="607" y="150" text-anchor="middle">释义 / 例句 / 搭配</text><rect class="box" x="715" y="35" width="145" height="65" rx="12"/><text x="787" y="63" text-anchor="middle">内存预加载</text><text x="787" y="85" text-anchor="middle">Blob 试听</text><rect class="box primary" x="715" y="170" width="145" height="65" rx="12"/><text x="787" y="198" text-anchor="middle">点击保存</text><text x="787" y="220" text-anchor="middle">才写文件</text><rect class="box good" x="890" y="170" width="75" height="65" rx="12"/><text x="927" y="198" text-anchor="middle">笔记</text><text x="927" y="220" text-anchor="middle">+ 音频</text><path class="line" style="marker-end:url(#diagram-arrow-6)" d="M140 132 H170"/><path class="line" style="marker-end:url(#diagram-arrow-6)" d="M320 132 H350"/><path class="line" style="marker-end:url(#diagram-arrow-6)" d="M500 132 H530"/><path class="line" style="marker-end:url(#diagram-arrow-6)" d="M680 125 C700 125 695 67 710 67"/><path class="line" style="marker-end:url(#diagram-arrow-6)" d="M680 140 C700 140 695 202 710 202"/><path class="line" style="marker-end:url(#diagram-arrow-6)" d="M860 202 H885"/></svg><figcaption>查词响应缓存被 Knowledge Sync 排除；试听只存在于内存 Blob URL 和当前播放器，播放结束、重新查询或关闭窗口即释放，未点击“保存”就不会生成音频文件或 Markdown。</figcaption></figure>
   <h3>查词</h3><ol class="steps"><li>选中一个英文词，按 <kbd>Ctrl/⌘</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd>，或运行“英文查词”。</li><li>点击“查词”；窗口显示音标、中文释义、变形、英英释义、双语例句、搭配、词源、同义词与辨析中实际可用的部分。</li><li>中文释义、双语例句和搭配使用表格；英英释义按编号、词性、来源、英文解释和中文解释分层显示。Android 窄屏自动把每行表格转成带字段名的纵向卡片。</li><li>有道例句缺少中文时，查词完成后并行请求 MyMemory 补全；英文结果立即可读，翻译成功后原位更新并标记“自动翻译”，失败只显示“暂无中文”。补全结果进入当前设备缓存，保存到单词笔记时保留翻译来源。</li><li>“英音”“美音”和例句“播放”会显示“加载中”“播放中”或明确错误；播放结束、重新查询或关闭窗口后释放，不写入 `07 Attachments`。</li><li>点击“保存”后，工具才下载可用的英音、美音和前八条例句音频，创建 `03 English/Vocabulary/&lt;word&gt;.md`，并生成中文→英文客观题、英文→中文 SRS 卡。已有同名笔记时拒绝覆盖。</li><li>保存失败时，工具回滚本次已创建的音频；已存在的文件不删除。查词失败不创建或修改笔记。</li></ol>
-  <h3>查词结果归一化</h3><p>词典响应在显示、写入设备缓存和保存单词笔记之前经过同一套确定性归一化。它删除零宽字符和异常连续空格；英文词性与句子保留标准半角标点和单词间单空格，例如 `v.`、`n.`、`V-RECIP` 不会被改写；含中文的字段使用 `，。；：？！、（）……`，删除汉字之间以及中文标点、括号两侧的误插空格；有道把 Collins 英文定义和中文解释粘在同一字段时，先按首个汉字分离再分别规范。旧设备缓存会在再次查询该词时自动迁移，无需手动清空。窗口、缓存与 Markdown 使用同一规范文本，因此保存后不会因排版差异制造无意义的 Git diff。</p>
+  <h3>查词结果归一化</h3><p>词典响应在显示、写入设备缓存和保存单词笔记之前经过同一套确定性归一化。它删除零宽字符和异常连续空格；英文词性与句子保留标准半角标点和单词间单空格，例如 `v.`、`n.`、`V-RECIP` 不会被改写；含中文的字段使用 `，。；：？！、（）……`，删除汉字之间以及中文标点、括号两侧的误插空格；有道把 Collins 英文定义和中文解释粘在同一字段时，先按首个汉字分离再分别规范。旧设备缓存会在再次查询该词时自动迁移，无需手动清空。窗口、缓存与 Markdown 使用同一规范文本，因此保存后不会制造无意义的版本差异。</p>
   <h3>翻译与任意输入框辅助</h3><p>在编辑器中选中文字，按 <kbd>Ctrl/⌘</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd>；在 QuickAdd、文件名或本系统其他普通输入框中，可以选中一部分或保留整个输入框内容，再按同一快捷键。弹窗自动判断中译英或英译中，也允许切换目标语言。只有点击“开始翻译”才发送最多 1000 字符；点击“使用结果”才替换原选区/输入框，点击“复制结果”则不改原内容。MyMemory 是公共服务；不要提交凭据、私密论文草稿或敏感项目内容。第三方自绘输入控件若不是标准 input/textarea，使用命令面板运行翻译并复制结果。</p>
   <div class="callout danger"><strong>来源与变化风险</strong>单词笔记保留有道结果页 URL，插件过滤已知污染文本，不编造例句。缺失的中文例句来自 MyMemory 机器翻译，界面和 Markdown 都明确标记，不能当作有道原译或权威译文。有道页面、未公开保证稳定的数据结构或公共翻译服务可能变化；失败时应保留英文与现有笔记，不静默切换未知词典。</div>
 </section>
@@ -270,107 +966,90 @@ hint: 两个单词，首字母分别是 f 和 c。
 <section id="search-readonly" class="chapter">
   <h2>13. 快速检索、只读与归档</h2>
   <h3>快速切换与全局搜索</h3><p>快速切换器适合知道名称时跳转；全局搜索适合只记得正文、标签或属性。中英文 alias 会进入 Obsidian 搜索。搜索结果不应成为新的手工索引；常用关系才进入 MOC。</p>
-  <h3>只读流程</h3><p>桌面可用 Read Only View 锁住重要参考笔记，Android 默认阅读模式并弱化编辑。只读不是安全边界：GitSync、文件管理器或其他程序仍可能写文件。真正防误改依赖显式同步、Git diff、插件恢复快照和外部备份。</p>
-  <h3>何时归档</h3><ul><li>项目完成、博客发布、研究主题长期停止或资料仅需历史参考时移动到 `99 Archive`。</li><li>归档前修复链接、补充最终状态和日期；不要删除 SR 注释。</li><li>仍频繁到期的卡片可留在原领域，或明确移入归档并继续复习；目录位置不改变调度真源。</li><li>删除只用于确认无价值且已有备份的内容。先在 Git diff 中审查，再提交。</li></ul>
+  <h3>只读流程</h3><p>Home、七个 MOC 与 Review Hub 不是普通学习笔记，而是导航界面。它们在桌面和 Android 都由 Read Only View 强制阅读模式，Tokyo Night CSS 同时隐藏重复文件标题与内部属性；普通笔记仍可编辑。只读是防误触，不是权限边界：真正恢复依赖 Knowledge Sync 差异、最近操作备份、正式历史和 Vault 外备份。</p>
+  <h3>何时归档</h3><ul><li>项目完成、博客发布、研究主题长期停止或资料仅需历史参考时移动到 `99 Archive`。</li><li>归档前修复链接、补充最终状态和日期；不要删除 SR 注释。</li><li>仍频繁到期的卡片可留在原领域，或明确移入归档并继续复习；目录位置不改变调度真源。</li><li>删除只用于确认无价值且已有备份的内容。先在变更中心审查差异，再建立独立提交。</li></ul>
 </section>
 
 <section id="plugins" class="chapter">
   <h2>14. 插件职责、平台差异与生命周期</h2>
   <div class="table-scroll"><table class="matrix"><thead><tr><th>插件</th><th>版本</th><th>PC</th><th>Android</th><th>唯一职责</th></tr></thead><tbody>
-    <tr><td>Spaced Repetition</td><td>1.15.4</td><td>是</td><td>是</td><td>FSRS-6 原生调度与 SR 注释</td></tr><tr><td>Knowledge Notebook Tools</td><td>1.3.0</td><td>是</td><td>是</td><td>中文标题建档、英文文件名规范化、题型、格式化、有道语言工具、预检和恢复快照</td></tr><tr><td>Dataview</td><td>0.5.68</td><td>是</td><td>是</td><td>从 Markdown 元数据生成只读索引</td></tr><tr><td>QuickAdd</td><td>2.12.3</td><td>是</td><td>是</td><td>备用模板入口与日志追加；在线功能关闭</td></tr><tr><td>Templater</td><td>2.20.6</td><td>是</td><td>是</td><td>手工模板的日期和文件标题变量；系统命令关闭</td></tr><tr><td>Advanced Tables</td><td>0.23.2</td><td>是</td><td>否</td><td>桌面表格编辑便利</td></tr><tr><td>Various Complements</td><td>11.4.0</td><td>是</td><td>否</td><td>桌面本地补全</td></tr><tr><td>Read Only View</td><td>1.0.7</td><td>是</td><td>否</td><td>桌面阅读保护</td></tr><tr><td>Commander</td><td>0.5.7</td><td>否</td><td>是</td><td>Android 命令入口补充</td></tr></tbody></table></div>
-  <figure class="diagram"><svg viewBox="0 0 960 260" role="img" aria-labelledby="life-title life-desc"><title id="life-title">插件生命周期</title><desc id="life-desc">插件必须先核验来源和许可、在测试 Vault 验证、部署并观察，最后在替换验证和备份后才删除旧插件。</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="currentColor"/></marker></defs><rect class="box" x="25" y="90" width="130" height="70" rx="12"/><text x="90" y="118" text-anchor="middle">官方来源</text><text x="90" y="142" text-anchor="middle">版本与许可</text><rect class="box" x="190" y="90" width="130" height="70" rx="12"/><text x="255" y="118" text-anchor="middle">安全审计</text><text x="255" y="142" text-anchor="middle">联网/AI/平台</text><rect class="box primary" x="355" y="90" width="130" height="70" rx="12"/><text x="420" y="118" text-anchor="middle">测试 Vault</text><text x="420" y="142" text-anchor="middle">启动与降级</text><rect class="box good" x="520" y="90" width="130" height="70" rx="12"/><text x="585" y="118" text-anchor="middle">正式部署</text><text x="585" y="142" text-anchor="middle">锁定版本</text><rect class="box" x="685" y="45" width="130" height="65" rx="12"/><text x="750" y="83" text-anchor="middle">升级：重复验证</text><rect class="box" x="685" y="150" width="130" height="65" rx="12"/><text x="750" y="177" text-anchor="middle">停用：检查引用</text><text x="750" y="199" text-anchor="middle">备份与降级</text><rect class="box primary" x="845" y="150" width="95" height="65" rx="12"/><text x="892" y="188" text-anchor="middle">精确删除</text><path class="line" d="M155 125 H185"/><path class="line" d="M320 125 H350"/><path class="line" d="M485 125 H515"/><path class="line" d="M650 125 C670 125 665 78 680 78"/><path class="line" d="M650 125 C670 125 665 182 680 182"/><path class="line" d="M815 182 H840"/></svg><figcaption>停用不是立即删除。先验证替代功能、唯一数据、热键/模板/配置引用和降级，再精确删除。</figcaption></figure>
+    <tr><td>Spaced Repetition</td><td>1.15.4</td><td>是</td><td>是</td><td>FSRS-6 原生调度与 SR 注释</td></tr><tr><td>Knowledge Notebook Tools</td><td>1.3.0</td><td>是</td><td>是</td><td>中文标题建档、英文文件名规范化、题型、格式化、有道语言工具、预检和恢复快照</td></tr><tr><td>Knowledge Sync</td><td>0.1.0</td><td>是</td><td>是</td><td>设备配对、后台保护、差异/暂存、Commit、Pull、Push、历史、恢复、冲突与设备撤销；客户端版本管理唯一入口</td></tr><tr><td>Dataview</td><td>0.5.68</td><td>是</td><td>是</td><td>从 Markdown 元数据生成只读索引</td></tr><tr><td>QuickAdd</td><td>2.12.3</td><td>是</td><td>是</td><td>备用模板入口与日志追加；在线功能关闭</td></tr><tr><td>Templater</td><td>2.20.6</td><td>是</td><td>是</td><td>手工模板的日期和文件标题变量；系统命令关闭</td></tr><tr><td>Advanced Tables</td><td>0.23.2</td><td>是</td><td>否</td><td>桌面表格编辑便利</td></tr><tr><td>Various Complements</td><td>11.4.0</td><td>是</td><td>否</td><td>桌面本地补全</td></tr><tr><td>Read Only View</td><td>1.0.7</td><td>是</td><td>是</td><td>强制 Home、MOC 与复习中心以阅读模式打开</td></tr><tr><td>Commander</td><td>0.5.7</td><td>否</td><td>是</td><td>Android 工具栏命令入口</td></tr></tbody></table></div>
+  <figure class="diagram"><svg viewBox="0 0 960 260" role="img" aria-labelledby="life-title life-desc"><title id="life-title">插件生命周期</title><desc id="life-desc">插件必须先核验来源和许可、在测试 Vault 验证、部署并观察，最后在替换验证和备份后才删除旧插件。</desc><defs><marker id="diagram-arrow-7" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="currentColor"/></marker></defs><rect class="box" x="25" y="90" width="130" height="70" rx="12"/><text x="90" y="118" text-anchor="middle">官方来源</text><text x="90" y="142" text-anchor="middle">版本与许可</text><rect class="box" x="190" y="90" width="130" height="70" rx="12"/><text x="255" y="118" text-anchor="middle">安全审计</text><text x="255" y="142" text-anchor="middle">联网/AI/平台</text><rect class="box primary" x="355" y="90" width="130" height="70" rx="12"/><text x="420" y="118" text-anchor="middle">测试 Vault</text><text x="420" y="142" text-anchor="middle">启动与降级</text><rect class="box good" x="520" y="90" width="130" height="70" rx="12"/><text x="585" y="118" text-anchor="middle">正式部署</text><text x="585" y="142" text-anchor="middle">锁定版本</text><rect class="box" x="685" y="45" width="130" height="65" rx="12"/><text x="750" y="83" text-anchor="middle">升级：重复验证</text><rect class="box" x="685" y="150" width="130" height="65" rx="12"/><text x="750" y="177" text-anchor="middle">停用：检查引用</text><text x="750" y="199" text-anchor="middle">备份与降级</text><rect class="box primary" x="845" y="150" width="95" height="65" rx="12"/><text x="892" y="188" text-anchor="middle">精确删除</text><path class="line" style="marker-end:url(#diagram-arrow-7)" d="M155 125 H185"/><path class="line" style="marker-end:url(#diagram-arrow-7)" d="M320 125 H350"/><path class="line" style="marker-end:url(#diagram-arrow-7)" d="M485 125 H515"/><path class="line" style="marker-end:url(#diagram-arrow-7)" d="M650 125 C670 125 665 78 680 78"/><path class="line" style="marker-end:url(#diagram-arrow-7)" d="M650 125 C670 125 665 182 680 182"/><path class="line" style="marker-end:url(#diagram-arrow-7)" d="M815 182 H840"/></svg><figcaption>停用不是立即删除。先验证替代功能、唯一数据、热键/模板/配置引用和降级，再精确删除。</figcaption></figure>
   <h3>固定外观、编辑区宽度与状态栏</h3><p>桌面与 Android 都保留原 Vault 的 `tokyonight-moon-nvim.css`，使用 Obsidian 暗色基底、`#82aaff` 强调色，并在各自的 `appearance.json` 中启用同名 CSS snippet。它同时负责 Tokyo Night Moon 调色板、中英文排版、编辑器语法标记、导航和移动端触控布局。桌面正文字段默认占当前窗格约 94%，最大宽度 90rem，避免 Obsidian 默认可读行宽在编辑器左右留下大块空白；分屏时按各自窗格重新计算。底部状态栏恢复为原来的全窗口 lualine 风格，高度 26px、Tokyo Night 边框和配色，并为正文预留等高空间，避免遮挡最后一行。</p><p>颜色异常时，检查“设置 → 外观”：基础配色应为暗色、强调色应为 `#82aaff`，CSS 代码片段中只启用 `tokyonight-moon-nvim`。编辑区仍过窄时，先确认该 snippet 已加载并重启 Obsidian；不要通过关闭“可读行宽”绕过主题，因为本 CSS 正是借助该模式提供可控的宽列。状态栏异常时检查 snippet、窗口底部是否被其他 CSS 覆盖，并在安全模式副本中只启用该 snippet 比较。Style Settings 插件已经移除，所以 CSS 内的可选设置声明不会显示滑杆，但默认颜色、94% 宽列和状态栏不依赖该插件。</p>
-  <h3>已清理内容</h3><p>Android Obsidian Git、Linter、Periodic Notes、Excalidraw、Vimrc Support、Status Words、Style Settings、Calendar、Homepage，以及旧 `format.js`、`translate.js`、`word.js`、翻译触发模板、测试音频和 `.trash` 已在外部备份后删除。原有 Tokyo Night Moon CSS 已明确保留并在两个配置中启用；其余被清理内容不再出现在启用列表、热键、移动工具栏或正常工作流中。</p>
-  <h3>插件停用降级</h3><ul><li>停用 Knowledge Notebook Tools：Markdown、题目源码、SRS 卡和 SR 注释仍在；自动判题/格式化/语言 UI 暂停。</li><li>停用 SRS：卡片与注释仍是普通文本，但不再调度。不要删除注释。</li><li>停用 QuickAdd/Templater：可手工复制模板并替换占位符。</li><li>停用 Dataview：MOC 查询不渲染，文件与链接仍可检索。</li></ul>
+  <h3>已清理内容</h3><p>Obsidian Git、Android GitSync 依赖、Linter、Periodic Notes、Excalidraw、Vimrc Support、Status Words、Style Settings、Calendar、Homepage，以及旧 `format.js`、`translate.js`、`word.js`、翻译触发模板、测试音频和 `.trash` 已从正式 Base 工作流移除。原有 Tokyo Night Moon CSS 明确保留并在两个配置中启用；客户端同步不再存在并行的 Git/SSH 路径。</p>
+  <h3>插件停用降级</h3><ul><li>停用 Knowledge Notebook Tools：Markdown、题目源码、SRS 卡和 SR 注释仍在；自动判题、格式化与语言 UI 暂停。</li><li>停用 SRS：卡片与注释仍是普通文本，但不再调度。不要删除注释。</li><li>停用 Knowledge Sync：本地 Vault 仍完整可读写，但后台保护、差异、历史和跨设备同步暂停；不要删除其 `data.json`，否则本机身份与未发布状态会丢失。</li><li>停用 QuickAdd/Templater：可手工复制模板并替换占位符。</li><li>停用 Dataview：MOC 查询不渲染，文件与链接仍可检索。</li></ul>
 </section>
 
-<section id="desktop-git" class="chapter">
-  <h2>15. Windows、Linux、macOS 的 SSH Git</h2>
-  <p>PC 端使用系统原生 Git，通过你自己的服务器 SSH 22 端口连接。Vault 不保存私钥、密码或口令。当前 Base 不含 `.git`；课程中初始化后才建立自己的历史。远端地址中的真实用户、主机和路径只输入终端，不抄入公开手册。</p>
-  <figure class="diagram"><svg viewBox="0 0 960 300" role="img" aria-labelledby="sync-title sync-desc"><title id="sync-title">桌面 SSH 与 Android GitSync 架构</title><desc id="sync-desc">三种桌面系统通过各自原生 Git 和独立密钥连接同一远端主分支，Android 用独立 GitSync 应用与独立设备密钥连接。</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="currentColor"/></marker></defs><rect class="box" x="25" y="35" width="170" height="60" rx="12"/><text x="110" y="72" text-anchor="middle">Windows · native Git</text><rect class="box" x="25" y="120" width="170" height="60" rx="12"/><text x="110" y="157" text-anchor="middle">Linux · native Git</text><rect class="box" x="25" y="205" width="170" height="60" rx="12"/><text x="110" y="242" text-anchor="middle">macOS · native Git</text><rect class="box primary" x="265" y="35" width="170" height="230" rx="12"/><text x="350" y="84" text-anchor="middle">每台设备独立 SSH key</text><text x="350" y="118" text-anchor="middle">端口 22</text><text x="350" y="152" text-anchor="middle">同一仓库 / main</text><text x="350" y="186" text-anchor="middle">显式 Pull</text><text x="350" y="220" text-anchor="middle">显式 Commit / Push</text><rect class="box good" x="515" y="80" width="190" height="140" rx="12"/><text x="610" y="125" text-anchor="middle">私有 Git 服务器</text><text x="610" y="155" text-anchor="middle">SSH 22</text><text x="610" y="185" text-anchor="middle">main</text><rect class="box" x="775" y="70" width="155" height="70" rx="12"/><text x="852" y="100" text-anchor="middle">Android GitSync</text><text x="852" y="123" text-anchor="middle">独立设备密钥</text><rect class="box" x="775" y="175" width="155" height="70" rx="12"/><text x="852" y="203" text-anchor="middle">Android Obsidian</text><text x="852" y="227" text-anchor="middle">只读/复习优先</text><path class="line" d="M195 65 H260"/><path class="line" d="M195 150 H260"/><path class="line" d="M195 235 H260"/><path class="line" d="M435 150 H510"/><path class="line" d="M705 125 H770"/><path class="line" d="M852 145 V170"/></svg><figcaption>GitSync 应用与私钥都不进入 Vault、Git 仓库或 Base ZIP；桌面私钥也绝不复制到 Android。</figcaption></figure>
-  <h3>首次初始化</h3><pre><code># 在 Base 解压后的 Vault 根目录执行
-git init -b main
-git config user.name "你的显示名"
-git config user.email "你的提交邮箱"
-git add .
-git diff --cached
-git commit -m "chore: initialize knowledge notebook"
-
-# 在本机输入真实 SSH 地址；下面只是语法占位
-git remote add origin ssh://USER@HOST:22/REPOSITORY.git
-git push -u origin main</code></pre>
-  <p>生成 SSH 密钥时在设备本机使用系统 `ssh-keygen`；只把 `.pub` 公钥授予目标仓库所需权限。私钥留在设备密钥目录，使用 passphrase 和系统 agent。先用 `ssh -p 22` 验证主机指纹；指纹必须从独立可信渠道获得。</p>
-  <h3>每天显式同步</h3><ol class="steps"><li>`git status`：若有 `unmerged paths` 或冲突标记，先处理。</li><li>`git pull --ff-only`：能快进才拉取；需要合并时停下人工检查。</li><li>打开 Obsidian，等待文件和格式化队列稳定。</li><li>`git diff --check` 和 `git diff`：确认只有预期内容，没有凭据和大文件。</li><li>`git add` 精确选择文件，`git diff --cached` 二次核对。</li><li>写明确提交消息，例如 `notes: explain python object model`。</li><li>`git push`。若远端更新，回到 Pull 与冲突流程，不强推覆盖。</li></ol>
-  <h3>提交消息</h3><p>便捷工具可根据已暂存 diff 建议消息，但不允许 AI、不能把内容发送外部服务，最终由你确认。建议前缀：`notes:`、`review:`、`templates:`、`config:`、`plugin:`、`manual:`、`chore:`。一个提交只表达一个可回滚意图。</p>
+<section id="knowledge-sync-architecture" class="chapter">
+  <h2>15. Knowledge Sync：只安装 Obsidian 的跨设备版本系统</h2>
+  <div class="callout good"><strong>客户端零工具约束</strong>Windows、Linux、macOS 与 Android 的用户设备只需要 Obsidian 和解压后的 Vault。不要安装系统 Git、SSH 客户端、Rust CLI、GitSync、Obsidian Git 或后台伴随程序；也不要创建 `.git`、remote 或密钥文件。连接、身份、差异、暂存、提交、拉取、推送、历史、恢复与冲突全部在 Knowledge Sync 插件中完成。</div>
+  <figure class="diagram"><svg viewBox="0 0 960 300" role="img" aria-labelledby="sync-title sync-desc"><title id="sync-title">Knowledge Sync 客户端与服务端架构</title><desc id="sync-desc">四个平台都只运行同一个 Obsidian 插件，通过带服务器身份固定的 Noise 加密应用协议连接单一 Rust 服务；服务端内部保存标准 Git 历史和保护快照。</desc><defs><marker id="diagram-arrow-8" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="currentColor"/></marker></defs><rect class="box" x="25" y="35" width="185" height="55" rx="12"/><text x="117" y="68" text-anchor="middle">Windows · Obsidian</text><rect class="box" x="25" y="105" width="185" height="55" rx="12"/><text x="117" y="138" text-anchor="middle">Linux · Obsidian</text><rect class="box" x="25" y="175" width="185" height="55" rx="12"/><text x="117" y="208" text-anchor="middle">macOS · Obsidian</text><rect class="box" x="25" y="245" width="185" height="45" rx="12"/><text x="117" y="273" text-anchor="middle">Android · Obsidian</text><rect class="box primary" x="275" y="60" width="225" height="180" rx="12"/><text x="387" y="96" text-anchor="middle">Knowledge Sync 插件</text><text x="387" y="126" text-anchor="middle">每台设备独立身份</text><text x="387" y="156" text-anchor="middle">Noise IK 加密</text><text x="387" y="186" text-anchor="middle">requestUrl 二进制 HTTP</text><text x="387" y="216" text-anchor="middle">DDNS 域名可变 IP</text><rect class="box good" x="575" y="60" width="225" height="180" rx="12"/><text x="687" y="96" text-anchor="middle">Knowledge Sync Server</text><text x="687" y="126" text-anchor="middle">设备授权与撤销</text><text x="687" y="156" text-anchor="middle">分块去重 / 保护快照</text><text x="687" y="186" text-anchor="middle">标准 bare Git 仓库</text><text x="687" y="216" text-anchor="middle">条件更新共享分支</text><path class="line" style="marker-end:url(#diagram-arrow-8)" d="M210 62 C245 62 240 100 270 105"/><path class="line" style="marker-end:url(#diagram-arrow-8)" d="M210 132 H270"/><path class="line" style="marker-end:url(#diagram-arrow-8)" d="M210 202 C245 202 240 185 270 180"/><path class="line" style="marker-end:url(#diagram-arrow-8)" d="M210 267 C245 267 240 220 270 215"/><path class="line" style="marker-end:url(#diagram-arrow-8)" d="M500 150 H570"/></svg><figcaption>DDNS 只负责找到当前 IP；服务器固定公钥负责确认“连接的仍是同一台服务器”。服务端管理员可以读取仓库内容，因此仍需磁盘加密、独立服务账户和备份。</figcaption></figure>
+  <h3>第一台设备：从 Base 到连接</h3><ol class="steps"><li>安装 Obsidian，解压最终 Base ZIP 到准备使用的目录；不要在压缩包内直接打开，也不要覆盖旧 Vault。</li><li>在 Obsidian 选择“打开文件夹作为库”。桌面使用 `.obsidian`；Android 首次打开后在“关于 → 覆盖配置文件夹”设为 `.obsidian-mobile` 并重启。</li><li>打开侧栏的 Knowledge Sync 图标或命令“连接此设备”。未配置状态只显示一个“一次性设备配对信息”输入框。</li><li>从服务器管理员取得 `KSYNC-INVITE-1:…`，粘贴后点“配对并下载”。邀请含服务器地址、端口、固定公钥、仓库、设备名和一次性令牌；15 分钟过期且只能使用一次。</li><li>插件在 Obsidian 内生成该设备自己的密钥，验证服务器身份，完成加密登记并下载远端版本。若远端为空，本地 Base 文件保留为待提交变化；若远端已有版本，远端内容下载，本机独有文件保留。</li><li>进入“设置 → Knowledge Sync”，填写提交作者和邮箱，点“连接测试”。看到设备名、仓库短 ID 与服务器公钥摘要后，才开始正式使用。</li></ol>
+  <h3>新增电脑或手机</h3><ol class="steps"><li>在任一已连接设备进入“设置 → Knowledge Sync → 设备配对”。</li><li>输入清晰设备名，例如 `linux-laptop` 或 `android-review`，点“生成”并复制一次性信息。</li><li>在新设备安装 Obsidian、解压同一 Base、打开 Vault；Android 先切换移动配置。</li><li>在新设备的 Knowledge Sync 粘贴邀请并“配对并下载”。不要复制旧设备的 `data.json`，也不要复制任何私钥。</li><li>回到已连接设备刷新“已连接设备”，确认新设备名称、加入时间和“读取 / 保护 / 版本管理”权限。</li></ol>
+  <h3>设备身份在哪里</h3><p>设备私钥、服务器地址、已暂存内容、未发布提交与同步索引保存在当前设备 Knowledge Sync 的插件数据中。Knowledge Sync 对自己的插件目录、`.knowledge-sync-index`、`.knowledge-sync-recovery`、工作区状态、KN 查词缓存/格式化快照、`.git`、`.trash`、密钥扩展名和开发目录执行硬性排除；这些内容不上传、不进入 Base、不随其他设备同步。删除该 `data.json` 会失去本机身份和未发布状态，因此只能在确认撤销/重配后处理。</p>
+  <h3>网络与安全边界</h3><ul><li>必选传输是 Obsidian `requestUrl` 承载的二进制 HTTP；不调用浏览器 `fetch`，不调用系统命令，不暴露 SSH/HTTP Git remote。</li><li>应用层使用 `Noise_IK_25519_ChaChaPoly_BLAKE2s`，会话计数器防止篡改、乱序与重放。公网域名 IP 改变不要求换密钥。</li><li>邀请只保存哈希；已使用或过期邀请不能因重启复活。每台设备有独立身份，可单独撤销。</li><li>普通 HTTP 下，正文仍由 Noise 加密，但 DNS、IP、端口、时序和大致流量大小可见；若 Android 或网络策略禁止明文 HTTP，在服务器前加 HTTPS 反向代理，Noise 身份仍保留。</li><li>这不是零知识服务器：服务器管理员可以读取版本库、保护快照和临时明文。服务器磁盘权限、加密与备份属于部署责任。</li></ul>
 </section>
 
-<section id="android-gitsync" class="chapter">
-  <h2>16. Android GitSync 1.8.60</h2>
-  <p>Android 不运行 Obsidian Git。使用独立应用 <a href="https://github.com/ViscousPot/GitSync">GitSync 官方仓库</a> 的已核验版本 1.8.60。它支持 SSH、手动触发，并能全局隐藏 AI；GitSync 的程序、配置、日志、私钥和应用数据均不进入 Vault 或 Base。</p>
-  <div class="callout danger"><strong>固定边界</strong>全局 AI 开关关闭；不配置模型或 API key；不使用聊天、自动补全、Agent 或 AI 提交消息。关闭定时、打开/关闭应用、后台、Tasker 等所有自动触发。若未来某版本无法做到，不退回 Android Obsidian Git；停用该版本并核验可满足边界的版本。</div>
-  <figure class="diagram"><svg viewBox="0 0 980 310" role="img" aria-labelledby="android-setup-title android-setup-desc"><title id="android-setup-title">Android GitSync 首次设置</title><desc id="android-setup-desc">从官方安装开始，创建独立密钥、授权公钥、选择目录与分支、关闭 AI 和自动化，最后做人工同步测试。</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="currentColor"/></marker></defs><g><rect class="box" x="20" y="35" width="145" height="60" rx="10"/><text x="92" y="72" text-anchor="middle">1 官方安装 1.8.60</text><rect class="box" x="200" y="35" width="145" height="60" rx="10"/><text x="272" y="62" text-anchor="middle">2 Android 独立</text><text x="272" y="83" text-anchor="middle">SSH 密钥</text><rect class="box" x="380" y="35" width="145" height="60" rx="10"/><text x="452" y="62" text-anchor="middle">3 只授权公钥</text><text x="452" y="83" text-anchor="middle">最小仓库权限</text><rect class="box" x="560" y="35" width="145" height="60" rx="10"/><text x="632" y="62" text-anchor="middle">4 SSH 22</text><text x="632" y="83" text-anchor="middle">同一远端 / main</text><rect class="box" x="740" y="35" width="215" height="60" rx="10"/><text x="847" y="62" text-anchor="middle">5 选择 Android Vault</text><text x="847" y="83" text-anchor="middle">或首次 clone</text><rect class="box primary" x="110" y="160" width="200" height="75" rx="12"/><text x="210" y="190" text-anchor="middle">6 关闭全局 AI</text><text x="210" y="214" text-anchor="middle">无模型 · 无 API key</text><rect class="box primary" x="390" y="160" width="200" height="75" rx="12"/><text x="490" y="190" text-anchor="middle">7 关闭全部自动触发</text><text x="490" y="214" text-anchor="middle">只保留显式按钮</text><rect class="box good" x="670" y="160" width="200" height="75" rx="12"/><text x="770" y="190" text-anchor="middle">8 Pull / Edit / Commit</text><text x="770" y="214" text-anchor="middle">Pull / Push 实测</text><path class="line" d="M165 65 H195"/><path class="line" d="M345 65 H375"/><path class="line" d="M525 65 H555"/><path class="line" d="M705 65 H735"/><path class="line" d="M847 95 C847 130 210 120 210 155"/><path class="line" d="M310 197 H385"/><path class="line" d="M590 197 H665"/></g></svg><figcaption>设置完成后再次确认 `.obsidian-mobile/community-plugins.json` 不含 `obsidian-git`，工具栏也没有它的命令。</figcaption></figure>
-  <h3>首次设置逐项确认</h3><ol class="steps"><li>从 GitSync 官方 GitHub Releases 获取 1.8.60；核对发布页、应用 ID 与版本，不从不明镜像安装。</li><li>在 Android 内生成独立 SSH 密钥。不要复制 Windows/Linux/macOS 私钥。</li><li>把公钥添加到服务器，权限只覆盖目标仓库；记录设备名称方便撤销。</li><li>输入现有 SSH 22 远端 URL，选择 `main`。敏感主机细节只保存在 GitSync 安全区域。</li><li>若是新设备，clone 到独立目录；若连接已有目录，先复制一份并确认目录确实是目标 Vault。</li><li>在 GitSync 设置中关闭全局 AI，确认聊天、wand、agent、AI commit 均隐藏或不可用。</li><li>关闭 interval/scheduled、on open、on close、background、Tasker 和任何无法观察的自动触发。</li><li>首次只 Pull；在 Obsidian 打开并检查主页、配置、卡片。然后创建一个可删除测试文件，完成 Commit→Pull→Push→桌面确认。</li><li>删除测试文件并再提交；验证工作区干净。测试完成后才复制真实学习内容。</li></ol>
-  <h3>日常时序</h3>
-  <figure class="diagram"><svg viewBox="0 0 980 300" role="img" aria-labelledby="android-daily-title android-daily-desc"><title id="android-daily-title">Android 日常显式同步时序</title><desc id="android-daily-desc">编辑前让 Obsidian 停止写入并用 GitSync Pull；编辑后等待保存与格式化，停止 Obsidian 写入，再由 GitSync 检查、提交、拉取和推送。</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="currentColor"/></marker></defs><text x="140" y="35" text-anchor="middle">Obsidian</text><text x="490" y="35" text-anchor="middle">用户</text><text x="840" y="35" text-anchor="middle">GitSync</text><path d="M140 50 V275 M490 50 V275 M840 50 V275" stroke="var(--line)" stroke-dasharray="5 5"/><path class="line" d="M490 70 H825"/><text x="650" y="63" text-anchor="middle">打开 GitSync：Status → Fetch/Pull</text><path class="line" d="M825 105 H505"/><text x="665" y="98" text-anchor="middle">确认干净/冲突已处理</text><path class="line" d="M490 135 H155"/><text x="320" y="128" text-anchor="middle">打开 Obsidian：复习或轻量编辑</text><path class="line" d="M155 170 H475"/><text x="315" y="163" text-anchor="middle">保存与格式化稳定；关闭/停止写入</text><path class="line" d="M490 205 H825"/><text x="650" y="198" text-anchor="middle">查看 diff → Commit → Pull</text><path class="line" d="M825 240 H505"/><text x="665" y="233" text-anchor="middle">确认无冲突后 Push</text></svg><figcaption>同一时刻只有 Obsidian 或 GitSync 一个写者。切换应用不是自动同步授权。</figcaption></figure>
-  <h3>编辑前</h3><ol><li>关闭或暂停 Obsidian 写入。</li><li>GitSync 查看状态，Fetch/Pull。</li><li>若冲突，留在 GitSync/文件工具中人工处理；干净后才打开 Obsidian。</li></ol>
-  <h3>编辑后</h3><ol><li>等待 Obsidian 保存和 KN 格式化状态稳定。</li><li>关闭 Obsidian或确保不再编辑。</li><li>GitSync 查看 diff，精确 Commit；随后 Pull。</li><li>冲突人工处理并重新检查；干净后 Push。</li></ol>
+<section id="knowledge-sync-workflow" class="chapter">
+  <h2>16. 变更中心、自动保护、版本历史与服务器部署</h2>
+  <h3>先理解四个状态</h3>
+  <div class="table-scroll"><table class="spec"><thead><tr><th>概念</th><th>发生了什么</th><th>是否跨设备可见</th><th>能否替代备份</th></tr></thead><tbody><tr><td>工作区变化</td><td>Vault 当前文件相对上次同步基线的新增、修改或删除</td><td>不会作为正式版本出现</td><td>否</td></tr><tr><td>后台保护</td><td>稳定变化经 1.8 秒防抖、内容分块与哈希后上传为该设备保护快照</td><td>用于本设备未提交灾难恢复；不推进共享分支</td><td>否</td></tr><tr><td>Commit</td><td>把已暂存或全部变化建立为该设备的未发布 Git 提交</td><td>尚未 Push 时不会成为其他设备的共享版本</td><td>否</td></tr><tr><td>Push</td><td>服务器确认远端 head 仍等于预期值后，原子推进共享分支</td><td>其他设备下次 Pull 可见</td><td>仍需服务端与 Vault 外备份</td></tr></tbody></table></div>
+  <figure class="diagram"><svg viewBox="0 0 980 300" role="img" aria-labelledby="daily-title daily-desc"><title id="daily-title">Knowledge Sync 日常时序</title><desc id="daily-desc">进入学习前 Pull，编辑过程中后台保护，结束时查看差异、暂存、Commit，再 Pull 和 Push。</desc><defs><marker id="diagram-arrow-9" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="currentColor"/></marker></defs><rect class="box" x="20" y="105" width="125" height="70" rx="10"/><text x="82" y="133" text-anchor="middle">Pull / 刷新</text><text x="82" y="156" text-anchor="middle">取得共享版本</text><rect class="box primary" x="175" y="105" width="145" height="70" rx="10"/><text x="247" y="133" text-anchor="middle">学习 / 复习</text><text x="247" y="156" text-anchor="middle">正常编辑保存</text><rect class="box" x="350" y="45" width="150" height="70" rx="10"/><text x="425" y="73" text-anchor="middle">后台保护</text><text x="425" y="96" text-anchor="middle">不建提交</text><rect class="box" x="350" y="165" width="150" height="70" rx="10"/><text x="425" y="193" text-anchor="middle">查看差异</text><text x="425" y="216" text-anchor="middle">暂存文件/差异块</text><rect class="box primary" x="535" y="165" width="135" height="70" rx="10"/><text x="602" y="193" text-anchor="middle">Commit</text><text x="602" y="216" text-anchor="middle">待发布版本</text><rect class="box" x="705" y="165" width="110" height="70" rx="10"/><text x="760" y="193" text-anchor="middle">Pull</text><text x="760" y="216" text-anchor="middle">并发检查</text><rect class="box good" x="845" y="165" width="110" height="70" rx="10"/><text x="900" y="193" text-anchor="middle">Push</text><text x="900" y="216" text-anchor="middle">共享版本</text><path class="line" style="marker-end:url(#diagram-arrow-9)" d="M145 140 H170"/><path class="line" style="marker-end:url(#diagram-arrow-9)" d="M320 130 C335 125 335 92 345 85"/><path class="line" style="marker-end:url(#diagram-arrow-9)" d="M320 150 C335 160 335 192 345 198"/><path class="line" style="marker-end:url(#diagram-arrow-9)" d="M500 200 H530"/><path class="line" style="marker-end:url(#diagram-arrow-9)" d="M670 200 H700"/><path class="line" style="marker-end:url(#diagram-arrow-9)" d="M815 200 H840"/></svg><figcaption>后台保护让突然断电或应用退出时少丢未提交内容；它绝不会悄悄制造正式历史。共享版本始终由你明确 Push。</figcaption></figure>
+  <h3>变更中心怎么用</h3><ol class="steps"><li>桌面按 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd>（macOS 为 <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd>），Android 点工具栏的 Knowledge Sync，打开“变更中心”。</li><li>顶部“刷新”只重新读取状态；“Pull”读取共享版本；“Push”只发布已经 Commit 的待发布版本；“历史”打开提交列表。目录树/列表按钮只改变显示。</li><li>摘要分别显示变化项数、远端是否同步、待 Push 提交数量与待保护队列。底部状态栏用 `KS · 未配置 / 待保护 / 正在保护 / 待 Push / 已保护 / 离线 / 冲突 / 错误` 给出同一状态。</li><li>“工作区变化”按 A（新增）、M（修改）、D（删除）列出。点文件名查看差异；点加号暂存；点文件图标打开；点撤销必须经过确认并先生成本地恢复备份。</li><li>文本差异按上下文显示行号、`+` 新增和 `−` 删除。可只暂存一个差异块；文件在操作期间若再次变化，插件拒绝使用过期差异。二进制文件显示大小变化，只支持整文件暂存。</li><li>“已暂存”是下一次 Commit 的精确内容。暂存之后继续编辑同一文件，新内容仍留在工作区，不会偷偷进入已暂存快照。</li><li>提交说明框默认生成 `notes: update N file(s)`，这个建议完全在本机按变化文件数确定，不使用 AI，也不把笔记发送到第三方；选中文字即可直接改写。设置中的自定义模板支持 `{{date}}`、`{{time}}`、`{{numFiles}}` 与 `{{fileWord}}`。一个提交只表达一个可回滚意图；需要时使用 `notes:`、`review:`、`templates:`、`config:`、`manual:` 或 `chore:` 前缀。</li><li>“Commit 已暂存”只提交已选内容；“Commit 全部”包含当前全部变化；“Commit / Push”在一次显式操作中建立并发布全部变化。普通学习结束推荐先 Commit，再 Pull，确认无冲突后 Push。</li></ol>
+  <h3>离线、重启与未发布提交</h3><ul><li>断网时本地 Markdown 照常工作；队列与已暂存快照保存在插件数据中，重新联网后继续。状态显示“离线”，不会谎报远端已同步。</li><li>Commit 由服务器写入该设备私有的 pending ref，因此关闭 Obsidian 或换网络后仍存在；其他设备不会看到，直到 Push。</li><li>Pull 会拒绝在“存在未发布提交”或“存在已暂存变化”时继续，避免把三种状态混在一起。先 Push，或把未发布提交转换回工作区变化；已暂存内容先 Commit 或取消暂存。</li><li>“将未发布提交转换回工作区变化”删除该设备 pending ref，但不改工作区文件，内容重新显示为未提交变化。</li><li>后台保护失败不会阻止本地编辑；队列保留并重试。保护快照不是正式历史，服务器备份不得只备份保护目录。</li></ul>
+  <h3>历史、比较与恢复</h3><ol class="steps"><li>在变更中心点“历史”，默认读取最近 100 条，可在设置中调为 20–200。</li><li>每条显示短 OID、说明、作者、时间和相对父版本的文件变化。点文件可查看任意两个版本之间的文本差异或二进制大小。</li><li>“将工作区恢复为此版本”不会回退或改写远端分支。插件先保存当前本地 preimage，再把目标版本内容写成新的工作区变化。</li><li>检查恢复产生的差异，确认链接、附件和 SR 注释后，建立一个新的恢复提交并 Push。这样历史线性、可解释，也不需要强推。</li><li>Pull、丢弃、恢复和冲突应用前的本地备份位于 `.knowledge-sync-recovery`；“恢复最近一次操作备份”恢复最近目录并把结果重新呈现为工作区变化。</li></ol>
+  <h3>设备管理</h3><p>“设置 → Knowledge Sync”列出有效设备和已撤销历史。任一已连接设备可以生成 15 分钟、一次性的邀请；也可以撤销另一设备。当前设备不能撤销自己，避免把最后一个管理入口锁死。设备被撤销后，旧会话和新连接均失败，但它已经 Push 的版本不会删除。手机丢失时：先在另一设备撤销，再更改服务器外围访问策略；不要等待找回手机。</p>
+  <h3>服务端管理员：唯一需要额外程序的一侧</h3><p>“客户端零工具”不等于服务器没有程序。服务器管理员只需部署 Knowledge Sync 的两个 Rust 二进制：配置工具用于首次初始化，服务端进程用于长期运行。普通 Obsidian 设备不安装它们。</p>
+  <pre><code># 服务器上首次初始化；路径、域名和设备名按实际填写
+knowledge-sync-config init \
+  --storage-path /srv/knowledge-sync/notebook \
+  --device-name windows-main \
+  --public-address sync.example.net \
+  --output-dir /etc/knowledge-sync
+
+# 启动唯一服务进程
+knowledge-sync-server /etc/knowledge-sync/server.toml</code></pre>
+  <ul><li>初始化产生 `server.toml` 和第一台设备的 `.invite`；Unix 上目录权限为 0700、文件为 0600。邀请交给设备后应从聊天记录、剪贴板历史和临时文件中清理。</li><li>第一份邀请未使用就过期时，服务器管理员可运行一次 `bootstrap-invite` 补发；已有设备连接后，所有新增、列表与撤销都只在 Obsidian 中进行，服务端工具不提供平行的客户端管理界面。</li><li>服务只暴露应用协议端口，不再开放 Knowledge Sync 的 SSH Git 或 smart HTTP Git。DDNS 域名解析每次可得到新 IP，服务器公钥固定身份。</li><li>协议 v1 固定选择可靠的 HTTP/TCP 基线。WebSocket/WebTransport 只保留为认证后的版本化扩展点；当前没有 UDP 依赖，避免移动网络、NAT、分片、重传和后台限制制造第二套不可靠状态机。</li><li>备份至少覆盖 `repo.git`、`server.toml` 与服务端磁盘恢复说明；保护/CAS 目录提高未提交恢复能力，但不能替代正式 Git 仓库备份。</li></ul>
 </section>
 
 <section id="conflicts" class="chapter">
   <h2>17. 普通冲突与 SR 注释冲突</h2>
-  <p>冲突意味着 Git 无法证明哪一侧应保留。任何工具都不得自动选 ours/theirs。先复制冲突文件到 Vault 外，再理解两侧内容，组合成一份语义正确的最终版本。</p>
-  <figure class="diagram"><svg viewBox="0 0 930 270" role="img" aria-labelledby="conflict-title conflict-desc"><title id="conflict-title">Git 冲突处理流程</title><desc id="conflict-desc">发现冲突后停止写入、备份冲突文件、理解两侧、手工合并、检查标记和链接，最后提交。</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="currentColor"/></marker></defs><rect class="box" x="20" y="95" width="125" height="65" rx="10"/><text x="82" y="123" text-anchor="middle">发现冲突</text><text x="82" y="145" text-anchor="middle">停止所有写入</text><rect class="box" x="175" y="95" width="125" height="65" rx="10"/><text x="237" y="123" text-anchor="middle">复制冲突文件</text><text x="237" y="145" text-anchor="middle">到 Vault 外</text><rect class="box primary" x="330" y="95" width="145" height="65" rx="10"/><text x="402" y="123" text-anchor="middle">读懂 base / 两侧</text><text x="402" y="145" text-anchor="middle">逐段合并</text><rect class="box" x="505" y="45" width="150" height="65" rx="10"/><text x="580" y="73" text-anchor="middle">普通正文</text><text x="580" y="95" text-anchor="middle">保留双方有效知识</text><rect class="box" x="505" y="150" width="150" height="65" rx="10"/><text x="580" y="178" text-anchor="middle">SR 冲突</text><text x="580" y="200" text-anchor="middle">正文 + 相邻注释</text><rect class="box good" x="690" y="95" width="125" height="65" rx="10"/><text x="752" y="123" text-anchor="middle">预检 + 搜索</text><text x="752" y="145" text-anchor="middle">重新复习样本</text><rect class="box primary" x="845" y="95" width="70" height="65" rx="10"/><text x="880" y="133" text-anchor="middle">提交</text><path class="line" d="M145 127 H170"/><path class="line" d="M300 127 H325"/><path class="line" d="M475 127 C490 127 490 77 500 77"/><path class="line" d="M475 127 C490 127 490 182 500 182"/><path class="line" d="M655 77 C675 77 670 115 685 120"/><path class="line" d="M655 182 C675 182 670 145 685 137"/><path class="line" d="M815 127 H840"/></svg><figcaption>处理完成必须搜索 `<<<<<<<`、`=======`、`>>>>>>>`，并运行预检。只有语义正确和工具验证都通过才提交。</figcaption></figure>
-  <h3>普通冲突示例</h3><pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
-本地补充了失败边界 A。
-&#61;&#61;&#61;&#61;&#61;&#61;&#61;
-远端补充了官方来源 B。
-&gt;&gt;&gt;&gt;&gt;&gt;&gt; origin/main</code></pre><p>最终往往应同时保留 A 和 B，并重新组织成连贯段落；不能只因“本地更新”选 HEAD。</p>
-  <h3>SR 注释冲突</h3><pre><code>什么是对象模型？
-?
-对象、类型与行为的组织规则。
-&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
-&lt;!--SR:!fsrs,本地调度状态...--&gt;
-&#61;&#61;&#61;&#61;&#61;&#61;&#61;
-&lt;!--SR:!fsrs,远端调度状态...--&gt;
-&gt;&gt;&gt;&gt;&gt;&gt;&gt; origin/main</code></pre>
+  <p>冲突意味着基线之后，本地和共享版本以不同方式改了同一路径。Knowledge Sync 在写入任何远端文件之前完成三方比较；发现冲突时保留本地文件原样、记录待处理远端快照并打开处理窗口。系统不会自动选本地或远端，也不会把 `<<<<<<<` 标记写入你的笔记。</p>
+  <figure class="diagram"><svg viewBox="0 0 930 270" role="img" aria-labelledby="conflict-title conflict-desc"><title id="conflict-title">Knowledge Sync 冲突处理流程</title><desc id="conflict-desc">Pull 发现冲突后不修改本地文件，用户比较两侧并选择本地、远端或保留两份，插件复核状态、生成备份、应用结果，最后由用户检查并提交。</desc><defs><marker id="diagram-arrow-10" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="currentColor"/></marker></defs><rect class="box" x="20" y="95" width="125" height="65" rx="10"/><text x="82" y="123" text-anchor="middle">Pull 发现冲突</text><text x="82" y="145" text-anchor="middle">本地尚未修改</text><rect class="box" x="175" y="95" width="125" height="65" rx="10"/><text x="237" y="123" text-anchor="middle">逐文件比较</text><text x="237" y="145" text-anchor="middle">远端 ↔ 本地</text><rect class="box primary" x="330" y="95" width="145" height="65" rx="10"/><text x="402" y="123" text-anchor="middle">选择处理方式</text><text x="402" y="145" text-anchor="middle">本地 / 远端 / 两份</text><rect class="box" x="505" y="45" width="150" height="65" rx="10"/><text x="580" y="73" text-anchor="middle">普通正文</text><text x="580" y="95" text-anchor="middle">人工整合有效知识</text><rect class="box" x="505" y="150" width="150" height="65" rx="10"/><text x="580" y="178" text-anchor="middle">SR 冲突</text><text x="580" y="200" text-anchor="middle">正文 + 单一注释</text><rect class="box good" x="690" y="95" width="125" height="65" rx="10"/><text x="752" y="123" text-anchor="middle">复核 + 备份</text><text x="752" y="145" text-anchor="middle">应用后预检</text><rect class="box primary" x="845" y="95" width="70" height="65" rx="10"/><text x="880" y="133" text-anchor="middle">提交</text><path class="line" style="marker-end:url(#diagram-arrow-10)" d="M145 127 H170"/><path class="line" style="marker-end:url(#diagram-arrow-10)" d="M300 127 H325"/><path class="line" style="marker-end:url(#diagram-arrow-10)" d="M475 127 C490 127 490 77 500 77"/><path class="line" style="marker-end:url(#diagram-arrow-10)" d="M475 127 C490 127 490 182 500 182"/><path class="line" style="marker-end:url(#diagram-arrow-10)" d="M655 77 C675 77 670 115 685 120"/><path class="line" style="marker-end:url(#diagram-arrow-10)" d="M655 182 C675 182 670 145 685 137"/><path class="line" style="marker-end:url(#diagram-arrow-10)" d="M815 127 H840"/></svg><figcaption>应用前再次核对远端 head 与本地文件哈希；任一侧又变化就拒绝应用并要求重新 Pull。真正写入前还会生成 `.knowledge-sync-recovery` 备份。</figcaption></figure>
+  <h3>处理窗口的三个选项</h3><ul><li><strong>保留本地：</strong>原路径保留本地内容；它随后显示为相对新共享基线的工作区变化，检查后可重新 Commit。</li><li><strong>使用远端：</strong>原路径替换为远端内容；替换前的本地 preimage 仍在最近操作备份中。</li><li><strong>保留两份：</strong>远端内容写入原路径，本地内容另存为同目录的 `.local-&lt;设备名&gt;-&lt;时间&gt;` 文件。比较并合并后删除确认无用的副本，再 Commit。</li></ul><p>“全部保留本地 / 全部使用远端 / 全部保留两份”只是批量填写选择，不会理解内容。只有每个冲突确实需要同一处理方式时才使用。</p>
+  <h3>普通冲突示例</h3><pre><code>本地版本：补充了失败边界 A。
+远端版本：补充了官方来源 B。
+推荐操作：先“保留两份”，再把 A 与 B 整理到原路径的连贯段落中。</code></pre><p>最终往往应同时保留 A 和 B；不能只因某一侧时间更新就直接覆盖另一侧。若两侧修改的是不同语义段，也要检查链接、标题层级和引用来源。</p>
+  <h3>SR 注释冲突</h3><pre><code>本地文件：题干/答案 + &lt;!--SR:!fsrs,本地调度状态...--&gt;
+远端文件：题干/答案 + &lt;!--SR:!fsrs,远端调度状态...--&gt;</code></pre>
   <p>先确认两侧是否都复习了同一张卡、是否有一侧修改题干/答案、哪个调度事件更晚。保留正文正确的一份，并选择能反映实际最后一次有效复习的<strong>一个</strong>原生注释；不拼接两个注释、不重写格式、不伪造参数。若无法确定，保留备份，移除调度注释让该卡重新进入初始学习，比错误合并状态更可恢复；这一选择应单独提交并记录原因。</p>
-  <h3>结束检查</h3><pre><code>git diff --check
-git status
-# 在 Vault 中全局搜索：
-&lt;&lt;&lt;&lt;&lt;&lt;&lt;
-&gt;&gt;&gt;&gt;&gt;&gt;&gt;
-&lt;!--SR:!fsrs</code></pre>
+  <h3>结束检查</h3><ol class="steps"><li>在 Vault 全局搜索 `<<<<<<<`、`=======`、`>>>>>>>`，确保导入内容或手工粘贴没有残留标记。</li><li>运行 KN 安全预检，检查路径、链接、格式保护区和异常大文件。</li><li>在变更中心逐文件查看最终差异；`.local-…` 副本必须明确合并或明确保留，不能悄悄遗留。</li><li>抽查至少一张受影响 SRS 卡，确认题干、答案与唯一相邻 `&lt;!--SR:!fsrs,…--&gt;` 可被插件解析。</li><li>建立单独的冲突解决提交，随后 Pull 再 Push。</li></ol>
 </section>
 
 <section id="cross-platform" class="chapter">
   <h2>18. 跨平台能力矩阵与使用纪律</h2>
   <div class="table-scroll"><table class="matrix"><thead><tr><th>能力</th><th>Windows</th><th>Linux</th><th>macOS</th><th>Android</th></tr></thead><tbody>
-    <tr><td>完整创建、整理、项目、博客</td><td>完整</td><td>完整</td><td>完整</td><td>弱化；仅必要轻量编辑</td></tr><tr><td>四类客观题与 FSRS</td><td>完整</td><td>完整</td><td>完整</td><td>完整，复习优先</td></tr><tr><td>自动格式化</td><td>完整</td><td>完整</td><td>完整</td><td>普通 Markdown 完整</td></tr><tr><td>有道查词/翻译/发音</td><td>用户触发</td><td>用户触发</td><td>用户触发</td><td>用户触发，必要入口</td></tr><tr><td>Git</td><td>原生 SSH</td><td>原生 SSH</td><td>原生 SSH</td><td>外部 GitSync</td></tr><tr><td>高级表格/本地补全/只读插件</td><td>桌面插件</td><td>桌面插件</td><td>桌面插件</td><td>核心阅读模式</td></tr></tbody></table></div>
-  <h3>共同纪律</h3><ul><li>同一远端、同一 `main`；每台设备独立 SSH 密钥。</li><li>每次编辑前 Pull，编辑后停止写入、检查 diff、Commit、再 Pull、冲突处理、Push。</li><li>不要让两台设备同时编辑同一笔记；尤其不要同时复习同一张卡。</li><li>文件名只用跨平台安全英文；不要仅以大小写区分。</li><li>换行和编码由 `.gitattributes` 保留原字节；新 Markdown UTF-8 无 BOM，旧 BOM 文件只验证不强改。</li></ul>
-  <div class="callout warning"><strong>配置目录切换</strong>Android 使用 `.obsidian-mobile`。首次在 Android 打开 Vault 后，进入“关于 → 覆盖配置文件夹”选择 `.obsidian-mobile`，重启并核对启用插件。不同 Obsidian 版本的界面文字可能略有差异，最终以实际配置目录是否生效为准。</div>
+    <tr><td>完整创建、整理、项目、博客</td><td>完整</td><td>完整</td><td>完整</td><td>弱化；仅必要轻量编辑</td></tr><tr><td>四类客观题与 FSRS</td><td>完整</td><td>完整</td><td>完整</td><td>完整，复习优先</td></tr><tr><td>自动格式化</td><td>完整</td><td>完整</td><td>完整</td><td>普通 Markdown 完整</td></tr><tr><td>有道查词/翻译/发音</td><td>用户触发</td><td>用户触发</td><td>用户触发</td><td>用户触发，表格自动转卡片</td></tr><tr><td>Knowledge Sync</td><td>完整插件</td><td>完整插件</td><td>完整插件</td><td>同一插件；变更、历史、冲突、配对完整</td></tr><tr><td>高级表格/本地补全/只读</td><td>桌面编辑增强</td><td>桌面编辑增强</td><td>桌面编辑增强</td><td>Read Only View + 移动工具栏</td></tr></tbody></table></div>
+  <h3>共同纪律</h3><ul><li>所有设备连接同一 Knowledge Sync 仓库；每台设备由插件生成独立身份，不复制 `data.json` 或私钥。</li><li>每次学习前 Pull，结束后等待保存稳定、检查差异、Commit、再 Pull、处理冲突、Push。</li><li>后台保护允许编辑过程持续上传，但它不是共享版本；只有显式 Push 后才允许另一台设备以该版本继续。</li><li>尽量不要让两台设备同时编辑同一笔记，尤其不要同时复习同一张卡；系统能检测冲突，但无法替你判断知识语义。</li><li>文件名只用跨平台安全英文，不用仅大小写区分；插件还拒绝非 NFC、Windows 保留名、尾随空格/句点和不区分大小写碰撞。</li><li>新 Markdown 使用 UTF-8 与稳定换行；自动格式化只改确定区域，保持差异可审查。</li></ul>
+  <div class="callout warning"><strong>Android 配置目录</strong>Android 使用 `.obsidian-mobile`。首次打开后进入“关于 → 覆盖配置文件夹”，输入 `.obsidian-mobile`，完全重启并核对 Home、工具栏与插件。Windows、Linux、macOS 使用 `.obsidian`。不要把移动配置改名为桌面配置，也不要把桌面工作区状态同步到手机。</div>
 </section>
 
 <section id="backup" class="chapter">
   <h2>19. 备份、恢复与 Base ZIP</h2>
-  <p>Git 不是备份的全部：错误可能被提交并同步，未跟踪缓存也可能丢失。最低安全组合是 Git 历史 + Vault 外完整备份 + 可恢复 Base。</p>
-  <figure class="diagram"><svg viewBox="0 0 960 280" role="img" aria-labelledby="backup-title backup-desc"><title id="backup-title">备份、恢复与 Base 流程</title><desc id="backup-desc">正式 Vault 先形成外部完整备份和 Git 历史；可发布内容被打成不含 Git 和设备缓存的 Base，解压到新目录后验证。</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="currentColor"/></marker></defs><rect class="box primary" x="25" y="95" width="160" height="80" rx="12"/><text x="105" y="127" text-anchor="middle">正式 Vault</text><text x="105" y="151" text-anchor="middle">工作副本</text><rect class="box good" x="250" y="35" width="175" height="75" rx="12"/><text x="337" y="66" text-anchor="middle">Vault 外完整备份</text><text x="337" y="90" text-anchor="middle">清单 + 哈希 + 恢复演练</text><rect class="box" x="250" y="160" width="175" height="75" rx="12"/><text x="337" y="191" text-anchor="middle">Git 历史</text><text x="337" y="215" text-anchor="middle">逻辑提交 + 可回滚</text><rect class="box primary" x="510" y="95" width="175" height="80" rx="12"/><text x="597" y="126" text-anchor="middle">Base ZIP</text><text x="597" y="150" text-anchor="middle">无 .git / 缓存 / 凭据</text><rect class="box good" x="770" y="95" width="165" height="80" rx="12"/><text x="852" y="126" text-anchor="middle">新目录解压</text><text x="852" y="150" text-anchor="middle">新 Vault 验收</text><path class="line" d="M185 125 C215 125 215 72 245 72"/><path class="line" d="M185 145 C215 145 215 197 245 197"/><path class="line" d="M425 72 C475 72 460 115 505 125"/><path class="line" d="M425 197 C475 197 460 155 505 145"/><path class="line" d="M685 135 H765"/></svg><figcaption>恢复演练必须解压到新目录，不覆盖正在工作的 Vault；验证后再决定切换。</figcaption></figure>
-  <h3>Base 包含</h3><p>正式 Markdown、功能型 Home/MOC、模板、`.obsidian` 与 `.obsidian-mobile`、获准运行插件、自有插件运行文件、唯一 HTML 手册和必要 CSS。它不含 README、Vault 内系统说明、验证报告、`.git`、开发源码与依赖、设备查词缓存、GitSync 数据、工作区状态、`.trash`、测试笔记/音频或凭据。</p>
-  <h3>从 Base 开始</h3><ol class="steps"><li>把 ZIP 复制到准备长期使用的位置，记录文件哈希。</li><li>解压到一个全新目录，不覆盖旧 Vault。</li><li>先双击 HTML，完成“首次启用剩余步骤”。</li><li>用 Obsidian “打开文件夹作为库”；桌面读取 `.obsidian`。</li><li>打开 Home，确认插件、模板、题型和 SRS 后，再按 Git 课程初始化 `.git`。</li><li>Android clone 同一 Git 远端，再切换到 `.obsidian-mobile`；不要直接把桌面私钥或缓存复制过去。</li></ol>
-  <h3>恢复顺序</h3><ol><li>先停止所有写者并复制当前损坏状态。</li><li>小范围误改：Git 恢复单文件或格式化快照。</li><li>配置损坏：从外部备份恢复对应配置，先在副本验证。</li><li>严重损坏：Base 解压新目录，再从 Git/备份选择性恢复正式 Markdown。</li><li>任何恢复后运行链接、冲突、FSRS、秘密和 Git 状态检查。</li></ol>
+  <p>Knowledge Sync 历史不是备份的全部：错误可能被 Commit/Push，设备私钥与排除缓存也不会进入共享版本。最低安全组合是服务端正式仓库备份 + Vault 外完整备份 + 可恢复 Base；保护快照只是第四层短期保险。</p>
+  <figure class="diagram"><svg viewBox="0 0 960 280" role="img" aria-labelledby="backup-title backup-desc"><title id="backup-title">备份、恢复与 Base 流程</title><desc id="backup-desc">正式 Vault 同时形成 Vault 外完整备份和 Knowledge Sync 服务端版本历史；无设备身份的 Base 解压到新目录后验证并重新配对。</desc><defs><marker id="diagram-arrow-11" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="currentColor"/></marker></defs><rect class="box primary" x="25" y="95" width="160" height="80" rx="12"/><text x="105" y="127" text-anchor="middle">正式 Vault</text><text x="105" y="151" text-anchor="middle">工作副本</text><rect class="box good" x="250" y="35" width="175" height="75" rx="12"/><text x="337" y="66" text-anchor="middle">Vault 外完整备份</text><text x="337" y="90" text-anchor="middle">清单 + 哈希 + 恢复演练</text><rect class="box" x="250" y="160" width="175" height="75" rx="12"/><text x="337" y="191" text-anchor="middle">服务端版本历史</text><text x="337" y="215" text-anchor="middle">逻辑提交 + 可回滚</text><rect class="box primary" x="510" y="95" width="175" height="80" rx="12"/><text x="597" y="126" text-anchor="middle">Base ZIP</text><text x="597" y="150" text-anchor="middle">无身份 / 缓存 / 凭据</text><rect class="box good" x="770" y="95" width="165" height="80" rx="12"/><text x="852" y="126" text-anchor="middle">新目录解压</text><text x="852" y="150" text-anchor="middle">配对 / 下载 / 验收</text><path class="line" style="marker-end:url(#diagram-arrow-11)" d="M185 125 C215 125 215 72 245 72"/><path class="line" style="marker-end:url(#diagram-arrow-11)" d="M185 145 C215 145 215 197 245 197"/><path class="line" style="marker-end:url(#diagram-arrow-11)" d="M425 72 C475 72 460 115 505 125"/><path class="line" style="marker-end:url(#diagram-arrow-11)" d="M425 197 C475 197 460 155 505 145"/><path class="line" style="marker-end:url(#diagram-arrow-11)" d="M685 135 H765"/></svg><figcaption>恢复演练必须解压到新目录，不覆盖正在工作的 Vault；验证 Base 无身份后再用新邀请下载正式版本。</figcaption></figure>
+  <h3>GitHub Release 提供什么</h3><p>每个正式版本由 GitHub Actions 从标签重新构建并发布相互独立的资产：`knowledge-notebook-base-v*.zip` 是正式 Vault；`knowledge-notebook-manual-v*.html` 是本手册；开源许可证与完整第三方声明另有独立资产。每个文件都有 `.sha256`。Base ZIP 只包含一个同名 Vault 文件夹，其中只有正式空白结构、功能型 Home/MOC、模板、`.obsidian`、`.obsidian-mobile`、固定版本插件运行文件和必要 CSS；为履行再分发义务，各插件许可证只放在对应插件目录，不在 Vault 根目录制造说明文档。HTML、README、开发文档、GitHub 工作流和外层说明文件都不进入 Base。Base 还明确排除 `.git`、开发源码/依赖、Knowledge Sync `data.json` 或设备身份、查词缓存、格式化/同步恢复目录、工作区状态、`.trash`、测试笔记/音频、邀请和凭据。</p>
+  <h3>从 Base 开始</h3><ol class="steps"><li>从 `jacekSmile/knowledge-notebook` 的 GitHub Release 同时下载 Base ZIP、独立 HTML 手册及其 `.sha256`，先完成校验。</li><li>把 HTML 保存在 Vault 外并打开课程；把 Base ZIP 解压到一个全新目录，不覆盖旧 Vault，也不要从 ZIP 内直接运行。</li><li>用 Obsidian 打开解压后的 `knowledge-notebook-base-v*` 文件夹；桌面读取 `.obsidian`，Android 读取 `.obsidian-mobile`。</li><li>课程练习只在这个临时副本进行。完成课程后删除练习 Vault，再从原 ZIP 解压一份全新 Base 作为正式 Vault。</li><li>在正式 Vault 的 Knowledge Sync 中粘贴一次性邀请并下载共享版本。不要初始化 `.git`，不要安装 Git/SSH/GitSync。</li><li>日后忘记功能时直接打开 Vault 外的 HTML，或访问 GitHub Pages 在线手册；手册阅读状态不进入 Vault。</li></ol>
+  <h3>恢复顺序</h3><ol><li>先停止继续编辑，把当前损坏 Vault 完整复制到 Vault 外。</li><li>格式化误改：用 KN 最近格式化快照；Pull/丢弃/历史恢复误改：用 Knowledge Sync 最近操作备份。</li><li>已提交误改：从“历史”把正确版本恢复到工作区，检查后建立新的恢复提交；不改写远端历史。</li><li>配置或身份损坏：保留原 `data.json` 证据，在另一已连接设备撤销旧身份，再用新邀请重配。</li><li>严重损坏：新目录解压 Base、打开 Obsidian、重新配对下载；再从 Vault 外备份选择性恢复未提交 Markdown。</li><li>任何恢复后运行链接、冲突、FSRS、秘密、Knowledge Sync 状态和 Base 验收。</li></ol>
 </section>
 
 <section id="maintenance" class="chapter">
   <h2>20. 维护、安全、升级与凭据</h2>
-  <h3>每周</h3><ul><li>处理 Inbox；检查 MOC 是否仍有真实入口。</li><li>运行 KN 安全预检，搜索冲突标记，检查 Git diff。</li><li>观察 Again 集中主题，修正文和题，不手调 FSRS 参数。</li><li>确认外部备份最近一次可读，Git 工作区没有秘密或大文件。</li></ul>
-  <h3>每月</h3><ul><li>做一次恢复抽查：复制到新目录，核对文件数和哈希，打开关键 Markdown。</li><li>检查插件发布信息但不自动升级。记录当前版本、许可、平台和联网变化。</li><li>检查 Git 密钥列表，撤销丢失或废弃设备；确认服务器备份。</li><li>检查 Base 是否仍与正式结构匹配；重大版本后重新生成并恢复测试。</li></ul>
-  <h3>升级插件</h3><ol class="steps"><li>从官方仓库记录新版本、最低 Obsidian 版本、许可和校验信息。</li><li>阅读变更中关于存储格式、联网、AI、遥测和移动兼容的内容。</li><li>复制测试 Vault，加入有代表性的 Markdown 与 SR 注释。</li><li>在断网、错误配置、插件停用和恢复条件下验证。</li><li>特别验证 FSRS 注释不迁移为第二数据库，KN 插件不自动提交评分。</li><li>备份正式 Vault，部署固定版本，检查启动与降级。</li><li>提交独立 `plugin:` 或 `config:` Git 记录。</li></ol>
-  <h3>凭据规则</h3><p>SSH 私钥在设备系统密钥目录；API key 只有在 Obsidian SecretStorage 可用且经过版本验证时才允许启用，本版本没有需要 key 的服务。`.gitignore` 排除常见敏感文件，但忽略规则不是安全证明；每次提交仍需扫描。</p>
-  <pre><code># 提交前的人工检查重点
-git status --short
-git diff --check
-git diff --cached
-
-# 搜索词示例（结果必须逐项判断，不能把真实值输出到聊天）
+  <h3>每周</h3><ul><li>处理 Inbox；检查 MOC 是否仍有真实入口。</li><li>运行 KN 安全预检，搜索冲突标记，在变更中心检查工作区与已暂存差异。</li><li>观察 Again 集中主题，修正文和题，不手调 FSRS 参数。</li><li>确认没有长期待 Push 提交、保护队列或 `.local-…` 冲突副本；抽查 Vault 外备份可读。</li></ul>
+  <h3>每月</h3><ul><li>做一次恢复抽查：从历史恢复到工作区，检查差异后取消；另在新目录恢复完整 Vault 备份。</li><li>检查插件发布信息但不自动升级，记录版本、许可、联网、数据格式和移动端变化。</li><li>在 Knowledge Sync 设置刷新设备列表，撤销丢失或废弃设备；确认 `repo.git` 服务端备份可恢复。</li><li>检查 Base 是否仍与正式结构匹配；重大版本后重新生成 ZIP 并完成新目录验收。</li></ul>
+  <h3>升级插件与服务端</h3><ol class="steps"><li>记录新版本、最低 Obsidian 版本、许可、构建哈希和协议范围。</li><li>阅读存储格式、联网、AI、遥测、移动兼容与降级说明；不得引入系统 Git/SSH 或桌面专用 API。</li><li>复制测试 Vault，加入 Markdown、附件、SR 注释、已暂存内容、未发布提交和故意冲突样本。</li><li>先备份服务端仓库/config，再升级测试服务端；用 Windows 与 Android 固定插件验证配对、保护、Commit/Pull/Push、历史、撤销和重启。</li><li>再升级测试客户端，验证旧服务端的协议拒绝/兼容提示，不得静默迁移身份或第二数据库。</li><li>备份正式 Vault 与 Knowledge Sync `data.json`，分开部署服务端和客户端，不同时跨多个版本。</li><li>部署后建立独立 `plugin:` 或 `config:` 提交，并保留可执行的回退包。</li></ol>
+  <h3>凭据规则</h3><p>Knowledge Sync 设备私钥只在当前设备插件 `data.json`，服务器静态私钥只在 `server.toml`；两者都不进入 Base 或共享版本。一次性邀请是短期凭据，使用后清理。当前查词与翻译不需要 API key。硬性路径排除只是第一道防线；每次提交仍要检查异常密钥文件、`.env`、大附件和敏感正文。</p>
+  <pre><code># 提交前在 KN 预检和 Obsidian 全局搜索中检查：
 PRIVATE KEY
 api_key
 password
@@ -381,69 +1060,70 @@ secret</code></pre>
 <section id="troubleshooting" class="chapter">
   <h2>21. 故障排查</h2>
   <div class="table-scroll"><table class="matrix"><thead><tr><th>现象</th><th>先检查</th><th>安全恢复</th></tr></thead><tbody>
-    <tr><td>插件没有加载</td><td>配置目录、community-plugins、manifest、受限模式</td><td>保留 Markdown；重新加载插件，不删除数据</td></tr><tr><td>中文标题弹窗文字被裁切或控件越界</td><td>KN 版本应为 1.3.0；重新加载插件并检查其他 snippet 是否覆盖控件高度</td><td>只启用 Tokyo Night 与 KN，确认下拉框高度 44px；移动端允许纵向滚动但不得横向溢出</td></tr><tr><td>Recently modified 出现 MOC</td><td>MOC 是否有 `type: moc`；Home 查询是否排除 `moc/dashboard/system`</td><td>恢复正式 Home 查询；不要删除 MOC 文件</td></tr><tr><td>题目只显示代码</td><td>KN 插件是否启用、代码块名是否 `kn-quiz`、YAML 是否有效</td><td>修复一处语法；答案仍在 Markdown</td></tr><tr><td>SRS 找不到卡片</td><td>`flashcards` 标签、`?` 独占一行、插件算法和存储</td><td>复制测试卡；不要手写 SR 注释</td></tr><tr><td>自动格式化异常</td><td>状态栏预检、冲突标记、保护开关、恢复目录容量</td><td>运行“恢复最近快照”，停用自动格式化并保留证据</td></tr><tr><td>Git 出现大量无关 diff</td><td>换行、编码、工作区文件、旧格式化插件</td><td>停止提交；分文件查看，恢复非预期变化</td></tr><tr><td>有道查词失败</td><td>网络、许可域名、HTTP 状态、响应结构、是否有缓存</td><td>继续用缓存；失败不应修改笔记或留下临时音频</td></tr><tr><td>发音按钮无声</td><td>按钮是否显示“加载中/播放中”、系统输出设备、`dict.youdao.com` 可达性、KN 版本是否为 1.3.0</td><td>重新加载插件后再点；若显示错误，保留提示与网络状态，不反复保存音频</td></tr><tr><td>翻译失败</td><td>是否主动点击、文本是否超过 1000 字、公共服务状态</td><td>保留原文；缺失例句翻译降级为“暂无中文”，不影响查词</td></tr><tr><td>Android 同步重复/冲突</td><td>是否同时让 Obsidian 与 GitSync 写入、是否编辑前 Pull</td><td>停止两者、备份、按冲突流程处理</td></tr><tr><td>手册状态损坏</td><td>导入文件版本、大小、JSON 结构、浏览器存储权限</td><td>一键清空；正文始终可读</td></tr></tbody></table></div>
-  <h3>插件停用诊断顺序</h3><ol><li>先复制问题文件与 Git diff，不在原地试错。</li><li>停用最近变更的插件，重新加载；不要删除插件目录。</li><li>只用核心 Obsidian 打开 Markdown，确认数据仍可读。</li><li>在测试 Vault 用相同版本复现，再决定恢复配置、回退插件或报告问题。</li><li>恢复后重复题型、格式化、FSRS、链接、查词和 Git 检查。</li></ol>
-  <div class="callout"><strong>Obsidian 未启动时也能恢复</strong>所有正式内容是 Markdown。用文本编辑器和 Git 查看；先复制文件，再移除冲突标记或恢复历史。插件数据不应是唯一知识。</div>
+    <tr><td>插件没有加载</td><td>实际配置目录、community-plugins、manifest、受限模式</td><td>保留 Markdown 与插件 `data.json`；重新加载，不删除数据</td></tr><tr><td>中文标题弹窗裁切或越界</td><td>KN 1.3.0、Tokyo Night snippet、第三方 CSS 覆盖</td><td>测试副本只启用正式 snippet；下拉框 44px，弹窗只纵向滚动</td></tr><tr><td>Recently modified 出现 MOC</td><td>MOC 的 `type: moc`；Home 是否排除 `moc/dashboard/system`</td><td>恢复正式 Home 查询；MOC 是导航界面，不删除</td></tr><tr><td>题目只显示代码</td><td>KN 是否启用、代码块名 `kn-quiz`、YAML 有效性</td><td>只修语法；答案仍在 Markdown</td></tr><tr><td>SRS 找不到卡片</td><td>`flashcards` 标签、`?` 独占一行、FSRS/NOTES 设置</td><td>复制到测试笔记排查；不要手写调度参数</td></tr><tr><td>自动格式化异常</td><td>KN 状态栏、冲突标记、保护区、恢复容量</td><td>运行“恢复最近格式化快照”，暂停自动格式化并保留证据</td></tr><tr><td>变更中心出现大量无关差异</td><td>换行/编码、工作区 JSON、缓存、旧格式化工具</td><td>不要 Commit；逐文件查看，排除设备态并恢复非预期变化</td></tr><tr><td>KS 显示“未配置”</td><td>是否是全新 Base；Knowledge Sync `data.json` 是否被误删</td><td>全新设备用一次性邀请；身份丢失则先在另一设备撤销旧身份再重配</td></tr><tr><td>配对失败</td><td>邀请是否完整、15 分钟是否过期、域名/端口、服务端公钥与系统时间</td><td>不要反复共享旧邀请；由已连接设备生成新邀请，首设备才用服务端 bootstrap</td></tr><tr><td>KS 显示“离线”</td><td>DDNS 解析、端口、防火墙、HTTPS/明文策略、连接测试错误</td><td>本地继续工作；不要清队列或身份，网络恢复后“立即保护”并 Pull</td></tr><tr><td>Push 被拒绝</td><td>远端在本次操作前是否改变、是否有待 Pull 内容</td><td>不强推；执行 Pull，处理冲突，再 Push</td></tr><tr><td>Pull 被拒绝</td><td>是否有已暂存变化或待 Push 提交</td><td>先 Commit/取消暂存；待发布提交先 Push 或转换回工作区</td></tr><tr><td>Pull 冲突</td><td>逐文件“比较”，判断本地、远端或两份；远端/本地是否又变化</td><td>优先保留两份再人工整合；应用前自动备份，结束后单独 Commit</td></tr><tr><td>有道查词失败</td><td>网络、许可域名、HTTP 状态、响应结构、设备缓存</td><td>继续用缓存；失败不改笔记、不留临时音频</td></tr><tr><td>发音按钮无声</td><td>按钮是否已从加载变为可用、系统输出、`dict.youdao.com`、自动播放限制</td><td>重新查询并等按钮可用后手动点；试听失败不要反复保存</td></tr><tr><td>翻译失败</td><td>是否主动点击、文本是否超过 1000 字、公共服务状态</td><td>保留原文；缺失例句翻译显示“暂无中文”，不影响查词</td></tr><tr><td>手册状态损坏</td><td>导入文件版本、大小、JSON 结构、浏览器存储权限</td><td>一键清空本地状态；正文始终可读</td></tr></tbody></table></div>
+  <h3>插件停用诊断顺序</h3><ol><li>先复制问题文件、变更中心差异截图和当前状态，不在原 Vault 反复试错。</li><li>若是 Knowledge Sync 问题，先停止 Commit/Pull/Push，保留它的 `data.json` 与 `.knowledge-sync-recovery`；不要重配覆盖证据。</li><li>停用最近变更的非同步插件并重新加载；只用核心 Obsidian 打开 Markdown，确认知识内容仍可读。</li><li>在测试 Vault 使用相同版本复现，再决定恢复配置、回退插件或报告问题。</li><li>恢复后重复题型、格式化、FSRS、链接、查词、配对、保护、Commit/Pull/Push 与历史恢复检查。</li></ol>
+  <div class="callout"><strong>Obsidian 未启动时也能读取知识</strong>正式内容仍是 Markdown 和普通附件，可用任何文本/文件工具复制。版本恢复应优先在新解压的 Base 中重新配对下载，或使用 Vault 外备份；不要为抢救而临时引入系统 Git/SSH 到客户端工作流。</div>
 </section>
 
 <section id="course" class="chapter">
   <h2>22. 新手实操课程：从零到正式使用</h2>
   <p>每课在 Base 的临时副本完成。课程结束后可以删除练习副本，再解压一份全新 Base 开始正式使用；Base 本身不含教学笔记。</p>
-  <h3>第 1 课：认识文件与 Markdown</h3><ol class="steps"><li>解压 Base 到临时目录，用 Obsidian 打开。</li><li>从 Home 进入 Programming MOC，再返回 Home。</li><li>新建 `markdown-basics.md`，填写中文 alias；写标题、段落、列表、任务、链接和代码。</li><li>切换源码/阅读模式，确认两种视图都能理解。</li><li>删除练习笔记并检查 Git 尚未初始化。</li></ol>
-  <h3>第 2 课：中文标题、QuickAdd 与模板</h3><ol class="steps"><li>运行“中文标题创建笔记”，分别创建 Inbox 与 Concept；输入中文，生成并检查英文文件名。</li><li>确认路径正确、文件名为安全 `kebab-case`、alias 保留完整中文、模板日期和标题已替换。</li><li>打开 QuickAdd 备用入口，在文件名输入框键入中文并按 <kbd>Ctrl/⌘</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd>，验证“使用结果”只在确认后替换输入框。</li><li>在概念笔记完成定义、机制、最小示例和反例；移动或重命名后确认链接自动更新。</li></ol>
+  <h3>第 1 课：认识文件与 Markdown</h3><ol class="steps"><li>解压 Base 到临时目录，用 Obsidian 打开。</li><li>从 Home 进入 Programming MOC，再返回 Home；观察 Home/MOC 只读且不显示内部属性。</li><li>新建 `markdown-basics.md`，填写中文 alias；写标题、段落、`- ` 列表、任务、链接和代码。</li><li>切换源码/阅读模式，确认两种视图都能理解；观察普通笔记仍可编辑。</li><li>删除练习笔记并打开 Knowledge Sync，确认全新 Base 只要求一次性邀请，没有预置服务器、设备身份或 `.git`。</li></ol>
+  <h3>第 2 课：中文标题、QuickAdd 与模板</h3><ol class="steps"><li>运行“中文标题创建笔记”，选择 Concept，输入中文后直接点“创建”；确认一次点击完成翻译、英文文件名与创建。</li><li>再创建 Inbox：先点“生成英文文件名”，手工修正预览后创建。确认路径正确、文件名为安全 `kebab-case`、alias 保留完整中文、模板日期和标题已替换。</li><li>打开 QuickAdd 备用入口，在任意输入框键入中文并按 <kbd>Ctrl/⌘</kbd> + <kbd>Shift</kbd> + <kbd>U</kbd>，验证翻译结果只在“使用结果”后替换。</li><li>打开 12 类创建入口，确认每个类型文字完整、无裁切；在概念笔记完成定义、机制、最小示例和反例。</li></ol>
   <h3>第 3 课：四类题</h3><ol class="steps"><li>从 Quiz Template 复制判断、单选、多选和文本块到概念笔记。</li><li>逐一故意答错、空白、用提示、显示答案和正确作答。</li><li>确认建议分别是 Again、Hard、Good，且没有自动点击 SRS。</li><li>制造无效 YAML，确认只显示局部错误且 Markdown 未丢失，然后撤销。</li></ol>
   <h3>第 4 课：FSRS</h3><ol class="steps"><li>确认 `flashcards` 标签和 `?` 分隔符。</li><li>运行复习，人工点击 Again/Hard/Good；查看源文件新增的原生 FSRS 注释。</li><li>移动笔记后再次打开卡片，确认调度仍在。</li><li>停用 SRS，确认 Markdown 可读；重新启用后确认队列恢复。</li></ol>
   <h3>第 5 课：格式化与保护</h3><ol class="steps"><li>在普通段落输入“学习Python 3”，停止 1 秒，确认只插入必要空格。</li><li>在代码、URL、YAML、表格、卡片和 SR 注释中放置同样文本，确认字节不变。</li><li>重复运行“格式化当前笔记”，确认第二次零变化。</li><li>制造一次可修复变化，运行恢复快照，确认原文回来。</li></ol>
-  <h3>第 6 课：英语工具</h3><ol class="steps"><li>查一个非敏感英文词，观察有道来源与完整词条；断网后重复查该词，确认响应缓存可用。</li><li>播放英音、美音和一条例句，关闭查词窗口；检查 `07 Attachments/Audio` 没有新增文件。</li><li>再次查询并点击“保存”；检查单词 Markdown、客观题、SRS 卡和实际下载成功的音频，再用 Git diff 核对新增范围。</li><li>主动翻译一段无敏感信息的文字；确认不自动替换正文。</li></ol>
-  <h3>第 7 课：Git</h3><ol class="steps"><li>按桌面章节初始化临时本地仓库，创建基线提交。</li><li>修改一篇练习笔记，依次看 status、diff、staged diff、commit。</li><li>故意在两个副本改同一行，制造冲突；按流程备份、合并、搜索标记和提交。</li><li>制造 SR 注释冲突，练习同时核对题干、答案和最后有效复习。</li></ol>
-  <h3>第 8 课：Android 与恢复</h3><ol class="steps"><li>在真实 Android 完成 GitSync 最小步骤和所有关闭项。</li><li>执行编辑前 Pull 与编辑后 Commit/Pull/Push，不让两个应用同时写。</li><li>把 Base 解压到另一个新目录，确认手册、配置、模板和插件运行文件齐全。</li><li>完成验收中心后，删除临时练习 Vault，解压全新 Base 开始正式使用。</li></ol>
+  <h3>第 6 课：英语工具</h3><ol class="steps"><li>查一个非敏感英文词，观察有道来源、归一化释义、英英解释、双语例句和搭配；断网后重复查该词，确认响应缓存可用。</li><li>等英音/美音按钮可用，播放音频后关闭查词窗口；检查 `07 Attachments/Audio` 没有新增文件，证明试听只在内存。</li><li>再次查询并点击“保存”；检查单词 Markdown、中文→英文客观题、英文→中文 SRS 卡和下载成功的音频，再在变更中心核对新增范围。</li><li>主动翻译一段无敏感信息的文字；确认不自动替换正文。Android 再确认表格变为纵向卡片且无横向溢出。</li></ol>
+  <h3>第 7 课：Knowledge Sync 版本管理</h3><ol class="steps"><li>用服务器第一份邀请配对临时 Vault；执行 Pull / 刷新并检查连接测试、设备列表和状态栏。</li><li>修改两篇练习笔记，等待“保护队列为空”；确认历史没有因后台保护自动新增提交。</li><li>在变更中心打开文本差异，只暂存一个差异块；继续编辑同一文件，确认“已暂存”和“工作区变化”同时存在。</li><li>使用自动建议并手工修正提交说明，Commit 已暂存；重启 Obsidian，确认待 Push 提交仍在，再 Push。</li><li>打开历史，比较该版本，把上一个版本恢复到工作区；检查恢复差异后撤销或建立恢复提交。</li><li>断网编辑并重启，确认队列和暂存仍在；联网后立即保护、Pull、Push，状态回到“已保护”。</li></ol>
+  <h3>第 8 课：Android、冲突与恢复</h3><ol class="steps"><li>在已连接电脑生成 `android-review` 邀请；Android 安装 Obsidian、解压 Base、切换 `.obsidian-mobile`，只在插件中配对下载。</li><li>在两台临时设备从同一基线修改同一路径，先 Push 一端；另一端 Pull，逐文件比较并选择“保留两份”。</li><li>人工合并 `.local-…` 与原路径，搜索冲突标记、运行预检、检查 SRS 注释，再 Commit/Pull/Push。</li><li>从另一设备撤销临时 Android，确认它不能再连接；正式 Android 不做此练习。</li><li>把 Base 解压到另一个新目录，确认无设备身份后重新配对下载；完成验收中心后删除全部练习 Vault，解压全新 Base 正式使用。</li></ol>
 </section>
 
 <section id="acceptance" class="chapter">
   <h2>23. 最终验收中心</h2>
-  <p>下面的勾选只保存到当前浏览器，绝不写入 Vault 或 FSRS。每项都含前置条件、操作、预期、失败检查和回滚。标记 <span class="badge auto">Agent 自动验证</span> 的项目已在构建环境执行；标记 <span class="badge device">实机</span> 的项目需要你的设备。</p>
+  <p>下面的勾选只保存到当前浏览器，绝不写入 Vault 或 FSRS。每项都含前置条件、操作、预期、失败检查和回滚。标记 <span class="badge auto">自动验证</span> 的项目由测试程序执行；标记 <span class="badge device">实机验证</span> 的项目必须看对应平台说明。2026-08-02 已实际运行 Windows Obsidian 1.12.7、Android Obsidian 1.13.4 真机和 Linux 临时服务端；Linux/macOS Obsidian 图形端没有冒充实测。</p>
 
-  <details class="test-case" open><summary><label class="check"><input type="checkbox" data-state-id="test-windows"><span>Windows 正式 Vault <span class="badge device">实机</span></span></label></summary><div><p><strong>前置：</strong>Base 解压到新目录，Obsidian 已安装。</p><p><strong>操作：</strong>打开文件夹作为库；打开 Home、MOC、模板设置和社区插件列表；创建并删除一篇 Inbox 测试笔记。</p><p><strong>预期：</strong>桌面读取 `.obsidian`；主页链接可达；启用列表与插件表一致；测试笔记进入正确目录。</p><p><strong>失败检查：</strong>受限模式、配置目录、插件最低版本、文件权限。</p><p><strong>回滚：</strong>关闭 Obsidian，删除测试副本，重新解压 Base。</p></div></details>
-  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-linux"><span>Linux 打开与大小写 <span class="badge device">实机</span></span></label></summary><div><p><strong>前置：</strong>Linux + Obsidian，Base 哈希已核对。</p><p><strong>操作：</strong>解压、打开、遍历 Home/MOC，运行模板和格式化；检查所有链接的大小写。</p><p><strong>预期：</strong>无找不到文件、路径大小写冲突或 CRLF 噪声。</p><p><strong>失败检查：</strong>区分大小写文件名、执行权限、Obsidian 版本。</p><p><strong>回滚：</strong>保留日志但不写入 Vault；在副本修复并重新验收。</p></div></details>
-  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-macos"><span>macOS 打开与快捷键 <span class="badge device">实机</span></span></label></summary><div><p><strong>前置：</strong>macOS + Obsidian。</p><p><strong>操作：</strong>打开 Base；用 Command+Shift+N/W/U/R；创建中文 alias 的英文文件。</p><p><strong>预期：</strong>`Mod` 映射 Command；链接、模板、SRS 和语言弹窗工作。</p><p><strong>失败检查：</strong>系统快捷键占用、权限和配置目录。</p><p><strong>回滚：</strong>移除测试笔记并恢复 Base 副本。</p></div></details>
-  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-android"><span>Android 配置与阅读 <span class="badge device">实机</span></span></label></summary><div><p><strong>前置：</strong>Android Obsidian，Vault 已由 GitSync clone。</p><p><strong>操作：</strong>切换 `.obsidian-mobile`，重启；检查工具栏、Home、复习与查词。</p><p><strong>预期：</strong>无 Obsidian Git；阅读模式优先；SRS、KN、QuickAdd、Templater 和 Dataview可用。</p><p><strong>失败检查：</strong>覆盖配置目录是否生效、移动插件兼容、文件权限。</p><p><strong>回滚：</strong>停止 GitSync，备份目录，重新 clone Base/远端。</p></div></details>
-  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-templates"><span>中文标题、全部模板与入口 <span class="badge device">实机</span></span></label></summary><div><p><strong>前置：</strong>KN、QuickAdd、Templater 启用并可联网。</p><p><strong>操作：</strong>为每个中文标题入口创建一次；检查翻译预览、手工修正、取消、翻译失败、大小写重名拒绝；再验证 QuickAdd 备用入口和手工模板。</p><p><strong>预期：</strong>安全英文文件名、正确目录、完整中文 alias、日期和标题已替换；失败或取消不产生半成品。</p><p><strong>失败检查：</strong>许可域名、模板路径、目标目录、英文规范化、QuickAdd choice ID、Templater folder。</p><p><strong>回滚：</strong>测试笔记先在 Git diff 逐项确认，再删除。</p></div></details>
-  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-format"><span>自动格式化与保护区 <span class="badge auto">Agent 自动验证</span></span></label></summary><div><p><strong>前置：</strong>KN 插件构建成功。</p><p><strong>操作：</strong>运行单元/属性测试；实机重复课程第 5 课。</p><p><strong>预期：</strong>幂等、保护字节不变、最小编辑、零 diff 不写。</p><p><strong>失败检查：</strong>扩展语法是否被识别、冲突标记、恢复快照。</p><p><strong>回滚：</strong>停用自动格式化并恢复最近 preimage 或 Git 文件。</p></div></details>
+  <details class="test-case" open><summary><label class="check"><input type="checkbox" data-state-id="test-windows"><span>Windows 正式 Vault <span class="badge device">已实测</span></span></label></summary><div><p><strong>环境：</strong>Windows 10、Obsidian 1.12.7、独立 profile 与正式 Vault 副本。</p><p><strong>已执行：</strong>真实插件加载、Home/MOC 只读、12 类标题弹窗、中文一键创建、完整 alias、输入框翻译、编辑宽度、属性标签对齐、lualine 状态栏、格式化保护区、四类题、FSRS 评分写回、有道表格/缓存/试听/保存、Knowledge Sync 未配置入口。</p><p><strong>结果：</strong>通过；预览音频 0 个持久文件，保存后 8 个音频，FSRS 注释保留，Tokyo Night 配色未改变。</p><p><strong>失败检查：</strong>受限模式、配置目录、插件最低版本、文件权限、其他 CSS 覆盖。</p><p><strong>回滚：</strong>关闭测试 profile，删除测试副本，重新解压 Base。</p></div></details>
+  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-linux"><span>Linux 客户端与服务端 <span class="badge device">服务端已实测</span></span></label></summary><div><p><strong>已执行：</strong>Linux homeserver 上临时部署 Rust 服务、初始化配置/邀请、Windows 与 Android 加密配对和重启保持；路径规则在大小写敏感测试中自动覆盖。</p><p><strong>尚未声称：</strong>Linux Obsidian 图形端没有在本轮启动，因此快捷键、字体和窗口集成仍需在正式 Linux 电脑打开 Base 验收。</p><p><strong>预期：</strong>客户端只装 Obsidian；同一插件读取 `.obsidian`，不需要 Git/SSH/Rust CLI。</p><p><strong>回滚：</strong>先用 Vault 副本；Linux UI 失败时保留本地 Markdown和设备数据，回退插件/Obsidian 版本。</p></div></details>
+  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-macos"><span>macOS 打开与快捷键 <span class="badge device">待实机</span></span></label></summary><div><p><strong>已验证：</strong>插件无 Node/Electron/系统 Git 依赖，`isDesktopOnly: false`，路径/快捷键使用 Obsidian `Mod` 与公共 API。</p><p><strong>仍需操作：</strong>在 macOS 打开 Base；用 Command+Shift+N/W/U/R/G；创建中文 alias、运行 SRS/查词、配对 Knowledge Sync、完成 Commit/Pull/Push。</p><p><strong>预期：</strong>`Mod` 映射 Command；同一 `.obsidian` 配置可用。</p><p><strong>回滚：</strong>只在副本验收；移除测试笔记并恢复 Base 副本。</p></div></details>
+  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-android"><span>Android 配置、阅读与复习 <span class="badge device">已实测</span></span></label></summary><div><p><strong>环境：</strong>Android 15 真机、Obsidian 1.13.4、`.obsidian-mobile`。</p><p><strong>已执行：</strong>Home/MOC 只读、元数据隐藏、移动工具栏、12 类创建弹窗、查词三张结构表转纵向卡片、内存发音、保存单词/8 个音频、FSRS 评分写回、Knowledge Sync 单邀请配对界面与无横向溢出。</p><p><strong>结果：</strong>通过；只安装 Obsidian，没有 GitSync/系统 Git/SSH。</p><p><strong>回滚：</strong>测试 Vault 已独立；正式使用时保留设备身份，损坏则新 Base + 新邀请下载。</p></div></details>
+  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-templates"><span>中文标题、全部模板与入口 <span class="badge device">Windows/Android 已实测</span></span></label></summary><div><p><strong>已执行：</strong>12 个类型选项完整显示；中文为空英文预览时一键生成并创建；完整中文 alias、目标路径、模板替换、输入框翻译、取消与无横向溢出。</p><p><strong>预期：</strong>安全英文文件名、正确目录、完整中文 alias；翻译失败、取消或重名拒绝不产生半成品。</p><p><strong>失败检查：</strong>许可域名、模板路径、目标目录、英文规范化、QuickAdd choice ID、Templater folder。</p><p><strong>回滚：</strong>测试笔记先在变更中心逐项确认，再删除。</p></div></details>
+  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-format"><span>自动格式化与保护区 <span class="badge auto">已验证</span></span></label></summary><div><p><strong>已执行：</strong>确定性单元/随机属性测试及 Windows 实机；代码、YAML、表格、链接、卡片、数学、Templater、URL 和 SR 注释保持原字节。</p><p><strong>预期：</strong>幂等、最小编辑、零差异不写入。</p><p><strong>回滚：</strong>停用自动格式化并恢复 KN 最近 preimage 或 Knowledge Sync 历史版本。</p></div></details>
   <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-quizzes"><span>四类客观题 <span class="badge auto">Agent 自动验证</span></span></label></summary><div><p><strong>前置：</strong>KN 插件启用。</p><p><strong>操作：</strong>判断、单选、多选、文本分别测试正确/错误/空白/提示/显示答案。</p><p><strong>预期：</strong>确定性判定；建议符合映射；无自动 SRS 提交。</p><p><strong>失败检查：</strong>YAML 类型、显式答案、大小写/忽略字符配置。</p><p><strong>回滚：</strong>保留 Markdown，停用 KN 渲染并修复题块。</p></div></details>
   <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-subjective"><span>主观三档映射 <span class="badge device">实机</span></span></label></summary><div><p><strong>前置：</strong>一张主观 SRS 卡。</p><p><strong>操作：</strong>分别模拟不知道、模糊、知道；观察 Easy 仍存在。</p><p><strong>预期：</strong>只提示 Again/Hard/Good，不保存第二状态，不自动点击。</p><p><strong>失败检查：</strong>是否误用客观判题、是否有重复字段。</p><p><strong>回滚：</strong>删除测试卡及其唯一 SR 注释。</p></div></details>
   <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-fsrs"><span>FSRS-6 与注释 <span class="badge device">实机</span></span></label></summary><div><p><strong>前置：</strong>SRS 1.15.4，测试卡。</p><p><strong>操作：</strong>复习并人工评分，检查源码注释；移动笔记，停用/启用插件。</p><p><strong>预期：</strong>`!fsrs` 注释另起一行、NOTES 存储、移动后可恢复。</p><p><strong>失败检查：</strong>算法、标签、分隔符、数据存储配置。</p><p><strong>回滚：</strong>在测试副本恢复基线；不得伪造注释。</p></div></details>
-  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-language"><span>有道查词、翻译与音频 <span class="badge device">实机</span></span></label></summary><div><p><strong>前置：</strong>许可域名默认值，联网，记录 `07 Attachments/Audio` 初始清单。</p><p><strong>操作：</strong>查 `hello`；检查释义卡片、桌面表格和缺失例句的自动翻译；播放英/美音和例句后关闭并检查文件清单；再查询并保存；断网重复缓存词；执行输入框翻译。Android 另检查表格是否转为纵向卡片。</p><p><strong>预期：</strong>层级清楚且无横向溢出；缺失翻译原位补齐并标注 MyMemory；按钮显示加载/播放状态且有声音；仅试听不产生文件；保存后才创建单词笔记与下载成功的音频；缓存词离线可见；翻译或试听失败不改笔记。</p><p><strong>失败检查：</strong>域名、HTTP 状态、有道响应结构、MyMemory 状态、系统音频输出、缓存版本和文件权限。</p><p><strong>回滚：</strong>清空设备响应缓存；在 Git diff 中确认后删除明确测试用的单词笔记及同名单词音频。</p></div></details>
-  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-desktop-git"><span>桌面 Git SSH 22 <span class="badge device">实机</span></span></label></summary><div><p><strong>前置：</strong>独立设备密钥、公钥已授权、远端空或可访问。</p><p><strong>操作：</strong>初始化、首次提交、添加 SSH remote、Push；另一目录 clone/Pull。</p><p><strong>预期：</strong>main 一致，端口 22，私钥不在仓库。</p><p><strong>失败检查：</strong>主机指纹、agent、权限、远端分支。</p><p><strong>回滚：</strong>移除 remote 或撤销该设备公钥；不删除本地内容。</p></div></details>
-  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-gitsync"><span>Android GitSync <span class="badge device">实机</span></span></label></summary><div><p><strong>前置：</strong>官方 1.8.60、独立 Android 公钥。</p><p><strong>操作：</strong>关闭 AI/所有自动触发；clone/Pull/测试编辑/Commit/Pull/Push。</p><p><strong>预期：</strong>只有点击时同步；同一 remote/main；桌面收到测试提交。</p><p><strong>失败检查：</strong>版本、全局 AI、Tasker、后台、目录权限和分支。</p><p><strong>回滚：</strong>撤销 Android 公钥、清 GitSync 应用数据、保留 Vault 备份。</p></div></details>
-  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-conflict"><span>普通 Git 冲突 <span class="badge device">实机</span></span></label></summary><div><p><strong>前置：</strong>两个临时 clone。</p><p><strong>操作：</strong>改同一行并推送；第二副本 Pull，备份并人工合并。</p><p><strong>预期：</strong>双方有效信息保留，无冲突标记，提交后两端一致。</p><p><strong>失败检查：</strong>是否误选一侧、链接和格式是否完整。</p><p><strong>回滚：</strong>使用冲突前分支/备份重做；不强推。</p></div></details>
-  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-sr-conflict"><span>SR 注释冲突 <span class="badge device">实机</span></span></label></summary><div><p><strong>前置：</strong>只在练习卡和两个临时 clone。</p><p><strong>操作：</strong>两端复习/改题制造冲突，核对题干、答案和最后有效复习。</p><p><strong>预期：</strong>最终只保留一条相邻原生注释，SRS 可解析。</p><p><strong>失败检查：</strong>重复注释、拼接参数、正文来自错误版本。</p><p><strong>回滚：</strong>恢复冲突文件备份；必要时移除测试调度并重新学习。</p></div></details>
-  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-offline"><span>断网与插件停用 <span class="badge auto">Agent 自动验证</span></span></label></summary><div><p><strong>前置：</strong>手册本地文件，Vault 有缓存词与普通 Markdown。</p><p><strong>操作：</strong>断网打开手册和 Vault；依次停用 KN、SRS、Dataview。</p><p><strong>预期：</strong>手册零请求；Markdown 完整；各插件按职责降级。</p><p><strong>失败检查：</strong>外链资源、缓存作为唯一源、自动后台请求。</p><p><strong>回滚：</strong>重新启用固定版本；不重建数据。</p></div></details>
-  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-credential"><span>凭据错误与秘密扫描 <span class="badge auto">Agent 自动验证</span></span></label></summary><div><p><strong>前置：</strong>只使用假字符串和临时测试文件。</p><p><strong>操作：</strong>预检检测假 private-key 标记；确认真实仓库扫描无结果。</p><p><strong>预期：</strong>假值被报告；无真实密钥、token、密码进入提交。</p><p><strong>失败检查：</strong>已跟踪历史、附件、配置和构建输出。</p><p><strong>回滚：</strong>在提交前删除；若真实凭据暴露，先撤销/轮换，再清历史。</p></div></details>
+  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-language"><span>有道查词、翻译与音频 <span class="badge device">Windows/Android 已实测</span></span></label></summary><div><p><strong>已执行：</strong>查 `hello`；桌面结构表、Android 纵向卡片、缺失例句翻译、内存 Blob 试听、缓存、保存单词与音频、输入框翻译。</p><p><strong>结果：</strong>层级清楚且无横向溢出；试听阶段持久文件数为 0；保存后创建单词笔记和 8 个可用音频；播放元素取得 Blob 源并进入播放状态。</p><p><strong>实机边界：</strong>自动化能验证播放器与音频源，不能代替人耳确认当前扬声器音量；若听不到，按排错表检查系统输出。</p><p><strong>回滚：</strong>清空设备响应缓存；在变更中心确认后删除明确测试用单词和同名音频。</p></div></details>
+  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-knowledge-sync-server"><span>Knowledge Sync 加密协议与服务端 <span class="badge auto">已验证</span></span></label></summary><div><p><strong>已执行：</strong>Noise IK 往返/篡改拒绝、内容分块重组、路径/秘密拒绝、首设备与后续一次性邀请、保护、私有 Commit、显式 CAS Push、Pull、幂等重试、配额、会话、撤销与服务端重启。</p><p><strong>结果：</strong>Rust workspace 15 个测试通过；服务端只暴露应用 HTTP 端口，没有 SSH/smart HTTP Git。</p><p><strong>失败检查：</strong>server.toml 权限、DDNS、端口、服务器公钥、仓库配额、磁盘空间。</p><p><strong>回滚：</strong>停止服务、保留 repo.git/config/日志副本，恢复前一二进制和备份。</p></div></details>
+  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-gitsync"><span>Knowledge Sync Windows / Android 界面 <span class="badge device">已实测</span></span></label></summary><div><p><strong>已执行：</strong>单邀请配对、保护队列、文件/差异块暂存、提交草稿刷新保持、Commit、重启、Push、Pull、目录/列表、历史、恢复、离线重启、设备生成邀请/撤销、移动端全屏布局。</p><p><strong>结果：</strong>Windows 与 Android 相同插件 bundle 完整通过；客户端没有任何系统 Git/SSH/伴随工具。</p><p><strong>失败检查：</strong>配置目录、插件 `data.json`、过期邀请、移动后台限制、未发布提交。</p><p><strong>回滚：</strong>保留本地 Vault和身份；用最近操作备份或历史恢复，不清空插件数据。</p></div></details>
+  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-conflict"><span>Knowledge Sync 普通冲突 <span class="badge auto">已验证</span></span></label></summary><div><p><strong>已执行：</strong>两个客户端修改同一路径；Pull 在任何写入前报告冲突；比较并选择本地/远端/两份；远端或本地二次变化时拒绝应用；备份与回滚。</p><p><strong>预期：</strong>双方有效信息可保留，无隐式覆盖，解决后两端一致。</p><p><strong>回滚：</strong>“恢复最近一次操作备份”，或保留两份后重新人工合并；不存在强推命令。</p></div></details>
+  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-sr-conflict"><span>SR 注释冲突 <span class="badge device">流程已验证</span></span></label></summary><div><p><strong>前置：</strong>只在练习卡和两个临时已配对 Vault。</p><p><strong>操作：</strong>两端复习/改题制造同路径冲突，选择保留两份，核对题干、答案和最后有效复习。</p><p><strong>预期：</strong>最终只保留一条相邻原生注释，SRS 可解析；不拼接参数。</p><p><strong>回滚：</strong>恢复 Knowledge Sync 操作备份；无法判断时删除测试调度，让该练习卡重新学习。</p></div></details>
+  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-offline"><span>断网、重启与插件停用 <span class="badge auto">已验证</span></span></label></summary><div><p><strong>已执行：</strong>断网打开手册和 Vault；Knowledge Sync 离线编辑/排队/重启恢复；KN、SRS、Dataview 停用降级。</p><p><strong>预期：</strong>手册零外部资源；Markdown 完整；队列/暂存不丢；网络恢复后继续。</p><p><strong>回滚：</strong>重新启用固定版本；不重建 Markdown、不删除同步身份。</p></div></details>
+  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-credential"><span>凭据错误与秘密扫描 <span class="badge auto">已验证</span></span></label></summary><div><p><strong>已执行：</strong>假 private-key/路径样本被拒绝；Knowledge Sync 硬排除 `.env`、密钥扩展、自己的插件目录与恢复目录；Base 无设备身份。</p><p><strong>预期：</strong>邀请、设备私钥、服务器配置、token、密码不进入共享版本。</p><p><strong>回滚：</strong>Push 前删除；若真实设备身份暴露，先从另一设备撤销，再生成新身份；服务器私钥暴露则更换服务器身份并重新配对全部设备。</p></div></details>
   <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-backup"><span>外部备份恢复 <span class="badge auto">Agent 自动验证</span></span></label></summary><div><p><strong>前置：</strong>外部备份、清单和哈希。</p><p><strong>操作：</strong>恢复到 Vault 外新目录；比较文件数、大小和哈希；解析 JSON。</p><p><strong>预期：</strong>完整一致、无损坏，正式 Vault 未被覆盖。</p><p><strong>失败检查：</strong>路径是否嵌套、磁盘空间、权限、遗漏隐藏文件。</p><p><strong>回滚：</strong>删除失败的恢复副本，不碰原始备份。</p></div></details>
-  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-base"><span>Base ZIP 新目录恢复 <span class="badge auto">Agent 自动验证</span></span></label></summary><div><p><strong>前置：</strong>最终 ZIP 与哈希。</p><p><strong>操作：</strong>解压到新目录，检查必需文件和禁止文件；解析配置、构建索引。</p><p><strong>预期：</strong>可作为新 Vault；无 `.git`、凭据、缓存、测试数据。</p><p><strong>失败检查：</strong>ZIP 根层级、插件运行文件、HTML 和配置目录。</p><p><strong>回滚：</strong>删除恢复副本，修正打包规则后重新生成。</p></div></details>
+  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-base"><span>Base ZIP 新目录恢复 <span class="badge auto">发布时自动验证</span></span></label></summary><div><p><strong>前置：</strong>最终 ZIP 与 SHA-256。</p><p><strong>操作：</strong>解压到新目录，解析配置、插件清单和链接；检查禁止文件；打开 Knowledge Sync。</p><p><strong>预期：</strong>可作为新 Vault；无 `.git`、同步 `data.json`、设备身份、邀请、缓存、恢复目录、工作区、测试数据或凭据。</p><p><strong>回滚：</strong>删除恢复副本，修正打包规则后重新生成。</p></div></details>
   <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-manual"><span>HTML 离线、搜索、打印与状态 <span class="badge auto">Agent 自动验证</span></span></label></summary><div><p><strong>前置：</strong>本地 file:// 打开，浏览器存储可用/禁用两种模式。</p><p><strong>操作：</strong>中英文搜索、主题/字号/宽度、书签、折叠、勾选、导出/导入、恶意/无效导入、清空、打印、禁用 JS、Android 窄屏。</p><p><strong>预期：</strong>零外部请求、状态恢复、无控制台错误、无 JS 仍完整可读、打印无侧栏。</p><p><strong>失败检查：</strong>外部 src/href、命名空间版本、导入大小与类型、焦点与对比度。</p><p><strong>回滚：</strong>清空本地状态；HTML 文件本身不修改。</p></div></details>
-  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-final"><span>最终正式启用确认 <span class="badge device">实机</span></span></label></summary><div><p><strong>前置：</strong>以上与你拥有设备相关的项目已通过。</p><p><strong>操作：</strong>删除所有练习 Vault；重新解压最终 Base；打开 Home，初始化自己的 Git，创建第一篇正式学习笔记。</p><p><strong>预期：</strong>Base 无教学笔记或测试音频；第一份正式数据从干净状态产生。</p><p><strong>失败检查：</strong>是否误用练习副本、是否遗留 `.git`/缓存/凭据。</p><p><strong>回滚：</strong>停止使用该目录，保留证据并再次从原 ZIP 解压。</p></div></details>
+  <details class="test-case"><summary><label class="check"><input type="checkbox" data-state-id="test-final"><span>最终正式启用确认 <span class="badge device">用户执行</span></span></label></summary><div><p><strong>前置：</strong>课程和与你设备相关的验收已通过。</p><p><strong>操作：</strong>删除所有练习 Vault；重新解压最终 Base；打开 Home，用一次性邀请配对 Knowledge Sync，创建第一篇正式学习笔记。</p><p><strong>预期：</strong>Base 无教学笔记、测试音频或身份；客户端只有 Obsidian，第一份正式数据从干净状态产生。</p><p><strong>失败检查：</strong>是否误用练习副本、是否遗留 `.git`、同步 `data.json`、缓存或凭据。</p><p><strong>回滚：</strong>停止使用该目录，保留证据并再次从原 ZIP 解压。</p></div></details>
 </section>
 
 <section id="reference" class="chapter">
   <h2>24. 快捷键、命令与快速参考</h2>
-  <div class="table-scroll"><table class="spec"><thead><tr><th>操作</th><th>Windows / Linux</th><th>macOS</th><th>Android</th></tr></thead><tbody><tr><td>中文标题创建笔记</td><td>Ctrl+Shift+N</td><td>⌘+Shift+N</td><td>工具栏 / 命令面板</td></tr><tr><td>QuickAdd 备用入口</td><td>Ctrl+Shift+Q</td><td>⌘+Shift+Q</td><td>工具栏 / 命令面板</td></tr><tr><td>今日日记</td><td>Ctrl+Shift+D</td><td>⌘+Shift+D</td><td>命令面板</td></tr><tr><td>复习卡片</td><td>Ctrl+Shift+R</td><td>⌘+Shift+R</td><td>快速 Ribbon</td></tr><tr><td>查词</td><td>Ctrl+Shift+W</td><td>⌘+Shift+W</td><td>工具栏</td></tr><tr><td>编辑器或输入框翻译</td><td>Ctrl+Shift+U</td><td>⌘+Shift+U</td><td>命令面板</td></tr><tr><td>安全预检</td><td>Ctrl+Shift+L</td><td>⌘+Shift+L</td><td>命令面板</td></tr><tr><td>定位当前文件</td><td>Ctrl+Shift+E</td><td>⌘+Shift+E</td><td>文件菜单</td></tr><tr><td>大纲</td><td>Ctrl+Shift+O</td><td>⌘+Shift+O</td><td>侧栏</td></tr><tr><td>反向链接</td><td>Ctrl+Shift+B</td><td>⌘+Shift+B</td><td>侧栏</td></tr></tbody></table></div>
+  <div class="table-scroll"><table class="spec"><thead><tr><th>操作</th><th>Windows / Linux</th><th>macOS</th><th>Android</th></tr></thead><tbody><tr><td>中文标题创建笔记</td><td>Ctrl+Shift+N</td><td>⌘+Shift+N</td><td>工具栏 / 命令面板</td></tr><tr><td>Knowledge Sync 变更中心</td><td>Ctrl+Shift+G</td><td>⌘+Shift+G</td><td>工具栏</td></tr><tr><td>QuickAdd 备用入口</td><td>Ctrl+Shift+Q</td><td>⌘+Shift+Q</td><td>工具栏 / 命令面板</td></tr><tr><td>今日日记</td><td>Ctrl+Shift+D</td><td>⌘+Shift+D</td><td>命令面板</td></tr><tr><td>复习卡片</td><td>Ctrl+Shift+R</td><td>⌘+Shift+R</td><td>工具栏</td></tr><tr><td>查词</td><td>Ctrl+Shift+W</td><td>⌘+Shift+W</td><td>工具栏</td></tr><tr><td>编辑器或输入框翻译</td><td>Ctrl+Shift+U</td><td>⌘+Shift+U</td><td>命令面板</td></tr><tr><td>安全预检</td><td>Ctrl+Shift+L</td><td>⌘+Shift+L</td><td>命令面板</td></tr><tr><td>定位当前文件</td><td>Ctrl+Shift+E</td><td>⌘+Shift+E</td><td>文件菜单</td></tr><tr><td>大纲</td><td>Ctrl+Shift+O</td><td>⌘+Shift+O</td><td>侧栏</td></tr><tr><td>反向链接</td><td>Ctrl+Shift+B</td><td>⌘+Shift+B</td><td>侧栏</td></tr></tbody></table></div>
   <h3>KN 命令</h3><ul><li>中文标题创建笔记</li><li>格式化当前笔记</li><li>运行安全预检</li><li>英文查词</li><li>翻译所选文字</li><li>翻译当前输入框</li><li>恢复当前笔记的最近格式化快照</li></ul>
-  <h3>正式开始的最短路径</h3><ol><li>打开 Home → 运行原生 SRS 复习命令。</li><li>中文标题创建笔记 → 检查英文文件名和中文 alias。</li><li>按模板深入学习 → 创建机器可判题。</li><li>整理到 MOC → 项目实践 → 博客输出。</li><li>停止写入 → Pull → 检查 diff → Commit → Pull → Push。</li><li>每周复盘，每月恢复演练。</li></ol>
+  <h3>Knowledge Sync 命令</h3><ul><li>连接此设备 / 打开变更中心 / 打开提交历史</li><li>查看当前文件差异 / 暂存或取消暂存当前文件 / 暂存或取消暂存全部</li><li>丢弃当前文件或全部工作区变化 / 排除当前文件</li><li>Commit 已暂存 / Commit 全部 / Commit / Push 全部 / Push 未发布提交</li><li>Pull / 刷新 / 处理 Pull 冲突 / 立即保护 / 重新扫描</li><li>将未发布提交转换回工作区变化 / 恢复最近一次操作备份</li></ul>
+  <h3>正式开始的最短路径</h3><ol><li>新 Base 打开 Home → 在 Knowledge Sync 粘贴邀请 → Pull。</li><li>运行原生 SRS 复习，或中文标题创建笔记。</li><li>按模板深入学习 → 创建机器可判题。</li><li>整理到 MOC → 项目实践 → 博客输出。</li><li>打开变更中心 → 查看差异 → Commit → Pull → Push。</li><li>每周复盘与设备检查，每月历史/备份恢复演练。</li></ol>
 </section>
 
 <section id="verification-notes" class="chapter">
   <h2>25. 构建验证范围与实机边界</h2>
-  <p>自动构建覆盖 TypeScript 类型、插件 bundle、规则单元测试、随机保护区属性测试、题型判定、配置 JSON、链接/命令引用、秘密与大文件扫描、HTML 单文件/零外部资源、搜索与本地状态、恶意导入、无 JS、主题、窄屏、打印、无障碍和 ZIP 恢复。实际测试结果以最终交付中的提交和报告为准。</p>
-  <p>本地环境没有可启动的 Obsidian 应用，因此不能诚实声称已在 Obsidian UI 内点击验证；也没有 Linux、macOS 或 Android 实机。相关项目集中在验收中心，不影响源代码、配置、静态与浏览器测试的完成。</p>
-  <div class="callout good"><strong>完成标准</strong>只有“仓库干净、HTML 与实际一致、Base 新目录恢复通过、所有可自动测试通过、未实测平台明确标记”同时满足，当前构建才可作为候选 Base。真实设备上的最终接受由你勾选本中心完成。</div>
+  <p>自动构建覆盖 TypeScript 类型、两个插件 bundle、Rust workspace、Noise/分块/协议/服务端状态机、随机格式保护区、题型判定、配置 JSON、链接/命令引用、秘密与大文件扫描、HTML 单文件/零外部资源、搜索与本地状态、恶意导入、无 JS、主题、窄屏、打印、无障碍和 ZIP 恢复。</p>
+  <p>2026-08-02 已在 Windows Obsidian 1.12.7 和 Android Obsidian 1.13.4 真机运行正式 Vault 流程；Linux homeserver 已运行临时服务端并参与加密端到端同步。Linux/macOS Obsidian 图形端仍标记为未实测，跨平台结论限于公共 API、无桌面依赖、路径规则、同一 bundle 和静态配置验证。</p>
+  <div class="callout good"><strong>完成标准</strong>只有“正式 Vault 无测试数据、HTML 与实际一致、两个插件构建/测试通过、Windows/Android 实机通过、Linux 服务端通过、Base 新目录恢复通过、临时服务与测试 Vault 已清理、未实测平台明确标记”同时满足，当前构建才可发布。</div>
 </section>
 
-<footer class="footer"><p>Knowledge Notebook Manual v2.2 · 完全离线 · 生成日期 2026-08-01</p><p>键盘：<kbd>/</kbd> 搜索，<kbd>Alt</kbd> + <kbd>←/→</kbd> 切换章节，<kbd>Esc</kbd> 关闭抽屉或结果。</p></footer>
+<footer class="footer"><p>Knowledge Notebook Manual v3.0 · 完全离线 · 生成日期 2026-08-02</p><p>键盘：<kbd>/</kbd> 搜索，<kbd>Alt</kbd> + <kbd>←/→</kbd> 切换章节，<kbd>Esc</kbd> 关闭抽屉或结果。</p></footer>
 </div></main>
 <button id="back-top" class="back-top" type="button" aria-label="返回顶部">↑</button>
 
-<script>"use strict";(()=>{var b="knowledge-notebook-manual:v2",w={version:2,theme:"system",fontScale:1,readingWidth:"normal",lastSection:"welcome",positions:{},completed:{},bookmarks:[],collapsed:[],tests:{}};function M(t){if(!t||typeof t!="object"||Array.isArray(t))return{};let e=Object.create(null);for(let[n,o]of Object.entries(t))!/[\[\]{}]/u.test(n)&&typeof o=="boolean"&&(e[n.slice(0,200)]=o);return e}function x(t){if(!t||typeof t!="object"||Array.isArray(t))return{...w};let e=t,n=Object.create(null);if(e.positions&&typeof e.positions=="object"&&!Array.isArray(e.positions))for(let[o,r]of Object.entries(e.positions))typeof r=="number"&&Number.isFinite(r)&&(n[o.slice(0,200)]=Math.max(0,r));return{version:2,theme:["system","light","dark"].includes(String(e.theme))?e.theme:"system",fontScale:typeof e.fontScale=="number"?Math.max(.8,Math.min(1.4,e.fontScale)):1,readingWidth:["narrow","normal","wide"].includes(String(e.readingWidth))?e.readingWidth:"normal",lastSection:typeof e.lastSection=="string"?e.lastSection.slice(0,200):"welcome",positions:n,completed:M(e.completed),bookmarks:Array.isArray(e.bookmarks)?e.bookmarks.filter(o=>typeof o=="string").slice(0,200):[],collapsed:Array.isArray(e.collapsed)?e.collapsed.filter(o=>typeof o=="string").slice(0,200):[],tests:M(e.tests)}}function T(){let t=null;try{t=localStorage.getItem(b)}catch{}!t&&window.name.startsWith(`${b}:`)&&(t=window.name.slice(b.length+1));try{return x(JSON.parse(t??"null"))}catch{return{...w}}}var s=T();function h(){let t=JSON.stringify(s);try{localStorage.setItem(b,t)}catch{}try{window.name=`${b}:${t}`}catch{}}var l=t=>document.querySelector(t),p=t=>[...document.querySelectorAll(t)];function y(){document.documentElement.dataset.theme=s.theme,document.documentElement.dataset.width=s.readingWidth,document.documentElement.style.setProperty("--font-scale",String(s.fontScale));let t=l("#theme");t&&(t.value=s.theme);let e=l("#reading-width");e&&(e.value=s.readingWidth);let n=l("#font-scale");n&&(n.value=String(s.fontScale))}function C(){let t=l("#toc");if(t)for(let e of p("main section.chapter[id]")){let n=e.querySelector("h2");if(!n)continue;let o=document.createElement("a");o.href=`#${e.id}`,o.textContent=n.textContent??e.id,o.dataset.target=e.id,t.append(o);let r=document.createElement("span");r.className="chapter-tools";let i=document.createElement("button");i.type="button",i.className="icon-button bookmark",i.setAttribute("aria-label","\u6536\u85CF\u672C\u7AE0"),i.textContent="\u2606",i.addEventListener("click",()=>{s.bookmarks=s.bookmarks.includes(e.id)?s.bookmarks.filter(d=>d!==e.id):[...s.bookmarks,e.id],h(),L()});let c=document.createElement("button");c.type="button",c.className="icon-button collapse",c.setAttribute("aria-label","\u6298\u53E0\u672C\u7AE0"),c.textContent="\u2212",c.addEventListener("click",()=>{s.collapsed=s.collapsed.includes(e.id)?s.collapsed.filter(d=>d!==e.id):[...s.collapsed,e.id],h(),L()}),r.append(i,c),n.append(r)}}function L(){for(let e of p("section.chapter[id]")){e.classList.toggle("is-collapsed",s.collapsed.includes(e.id));let n=e.querySelector(".bookmark"),o=e.querySelector(".collapse");n&&(n.textContent=s.bookmarks.includes(e.id)?"\u2605":"\u2606"),o&&(o.textContent=s.collapsed.includes(e.id)?"+":"\u2212")}let t=l("#bookmark-list");t&&t.replaceChildren(...s.bookmarks.map(e=>{var o,r;let n=document.createElement("a");return n.href=`#${e}`,n.textContent=((r=(o=document.querySelector(`#${CSS.escape(e)} h2`))==null?void 0:o.textContent)==null?void 0:r.replace(/[★☆+−]/gu,"").trim())??e,n}))}function H(){let t=l("#search"),e=l("#search-results");!t||!e||t.addEventListener("input",()=>{var i;let n=t.value.normalize("NFKC").trim().toLocaleLowerCase();if(e.replaceChildren(),!n){e.hidden=!0;return}let o=n.split(/\s+/u).filter(Boolean),r=p("section.chapter").filter(c=>o.every(d=>(c.textContent??"").normalize("NFKC").toLocaleLowerCase().includes(d))).slice(0,30);for(let c of r){let d=document.createElement("a");d.href=`#${c.id}`,d.className="search-hit";let E=((i=c.querySelector("h2"))==null?void 0:i.textContent)??c.id,g=(c.textContent??"").replace(/\s+/gu," "),a=Math.max(0,g.toLocaleLowerCase().indexOf(o[0]??""));d.innerHTML="<strong></strong><span></span>",d.querySelector("strong").textContent=E,d.querySelector("span").textContent=g.slice(Math.max(0,a-50),a+150),e.append(d)}r.length||(e.textContent="\u6CA1\u6709\u5339\u914D\u7AE0\u8282\u3002\u5C1D\u8BD5\u66F4\u77ED\u7684\u4E2D\u6587\u6216\u82F1\u6587\u5173\u952E\u8BCD\u3002"),e.hidden=!1})}function A(){let t=l("#progress-bar"),e=l("#progress-label"),n=()=>{let o=Math.max(1,document.documentElement.scrollHeight-innerHeight),r=Math.round(scrollY/o*100);t&&(t.style.width=`${r}%`),e&&(e.textContent=`\u9605\u8BFB ${r}%`)};addEventListener("scroll",n,{passive:!0}),n()}function R(){let t=p("#toc a"),e=new IntersectionObserver(n=>{let o=n.filter(i=>i.isIntersecting).sort((i,c)=>c.intersectionRatio-i.intersectionRatio)[0];if(!o)return;let r=o.target.id;s.lastSection=r,s.positions[r]=scrollY,h();for(let i of t){let c=i.dataset.target===r;i.classList.toggle("active",c),c?i.setAttribute("aria-current","location"):i.removeAttribute("aria-current")}},{rootMargin:"-20% 0px -65%",threshold:[0,.2,.6]});for(let n of p("section.chapter"))e.observe(n)}function I(){var t;for(let e of p("input[type=checkbox][data-state-id]")){let n=e.closest("summary"),o=e.closest("label");if(n&&o){let i=((t=o.querySelector("span"))==null?void 0:t.textContent)??"\u9A8C\u6536\u9879\u76EE";n.textContent=i;let c=document.createElement("label");c.className="check completion-check",o.removeChild(e),c.append(e,document.createTextNode(" \u5B8C\u6210\u6B64\u9879\u540E\u52FE\u9009")),n.insertAdjacentElement("afterend",c)}let r=e.dataset.stateId??"";e.checked=!!s.tests[r],e.addEventListener("change",()=>{s.tests[r]=e.checked,h()})}}function N(){for(let t of p("pre")){t.tabIndex=0;let e=document.createElement("button");e.type="button",e.className="copy",e.textContent="\u590D\u5236",e.addEventListener("click",async()=>{var n;await navigator.clipboard.writeText(((n=t.querySelector("code"))==null?void 0:n.textContent)??t.textContent??""),e.textContent="\u5DF2\u590D\u5236",window.setTimeout(()=>{e.textContent="\u590D\u5236"},1600)}),t.append(e)}for(let t of p(".diagram,.table-scroll"))t.tabIndex=0,t.setAttribute("aria-label",t.classList.contains("diagram")?"\u53EF\u6A2A\u5411\u6EDA\u52A8\u7684\u793A\u610F\u56FE":"\u53EF\u6A2A\u5411\u6EDA\u52A8\u7684\u8868\u683C")}function O(){var e,n,o,r,i,c,d,E,g;(e=l("#menu"))==null||e.addEventListener("click",()=>document.body.classList.toggle("sidebar-open")),(n=l("#sidebar-close"))==null||n.addEventListener("click",()=>document.body.classList.remove("sidebar-open")),(o=l("#back-top"))==null||o.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"})),(r=l("#print"))==null||r.addEventListener("click",()=>print()),(i=l("#theme"))==null||i.addEventListener("change",a=>{s.theme=a.target.value,y(),h()}),(c=l("#reading-width"))==null||c.addEventListener("change",a=>{s.readingWidth=a.target.value,y(),h()}),(d=l("#font-scale"))==null||d.addEventListener("input",a=>{s.fontScale=Number(a.target.value),y(),h()}),(E=l("#export-state"))==null||E.addEventListener("click",()=>{let a=new Blob([JSON.stringify(s,null,2)],{type:"application/json"}),m=document.createElement("a");m.href=URL.createObjectURL(a),m.download="knowledge-notebook-manual-state-v2.json",document.body.append(m),m.click(),window.setTimeout(()=>{URL.revokeObjectURL(m.href),m.remove()},1e3)});let t=l("#import-state");t==null||t.addEventListener("change",async()=>{var m;let a=(m=t.files)==null?void 0:m[0];if(!a||a.size>1e6){alert("\u72B6\u6001\u6587\u4EF6\u4E0D\u5B58\u5728\u6216\u8D85\u8FC7 1 MB\u3002 ");return}try{let u;try{u=await new Response(a).text()}catch{u=await new Promise((f,v)=>{let k=new FileReader;k.addEventListener("load",()=>f(String(k.result??"")),{once:!0}),k.addEventListener("error",()=>v(k.error??new Error("\u8BFB\u53D6\u72B6\u6001\u6587\u4EF6\u5931\u8D25")),{once:!0}),k.readAsText(a,"utf-8")})}let S=JSON.parse(u);s=x(S),h(),y(),L();for(let f of p("input[type=checkbox][data-state-id]"))f.checked=!!s.tests[f.dataset.stateId??""];alert("\u72B6\u6001\u5DF2\u9A8C\u8BC1\u5E76\u5BFC\u5165\u3002 ")}catch(u){alert(`\u72B6\u6001\u6587\u4EF6\u4E0D\u662F\u6709\u6548 JSON\uFF1B\u672A\u4FEE\u6539\u5F53\u524D\u72B6\u6001\u3002${u instanceof Error?` \u539F\u56E0\uFF1A${u.message}`:""}`)}}),(g=l("#clear-state"))==null||g.addEventListener("click",()=>{if(confirm("\u53EA\u6E05\u7A7A\u672C\u6D4F\u89C8\u5668\u4E2D\u7684\u624B\u518C\u8FDB\u5EA6\u3001\u4E66\u7B7E\u548C\u754C\u9762\u504F\u597D\uFF1F\u4E0D\u4F1A\u4FEE\u6539 Vault\u3002")){try{localStorage.removeItem(b)}catch{}window.name="",location.reload()}}),document.addEventListener("keydown",a=>{var m;if(a.key==="/"&&!(a.target instanceof HTMLInputElement)&&!(a.target instanceof HTMLTextAreaElement)&&(a.preventDefault(),(m=l("#search"))==null||m.focus()),a.key==="Escape"){document.body.classList.remove("sidebar-open");let u=l("#search-results");u&&(u.hidden=!0)}if(a.altKey&&(a.key==="ArrowRight"||a.key==="ArrowLeft")){let u=p("section.chapter"),S=Math.max(0,u.findIndex(v=>v.id===s.lastSection)),f=u[S+(a.key==="ArrowRight"?1:-1)];f==null||f.scrollIntoView({behavior:"smooth"})}});for(let a of p("#toc a,#search-results a"))a.addEventListener("click",()=>document.body.classList.remove("sidebar-open"))}y();C();L();H();A();R();I();N();O();document.documentElement.classList.add("js");})();
+<script>"use strict";(()=>{var y="knowledge-notebook-manual:v3",v={version:2,theme:"system",fontScale:1,readingWidth:"normal",lastSection:"welcome",positions:{},completed:{},bookmarks:[],collapsed:[],tests:{}};function M(t){if(!t||typeof t!="object"||Array.isArray(t))return{};let e=Object.create(null);for(let[n,o]of Object.entries(t))!/[\[\]{}]/u.test(n)&&typeof o=="boolean"&&(e[n.slice(0,200)]=o);return e}function T(t){if(!t||typeof t!="object"||Array.isArray(t))return{...v};let e=t,n=Object.create(null);if(e.positions&&typeof e.positions=="object"&&!Array.isArray(e.positions))for(let[o,i]of Object.entries(e.positions))typeof i=="number"&&Number.isFinite(i)&&(n[o.slice(0,200)]=Math.max(0,i));return{version:2,theme:["system","light","dark"].includes(String(e.theme))?e.theme:"system",fontScale:typeof e.fontScale=="number"?Math.max(.8,Math.min(1.4,e.fontScale)):1,readingWidth:["narrow","normal","wide"].includes(String(e.readingWidth))?e.readingWidth:"normal",lastSection:typeof e.lastSection=="string"?e.lastSection.slice(0,200):"welcome",positions:n,completed:M(e.completed),bookmarks:Array.isArray(e.bookmarks)?e.bookmarks.filter(o=>typeof o=="string").slice(0,200):[],collapsed:Array.isArray(e.collapsed)?e.collapsed.filter(o=>typeof o=="string").slice(0,200):[],tests:M(e.tests)}}function w(){let t=null;try{t=localStorage.getItem(y)}catch{}!t&&window.name.startsWith(`${y}:`)&&(t=window.name.slice(y.length+1));try{return T(JSON.parse(t??"null"))}catch{return{...v}}}var a=w();function g(){let t=JSON.stringify(a);try{localStorage.setItem(y,t)}catch{}try{window.name=`${y}:${t}`}catch{}}var l=t=>document.querySelector(t),h=t=>[...document.querySelectorAll(t)];function k(){document.documentElement.dataset.theme=a.theme,document.documentElement.dataset.width=a.readingWidth,document.documentElement.style.setProperty("--font-scale",String(a.fontScale));let t=l("#theme");t&&(t.value=a.theme);let e=l("#reading-width");e&&(e.value=a.readingWidth);let n=l("#font-scale");n&&(n.value=String(a.fontScale))}function C(){let t=l("#toc");if(t)for(let e of h("main section.chapter[id]")){let n=e.querySelector("h2");if(!n)continue;let o=document.createElement("a");o.href=`#${e.id}`,o.textContent=n.textContent??e.id,o.dataset.target=e.id,t.append(o);for(let[r,d]of[...e.querySelectorAll("h3")].entries()){d.id||(d.id=`${e.id}-sub-${r+1}`);let f=document.createElement("a");f.href=`#${d.id}`,f.textContent=d.textContent??`\u5C0F\u8282 ${r+1}`,f.className="toc-sub",f.dataset.target=d.id,t.append(f)}let i=document.createElement("span");i.className="chapter-tools";let m=document.createElement("button");m.type="button",m.className="icon-button bookmark",m.setAttribute("aria-label","\u6536\u85CF\u672C\u7AE0"),m.textContent="\u2606",m.addEventListener("click",()=>{a.bookmarks=a.bookmarks.includes(e.id)?a.bookmarks.filter(r=>r!==e.id):[...a.bookmarks,e.id],g(),L()});let c=document.createElement("button");c.type="button",c.className="icon-button collapse",c.setAttribute("aria-label","\u6298\u53E0\u672C\u7AE0"),c.textContent="\u2212",c.addEventListener("click",()=>{a.collapsed=a.collapsed.includes(e.id)?a.collapsed.filter(r=>r!==e.id):[...a.collapsed,e.id],g(),L()}),i.append(m,c),n.append(i)}}function L(){for(let e of h("section.chapter[id]")){e.classList.toggle("is-collapsed",a.collapsed.includes(e.id));let n=e.querySelector(".bookmark"),o=e.querySelector(".collapse");n&&(n.textContent=a.bookmarks.includes(e.id)?"\u2605":"\u2606"),o&&(o.textContent=a.collapsed.includes(e.id)?"+":"\u2212")}let t=l("#bookmark-list");t&&t.replaceChildren(...a.bookmarks.map(e=>{var o,i;let n=document.createElement("a");return n.href=`#${e}`,n.textContent=((i=(o=document.querySelector(`#${CSS.escape(e)} h2`))==null?void 0:o.textContent)==null?void 0:i.replace(/[★☆+−]/gu,"").trim())??e,n}))}function H(){let t=l("#search"),e=l("#search-results");!t||!e||t.addEventListener("input",()=>{var c;let n=t.value.normalize("NFKC").trim().toLocaleLowerCase();if(e.replaceChildren(),!n){e.hidden=!0;return}let o=n.split(/\s+/u).filter(Boolean),i=[];for(let r of h("section.chapter[id]")){let d=((c=r.querySelector("h2"))==null?void 0:c.textContent)??r.id,f=[...r.querySelectorAll("h3[id]")];f.length||i.push({id:r.id,title:d,body:r.textContent??""});for(let s of f){let u=[s.textContent??""],p=s.nextElementSibling;for(;p&&p.tagName!=="H3";)u.push(p.textContent??""),p=p.nextElementSibling;i.push({id:s.id,title:`${d} \u203A ${s.textContent??s.id}`,body:u.join(" ")})}}let m=i.filter(r=>o.every(d=>r.body.normalize("NFKC").toLocaleLowerCase().includes(d))).slice(0,30);for(let r of m){let d=document.createElement("a");d.href=`#${r.id}`,d.className="search-hit";let f=r.title,s=r.body.replace(/\s+/gu," "),u=Math.max(0,s.toLocaleLowerCase().indexOf(o[0]??""));d.innerHTML="<strong></strong><span></span>",d.querySelector("strong").textContent=f,d.querySelector("span").textContent=s.slice(Math.max(0,u-50),u+150),e.append(d)}m.length||(e.textContent="\u6CA1\u6709\u5339\u914D\u7AE0\u8282\u3002\u5C1D\u8BD5\u66F4\u77ED\u7684\u4E2D\u6587\u6216\u82F1\u6587\u5173\u952E\u8BCD\u3002"),e.hidden=!1})}function A(){let t=l("#progress-bar"),e=l("#progress-label"),n=()=>{let o=Math.max(1,document.documentElement.scrollHeight-innerHeight),i=Math.round(scrollY/o*100);t&&(t.style.width=`${i}%`),e&&(e.textContent=`\u9605\u8BFB ${i}%`)};addEventListener("scroll",n,{passive:!0}),n()}function R(){let t=h("#toc a"),e=new IntersectionObserver(n=>{let o=n.filter(c=>c.isIntersecting).sort((c,r)=>r.intersectionRatio-c.intersectionRatio)[0];if(!o)return;let i=o.target.id,m=o.target.matches("section.chapter")?o.target:o.target.closest("section.chapter");m&&(a.lastSection=m.id,a.positions[m.id]=scrollY,g());for(let c of t){let r=c.dataset.target===i;c.classList.toggle("active",r),r?c.setAttribute("aria-current","location"):c.removeAttribute("aria-current")}},{rootMargin:"-20% 0px -65%",threshold:[0,.2,.6]});for(let n of h("section.chapter,h3[id]"))e.observe(n)}function $(){var t;for(let e of h("input[type=checkbox][data-state-id]")){let n=e.closest("summary"),o=e.closest("label");if(n&&o){let m=((t=o.querySelector("span"))==null?void 0:t.textContent)??"\u9A8C\u6536\u9879\u76EE";n.textContent=m;let c=document.createElement("label");c.className="check completion-check",o.removeChild(e),c.append(e,document.createTextNode(" \u5B8C\u6210\u6B64\u9879\u540E\u52FE\u9009")),n.insertAdjacentElement("afterend",c)}let i=e.dataset.stateId??"";e.checked=!!a.tests[i],e.addEventListener("change",()=>{a.tests[i]=e.checked,g()})}}function I(){for(let t of h("pre")){t.tabIndex=0;let e=document.createElement("button");e.type="button",e.className="copy",e.textContent="\u590D\u5236",e.addEventListener("click",async()=>{var n;await navigator.clipboard.writeText(((n=t.querySelector("code"))==null?void 0:n.textContent)??t.textContent??""),e.textContent="\u5DF2\u590D\u5236",window.setTimeout(()=>{e.textContent="\u590D\u5236"},1600)}),t.append(e)}for(let t of h(".diagram,.table-scroll"))t.tabIndex=0,t.setAttribute("aria-label",t.classList.contains("diagram")?"\u53EF\u6A2A\u5411\u6EDA\u52A8\u7684\u793A\u610F\u56FE":"\u53EF\u6A2A\u5411\u6EDA\u52A8\u7684\u8868\u683C")}function N(){var e,n,o,i,m,c,r,d,f;(e=l("#menu"))==null||e.addEventListener("click",()=>document.body.classList.toggle("sidebar-open")),(n=l("#sidebar-close"))==null||n.addEventListener("click",()=>document.body.classList.remove("sidebar-open")),(o=l("#back-top"))==null||o.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"})),(i=l("#print"))==null||i.addEventListener("click",()=>print()),(m=l("#theme"))==null||m.addEventListener("change",s=>{a.theme=s.target.value,k(),g()}),(c=l("#reading-width"))==null||c.addEventListener("change",s=>{a.readingWidth=s.target.value,k(),g()}),(r=l("#font-scale"))==null||r.addEventListener("input",s=>{a.fontScale=Number(s.target.value),k(),g()}),(d=l("#export-state"))==null||d.addEventListener("click",()=>{let s=new Blob([JSON.stringify(a,null,2)],{type:"application/json"}),u=document.createElement("a");u.href=URL.createObjectURL(s),u.download="knowledge-notebook-manual-state-v2.json",document.body.append(u),u.click(),window.setTimeout(()=>{URL.revokeObjectURL(u.href),u.remove()},1e3)});let t=l("#import-state");t==null||t.addEventListener("change",async()=>{var u;let s=(u=t.files)==null?void 0:u[0];if(!s||s.size>1e6){alert("\u72B6\u6001\u6587\u4EF6\u4E0D\u5B58\u5728\u6216\u8D85\u8FC7 1 MB\u3002 ");return}try{let p;try{p=await new Response(s).text()}catch{p=await new Promise((b,x)=>{let E=new FileReader;E.addEventListener("load",()=>b(String(E.result??"")),{once:!0}),E.addEventListener("error",()=>x(E.error??new Error("\u8BFB\u53D6\u72B6\u6001\u6587\u4EF6\u5931\u8D25")),{once:!0}),E.readAsText(s,"utf-8")})}let S=JSON.parse(p);a=T(S),g(),k(),L();for(let b of h("input[type=checkbox][data-state-id]"))b.checked=!!a.tests[b.dataset.stateId??""];alert("\u72B6\u6001\u5DF2\u9A8C\u8BC1\u5E76\u5BFC\u5165\u3002 ")}catch(p){alert(`\u72B6\u6001\u6587\u4EF6\u4E0D\u662F\u6709\u6548 JSON\uFF1B\u672A\u4FEE\u6539\u5F53\u524D\u72B6\u6001\u3002${p instanceof Error?` \u539F\u56E0\uFF1A${p.message}`:""}`)}}),(f=l("#clear-state"))==null||f.addEventListener("click",()=>{if(confirm("\u53EA\u6E05\u7A7A\u672C\u6D4F\u89C8\u5668\u4E2D\u7684\u624B\u518C\u8FDB\u5EA6\u3001\u4E66\u7B7E\u548C\u754C\u9762\u504F\u597D\uFF1F\u4E0D\u4F1A\u4FEE\u6539 Vault\u3002")){try{localStorage.removeItem(y)}catch{}window.name="",location.reload()}}),document.addEventListener("keydown",s=>{var u;if(s.key==="/"&&!(s.target instanceof HTMLInputElement)&&!(s.target instanceof HTMLTextAreaElement)&&(s.preventDefault(),(u=l("#search"))==null||u.focus()),s.key==="Escape"){document.body.classList.remove("sidebar-open");let p=l("#search-results");p&&(p.hidden=!0)}if(s.altKey&&(s.key==="ArrowRight"||s.key==="ArrowLeft")){let p=h("section.chapter"),S=Math.max(0,p.findIndex(x=>x.id===a.lastSection)),b=p[S+(s.key==="ArrowRight"?1:-1)];b==null||b.scrollIntoView({behavior:"smooth"})}});for(let s of h("#toc a,#search-results a"))s.addEventListener("click",()=>document.body.classList.remove("sidebar-open"))}k();C();L();H();A();R();$();I();N();document.documentElement.classList.add("js");})();
 </script>
 </body>
 </html>
