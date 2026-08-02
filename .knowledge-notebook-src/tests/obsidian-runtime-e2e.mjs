@@ -37,6 +37,25 @@ for (const id of ["dataview", "obsidian-spaced-repetition", "quickadd", "templat
 assert(!baseline.syncConfigured && !baseline.syncIdentity, "Base Vault contains a server address or device identity");
 await cleanupPreviousArtifacts();
 
+const dailyDate = await page.evaluate(() => window.moment().format("YYYY-MM-DD"));
+const dailyChineseDate = await page.evaluate(() => window.moment().format("YYYY年MM月DD日"));
+const dailyPath = `08 Journal/Daily/${dailyDate.slice(0, 4)}/${dailyDate}.md`;
+await page.evaluate(async (path) => {
+  const existing = globalThis.app.vault.getFileByPath(path);
+  if (existing) await globalThis.app.vault.delete(existing, true);
+  globalThis.app.commands.executeCommandById("daily-notes");
+}, dailyPath);
+await page.waitForFunction((path) => globalThis.app.workspace.getActiveFile()?.path === path, dailyPath, { timeout: 15_000 });
+const dailyText = await readVaultFile(dailyPath);
+assert(!/<%|\{\{date:/u.test(dailyText), `Daily Notes left an unresolved template variable: ${dailyText.slice(0, 300)}`);
+assert(dailyText.includes(`  - ${dailyChineseDate}`), "Daily Notes did not expand the Chinese date alias");
+assert(dailyText.includes(`created: ${dailyDate}`), "Daily Notes did not expand the created date");
+assert(dailyText.includes(`# ${dailyDate}`), "Daily Notes did not expand the heading date");
+await page.evaluate(async (path) => {
+  const file = globalThis.app.vault.getFileByPath(path);
+  if (file) await globalThis.app.vault.delete(file, true);
+}, dailyPath);
+
 await openFile("Home.md", "preview");
 await page.locator(".markdown-preview-view").last().waitFor({ state: "visible" });
 await page.waitForTimeout(1_500);

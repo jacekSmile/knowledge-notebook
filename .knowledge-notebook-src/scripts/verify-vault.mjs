@@ -140,6 +140,20 @@ for (const file of markdown) {
 for (const dataPath of [".obsidian/plugins/quickadd/data.json", ".obsidian-mobile/plugins/quickadd/data.json"]) {
   const data = JSON.parse(await readFile(resolve(vault, dataPath), "utf8"));
   for (const choice of data.choices) if (choice.templatePath && !paths.includes(choice.templatePath)) throw new Error(`missing QuickAdd template: ${choice.templatePath}`);
+  const dailyCapture = data.choices.find((choice) => choice.id === "kn-capture");
+  if (dailyCapture?.createFileIfItDoesntExist?.template !== "06 Templates/Daily Note Template.md") throw new Error(`${dataPath}: daily capture template mismatch`);
+}
+
+const dailyTemplate = await readFile(resolve(vault, "06 Templates/Daily Note Template.md"), "utf8");
+if (dailyTemplate.includes("<%")) throw new Error("Daily Note template must use native Daily Notes variables, not Templater syntax");
+for (const token of ["{{date:YYYY年MM月DD日}}", "{{date:YYYY-MM-DD}}"]) {
+  if (!dailyTemplate.includes(token)) throw new Error(`Daily Note native date variable missing: ${token}`);
+}
+for (const configDir of [".obsidian", ".obsidian-mobile"]) {
+  const dailyNotes = JSON.parse(await readFile(resolve(vault, configDir, "daily-notes.json"), "utf8"));
+  if (dailyNotes.template !== "06 Templates/Daily Note Template.md" || dailyNotes.folder !== "08 Journal/Daily" || dailyNotes.format !== "YYYY/YYYY-MM-DD") throw new Error(`${configDir}: Daily Notes routing mismatch`);
+  const templater = JSON.parse(await readFile(resolve(vault, configDir, "plugins/templater-obsidian/data.json"), "utf8"));
+  if (templater.trigger_on_file_creation !== false) throw new Error(`${configDir}: Templater must not process every newly created file`);
 }
 
 const customRuntime = await readFile(resolve(vault, ".obsidian/plugins/knowledge-notebook-tools/main.js"), "utf8");
