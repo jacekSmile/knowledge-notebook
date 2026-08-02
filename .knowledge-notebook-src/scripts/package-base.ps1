@@ -1,6 +1,6 @@
 param(
   [string]$VaultRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")),
-  [string]$Version = "3.0.1",
+  [string]$Version = "3.0.2",
   [string]$OutputPath = ""
 )
 
