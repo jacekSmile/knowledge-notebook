@@ -87,7 +87,7 @@ npm run verify
 生成经过解压回验的 Base：
 
 ```powershell
-pwsh -File scripts/package-base.ps1 -Version 3.0.2
+pwsh -File scripts/package-base.ps1 -Version 3.0.3
 ```
 
 每个版本标签都会由 GitHub Actions 重新构建、验证、打包并发布 ZIP、HTML 与 SHA-256 文件；发布资产不是手工压缩上传的文件。
