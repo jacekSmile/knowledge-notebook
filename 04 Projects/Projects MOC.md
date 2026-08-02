@@ -12,7 +12,7 @@ cssclasses:
 
 # Projects MOC
 
-## Active
+## 进行中
 
 ```dataview
 TABLE WITHOUT ID file.link AS "项目", aliases[0] AS "中文", next_action AS "下一步", repository AS "仓库", file.mtime AS "更新"
@@ -21,7 +21,7 @@ WHERE status = "active"
 SORT file.mtime DESC
 ```
 
-## Paused
+## 已暂停
 
 ```dataview
 TABLE WITHOUT ID file.link AS "项目", aliases[0] AS "中文", next_action AS "下一步", file.mtime AS "更新"
@@ -30,7 +30,7 @@ WHERE status = "paused"
 SORT file.mtime DESC
 ```
 
-## Done
+## 已完成
 
 ```dataview
 TABLE WITHOUT ID file.link AS "项目", aliases[0] AS "中文", repository AS "仓库", file.mtime AS "完成时间"
@@ -39,7 +39,7 @@ WHERE status = "done"
 SORT file.mtime DESC
 ```
 
-## Open tasks
+## 待办任务
 
 ```dataview
 TASK

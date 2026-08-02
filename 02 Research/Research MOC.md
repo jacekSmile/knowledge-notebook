@@ -12,7 +12,7 @@ cssclasses:
 
 # Research MOC
 
-## Topics
+## 研究主题
 
 ```dataview
 TABLE WITHOUT ID file.link AS "主题", aliases[0] AS "中文", file.mtime AS "更新"
@@ -20,7 +20,7 @@ FROM "02 Research/Topics"
 SORT file.mtime DESC
 ```
 
-## Papers
+## 论文
 
 ```dataview
 TABLE WITHOUT ID file.link AS "论文", aliases[0] AS "中文", year AS "年份", status AS "状态", source AS "来源", file.mtime AS "更新"
@@ -28,7 +28,7 @@ FROM "02 Research/Papers"
 SORT file.mtime DESC
 ```
 
-## Open tasks
+## 待办任务
 
 ```dataview
 TASK

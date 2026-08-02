@@ -11,7 +11,7 @@ cssclasses:
 
 # Review Hub
 
-## Card sources
+## 卡片来源
 
 ```dataview
 TABLE WITHOUT ID file.link AS "笔记", aliases[0] AS "中文", file.mtime AS "更新"

@@ -10,25 +10,25 @@ source:
 
 # <% tp.file.title %>
 
-## Original context
+## 原始语境
 
 
 
-## My understanding in Chinese
+## 我的中文理解
 
 
 
-## Vocabulary
+## 词汇
 
 | Word or phrase | Meaning in context | Pronunciation | My sentence |
 | --- | --- | --- | --- |
 
-## Grammar pattern
+## 语法模式
 
 
 
-## Rewrite practice
+## 改写练习
 
 
 
-## Review cards
+## 复习卡片

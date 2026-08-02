@@ -9,12 +9,12 @@ source:
 
 # <% tp.file.title %>
 
-## Capture
+## 捕获
 
 
 
-## Why it matters
+## 为什么重要
 
 
 
-## Next action
+## 下一步行动

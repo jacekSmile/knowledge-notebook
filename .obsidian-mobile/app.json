@@ -23,7 +23,7 @@
   "promptDelete": true,
   "showUnsupportedFiles": false,
   "userIgnoreFilters": ["07 Attachments/"],
-  "vimMode": false,
+  "vimMode": true,
   "showLineNumber": false,
   "propertiesInDocument": "visible",
   "mobileQuickRibbonItem": "obsidian-spaced-repetition:srs-review-flashcards",

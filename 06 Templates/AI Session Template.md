@@ -9,21 +9,21 @@ model:
 
 # <% tp.file.title %>
 
-## My question and supplied context
+## 我的问题与提供的上下文
 
 
 
-## Candidate output
+## 候选输出
 
 
 
-## Verification log
+## 验证记录
 
 | Claim | Source or experiment | Result |
 | --- | --- | --- |
 
-## Retained knowledge
+## 保留的知识
 
 
 
-## Rejected or uncertain content
+## 已拒绝或不确定的内容

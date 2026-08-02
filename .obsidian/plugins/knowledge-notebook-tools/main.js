@@ -5267,6 +5267,9 @@ var import_obsidian2 = require("obsidian");
 var NOTE_BLUEPRINTS = [
   { id: "inbox", label: "Inbox \u5FEB\u901F\u8BB0\u5F55", folder: "00 Inbox", template: "06 Templates/Inbox Template.md" },
   { id: "concept", label: "\u7F16\u7A0B\u6982\u5FF5", folder: "01 Programming/Concepts", template: "06 Templates/Concept Template.md" },
+  { id: "language", label: "\u7F16\u7A0B\u8BED\u8A00", folder: "01 Programming/Languages", template: "06 Templates/Programming Language Template.md" },
+  { id: "tool", label: "\u5F00\u53D1\u5DE5\u5177", folder: "01 Programming/Tools", template: "06 Templates/Tool Template.md" },
+  { id: "snippet", label: "\u4EE3\u7801\u7247\u6BB5", folder: "01 Programming/Snippets", template: "06 Templates/Code Snippet Template.md" },
   { id: "paper", label: "\u8BBA\u6587\u7814\u7A76", folder: "02 Research/Papers", template: "06 Templates/Paper Template.md" },
   { id: "english", label: "\u82F1\u8BED\u5B66\u4E60", folder: "03 English/Notes", template: "06 Templates/English Learning Template.md" },
   { id: "word", label: "\u82F1\u8BED\u5355\u8BCD", folder: "03 English/Vocabulary", template: "06 Templates/Word Card Template.md" },

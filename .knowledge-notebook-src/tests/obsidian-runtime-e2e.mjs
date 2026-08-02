@@ -37,13 +37,63 @@ for (const id of ["dataview", "obsidian-spaced-repetition", "quickadd", "templat
 assert(!baseline.syncConfigured && !baseline.syncIdentity, "Base Vault contains a server address or device identity");
 await cleanupPreviousArtifacts();
 
+const dailyDate = await page.evaluate(() => window.moment().format("YYYY-MM-DD"));
+const dailyChineseDate = await page.evaluate(() => window.moment().format("YYYY年MM月DD日"));
+const dailyMonth = await page.evaluate(() => window.moment().format("MM"));
+const dailyPath = `08 Journal/Daily/${dailyDate.slice(0, 4)}/${dailyMonth}/${dailyDate}.md`;
+const journalRuntime = await page.evaluate(() => ({
+  dailyNotesEnabled: Boolean(globalThis.app.internalPlugins.getEnabledPluginById("daily-notes")),
+  vimMode: globalThis.app.vault.getConfig("vimMode"),
+}));
+assert(!journalRuntime.dailyNotesEnabled, "Core Daily Notes is still enabled");
+assert(journalRuntime.vimMode === true, "Vim mode is not enabled in Base");
+await page.evaluate(async (path) => {
+  const existing = globalThis.app.vault.getFileByPath(path);
+  if (existing) await globalThis.app.vault.delete(existing, true);
+  globalThis.app.commands.executeCommandById("quickadd:choice:kn-daily");
+}, dailyPath);
+await page.waitForFunction((path) => globalThis.app.workspace.getActiveFile()?.path === path, dailyPath, { timeout: 15_000 });
+assert(await page.locator(".prompt:visible").count() === 0, "Opening today's journal displayed an unexpected folder prompt");
+const dailyText = await readVaultFile(dailyPath);
+assert(!/<%|\{\{date:/u.test(dailyText), `QuickAdd/Templater left an unresolved template variable: ${dailyText.slice(0, 300)}`);
+assert(dailyText.includes(`  - ${dailyChineseDate}`), "Templater did not expand the Chinese date alias");
+assert(dailyText.includes(`created: ${dailyDate}`), "Templater did not expand the created date");
+assert(dailyText.includes(`# ${dailyDate}`), "Templater did not expand the heading date");
+await page.evaluate(() => globalThis.app.commands.executeCommandById("quickadd:choice:kn-daily"));
+await page.waitForFunction((path) => globalThis.app.workspace.getActiveFile()?.path === path, dailyPath, { timeout: 15_000 });
+assert(await page.locator(".prompt:visible").count() === 0, "Reopening today's journal displayed an unexpected folder prompt");
+const dailyMatches = await page.evaluate((path) => globalThis.app.vault.getFiles().filter((file) => file.path === path).length, dailyPath);
+assert(dailyMatches === 1, "Opening today's journal created a duplicate file");
+await page.evaluate(async (path) => {
+  const file = globalThis.app.vault.getFileByPath(path);
+  if (file) await globalThis.app.vault.delete(file, true);
+}, dailyPath);
+
+const weeklyName = await page.evaluate(() => window.moment().format("gggg-[W]ww"));
+const weeklyYear = await page.evaluate(() => window.moment().format("gggg"));
+const weeklyPath = `08 Journal/Weekly/${weeklyYear}/${weeklyName}.md`;
+await page.evaluate(async (path) => {
+  const existing = globalThis.app.vault.getFileByPath(path);
+  if (existing) await globalThis.app.vault.delete(existing, true);
+  globalThis.app.commands.executeCommandById("quickadd:choice:kn-weekly");
+}, weeklyPath);
+await page.waitForFunction((path) => globalThis.app.workspace.getActiveFile()?.path === path, weeklyPath, { timeout: 15_000 });
+assert(await page.locator(".prompt:visible").count() === 0, "Opening this week's review displayed an unexpected folder prompt");
+const weeklyText = await readVaultFile(weeklyPath);
+assert(!/<%|\{\{DATE:/u.test(weeklyText), `Weekly journal left an unresolved template variable: ${weeklyText.slice(0, 300)}`);
+assert(weeklyText.includes(`# ${weeklyName}`), "Weekly journal did not use the ISO week filename as its heading");
+await page.evaluate(async (path) => {
+  const file = globalThis.app.vault.getFileByPath(path);
+  if (file) await globalThis.app.vault.delete(file, true);
+}, weeklyPath);
+
 await openFile("Home.md", "preview");
 await page.locator(".markdown-preview-view").last().waitFor({ state: "visible" });
 await page.waitForTimeout(1_500);
 const home = page.locator(".markdown-preview-view:visible").last();
-await expectText(home, "Recently modified");
+await expectText(home, "最近修改");
 const navigation = await home.evaluate((root) => {
-  const heading = [...root.querySelectorAll("h2")].find((item) => item.textContent?.trim() === "Navigation");
+  const heading = [...root.querySelectorAll("h2")].find((item) => item.textContent?.trim() === "导航");
   const list = heading?.parentElement?.nextElementSibling?.querySelector("ul") ?? heading?.parentElement?.nextElementSibling;
   return { tag: list?.tagName ?? "", items: list ? [...list.querySelectorAll(":scope > li")].length : 0 };
 });
@@ -63,9 +113,35 @@ const typeLayout = await typeSelect.evaluate((element) => {
     overflow: style.overflow,
   };
 });
-assert(typeLayout.options.length === 12, `Incomplete note-type list: ${JSON.stringify(typeLayout.options)}`);
+assert(typeLayout.options.length === 15, `Incomplete note-type list: ${JSON.stringify(typeLayout.options)}`);
 assert(typeLayout.options.every((label) => label.trim().length > 0), "A note type has an empty label");
 assert(typeLayout.height >= 42 && (!Number.isFinite(typeLayout.lineHeight) || typeLayout.height > typeLayout.lineHeight), `Note type text may be clipped: ${JSON.stringify(typeLayout)}`);
+
+for (const noteCase of [
+  { id: "language", folder: "01 Programming/Languages", title: "测试 Rust 编程语言", fileName: "test-rust-programming-language", heading: "## 核心语法与语义" },
+  { id: "tool", folder: "01 Programming/Tools", title: "测试 Cargo 开发工具", fileName: "test-cargo-development-tool", heading: "## 核心工作流" },
+  { id: "snippet", folder: "01 Programming/Snippets", title: "测试 Rust 错误处理片段", fileName: "test-rust-error-handling-snippet", heading: "## 代码" },
+]) {
+  await typeSelect.selectOption(noteCase.id);
+  await creator.locator("#kn-note-chinese").fill(noteCase.title);
+  await creator.locator("#kn-note-english").fill(noteCase.fileName);
+  await creator.getByRole("button", { name: "创建", exact: true }).click();
+  await creator.waitFor({ state: "detached", timeout: 15_000 });
+  const result = await page.evaluate(async () => {
+    const file = globalThis.app.workspace.getActiveFile();
+    return file ? { path: file.path, text: await globalThis.app.vault.read(file) } : null;
+  });
+  assert(result?.path === `${noteCase.folder}/${noteCase.fileName}.md`, `${noteCase.id} was routed incorrectly: ${result?.path}`);
+  assert(result.text.includes(`  - ${JSON.stringify(noteCase.title)}`), `${noteCase.id} lost its Chinese alias`);
+  assert(result.text.includes(noteCase.heading), `${noteCase.id} did not expand the expected template`);
+  await page.evaluate(async (path) => {
+    const file = globalThis.app.vault.getFileByPath(path);
+    if (file) await globalThis.app.vault.delete(file, true);
+  }, result.path);
+  await page.evaluate(() => globalThis.app.commands.executeCommandById("knowledge-notebook-tools:create-note-from-chinese-title"));
+  await creator.waitFor({ state: "visible" });
+}
+
 await typeSelect.selectOption("concept");
 const chineseTitle = "测试操作系统进程调度";
 await creator.locator("#kn-note-chinese").fill(chineseTitle);
@@ -238,8 +314,12 @@ process.stdout.write("\n");
 process.exit(0);
 
 async function closePairingIfOpen() {
-  const pairing = page.locator(".knowledge-sync-pairing-modal");
-  if (await pairing.count()) await pairing.getByRole("button", { name: "取消", exact: true }).click();
+  await page.waitForTimeout(400);
+  const pairing = page.locator(".knowledge-sync-pairing-modal:visible");
+  if (await pairing.count()) {
+    await pairing.getByRole("button", { name: "取消", exact: true }).click();
+    await pairing.waitFor({ state: "detached" });
+  }
 }
 
 async function closeSettingsIfOpen() {

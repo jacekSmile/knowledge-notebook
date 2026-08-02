@@ -1,14 +1,21 @@
 {
   "knowledge-notebook-tools:create-note-from-chinese-title": [{"modifiers": ["Mod", "Shift"], "key": "N"}],
-  "quickadd:runQuickAdd": [{"modifiers": ["Mod", "Shift"], "key": "Q"}],
-  "daily-notes": [{"modifiers": ["Mod", "Shift"], "key": "D"}],
+  "quickadd:choice:kn-daily": [{"modifiers": ["Mod", "Shift"], "key": "D"}],
+  "quickadd:choice:kn-weekly": [{"modifiers": ["Mod", "Shift"], "key": "J"}],
   "quickadd:choice:kn-capture": [{"modifiers": ["Mod", "Shift"], "key": "A"}],
+  "quickadd:runQuickAdd": [{"modifiers": ["Mod", "Shift"], "key": "Q"}],
   "obsidian-spaced-repetition:srs-review-flashcards": [{"modifiers": ["Mod", "Shift"], "key": "R"}],
-  "knowledge-notebook-tools:lookup-word": [{"modifiers": ["Mod", "Shift"], "key": "W"}],
+  "knowledge-notebook-tools:lookup-word": [{"modifiers": ["Mod", "Shift"], "key": "K"}],
   "knowledge-notebook-tools:translate-selection": [{"modifiers": ["Mod", "Shift"], "key": "U"}],
-  "knowledge-notebook-tools:run-preflight": [{"modifiers": ["Mod", "Shift"], "key": "L"}],
   "file-explorer:reveal-active-file": [{"modifiers": ["Mod", "Shift"], "key": "E"}],
   "outline:open": [{"modifiers": ["Mod", "Shift"], "key": "O"}],
   "backlink:open": [{"modifiers": ["Mod", "Shift"], "key": "B"}],
-  "knowledge-sync:open-source-control": [{"modifiers": ["Mod", "Shift"], "key": "G"}]
+  "knowledge-sync:open-source-control": [{"modifiers": ["Mod", "Shift"], "key": "G"}],
+  "knowledge-notebook-tools:run-preflight": [{"modifiers": ["Mod", "Shift"], "key": "L"}],
+  "file-explorer:new-file": [],
+  "file-explorer:new-file-in-new-pane": [],
+  "templater-obsidian:insert-templater": [],
+  "templater-obsidian:replace-in-file-templater": [],
+  "templater-obsidian:jump-to-next-cursor-location": [],
+  "templater-obsidian:create-new-note-from-template": []
 }

@@ -26,6 +26,8 @@ test("is a complete offline single-file manual without console errors", async ({
   await openManual(page, browserName);
   await expect(page.getByRole("heading", { name: /从第一次记录/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: /最终验收中心/ })).toBeVisible();
+  await expect(page.locator("body")).toContainText("十五类结构化学习笔记");
+  await expect(page.locator("body")).toContainText("Programming Language");
   expect(external).toEqual([]);
   expect(errors).toEqual([]);
   expect(await page.locator("section.chapter").count()).toBeGreaterThanOrEqual(24);

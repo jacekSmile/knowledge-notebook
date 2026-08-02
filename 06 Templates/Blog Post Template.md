@@ -10,20 +10,20 @@ published_url:
 
 # <% tp.file.title %>
 
-## Reader and promise
+## 读者与承诺
 
 
 
-## Outline
+## 文章大纲
 
 1.
 
-## Draft
+## 正文草稿
 
 
 
-## Reproducible example
+## 可复现实例
 
 
 
-## Verification
+## 验证
