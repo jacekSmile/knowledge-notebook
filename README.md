@@ -42,7 +42,7 @@ GitHub 下载需要 SOCKS5 时：
 curl --proxy socks5h://127.0.0.1:1080 -fsSL https://raw.githubusercontent.com/jacekSmile/knowledge-sync/main/deploy/knowledge-sync-manager.sh | sudo bash -s -- --proxy socks5h://127.0.0.1:1080
 ```
 
-数据可以直接放在 `/data/knowledge-sync/notebook` 等专用目录，不需要 bind mount。安装后运行 `sudo knowledge-sync-manager`，可升级、查看状态/日志、启停、修改 DDNS/端口、签发邀请、列出或吊销客户端、查看容量、迁移目录与安全卸载。公网 IP 改变但 DDNS 域名不变时无需轮换任何密钥；域名或端口改变时，管理器保留身份并提示同步修改各 Obsidian 客户端地址。
+安装时只需指定一个受管根目录，例如 `/data/knowledge-sync`。程序会自动在其下建立 root 专属的 `admin/`、只读 `bin/`，以及服务专属的 `config/`、`notebook/`、`state/`；二进制、服务器身份、配置、Git/SQLite/CAS 数据与运行状态全部集中在这里，不需要 bind mount。安装后运行 `sudo knowledge-sync-manager`，可升级、查看状态/日志、启停、修改 DDNS/端口、签发邀请、列出或吊销客户端、查看容量、迁移完整受管根目录与安全卸载。公网 IP 改变但 DDNS 域名不变时无需轮换任何密钥；域名或端口改变时，管理器保留身份并提示同步修改各 Obsidian 客户端地址。
 
 ## 文档入口
 
@@ -87,7 +87,7 @@ npm run verify
 生成经过解压回验的 Base：
 
 ```powershell
-pwsh -File scripts/package-base.ps1 -Version 3.0.3
+pwsh -File scripts/package-base.ps1 -Version 3.1.0
 ```
 
 每个版本标签都会由 GitHub Actions 重新构建、验证、打包并发布 ZIP、HTML 与 SHA-256 文件；发布资产不是手工压缩上传的文件。
