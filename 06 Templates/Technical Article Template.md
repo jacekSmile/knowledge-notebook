@@ -9,24 +9,24 @@ source:
 
 # <% tp.file.title %>
 
-## Question
+## 问题
 
 
 
-## Author's claim
+## 作者主张
 
 
 
-## Evidence and examples
+## 证据与示例
 
 
 
-## My verification
+## 我的验证
 
 
 
-## What I accept, reject, or defer
+## 接受、拒绝或暂缓的内容
 
 
 
-## Connections and review cards
+## 关联与复习卡片

@@ -46,11 +46,36 @@ const creator = page.locator(".kn-note-creator-modal");
 await creator.waitFor({ state: "visible" });
 await assertFits(creator, "Android note creator");
 const noteTypes = await creator.locator("#kn-note-type option").allTextContents();
-assert(noteTypes.length === 12 && noteTypes.every((label) => label.trim()), `Android note types are incomplete: ${JSON.stringify(noteTypes)}`);
+assert(noteTypes.length === 15 && noteTypes.every((label) => label.trim()), `Android note types are incomplete: ${JSON.stringify(noteTypes)}`);
 const noteTypeHeight = await creator.locator("#kn-note-type").evaluate((element) => element.getBoundingClientRect().height);
 assert(noteTypeHeight >= 42, `Android note-type control clips text: ${noteTypeHeight}`);
 await creator.screenshot({ path: "D:/knowledge-sync/target/formal-android-note-creator.png" });
 await creator.getByRole("button", { name: "取消", exact: true }).click();
+
+for (const noteCase of [
+  { id: "language", folder: "01 Programming/Languages", title: "测试 Rust 编程语言", fileName: "test-rust-programming-language", heading: "## 核心语法与语义" },
+  { id: "tool", folder: "01 Programming/Tools", title: "测试 Cargo 开发工具", fileName: "test-cargo-development-tool", heading: "## 核心工作流" },
+  { id: "snippet", folder: "01 Programming/Snippets", title: "测试 Rust 错误处理片段", fileName: "test-rust-error-handling-snippet", heading: "## 代码" },
+]) {
+  await page.evaluate(() => globalThis.app.commands.executeCommandById("knowledge-notebook-tools:create-note-from-chinese-title"));
+  await creator.waitFor({ state: "visible" });
+  await creator.locator("#kn-note-type").selectOption(noteCase.id);
+  await creator.locator("#kn-note-chinese").fill(noteCase.title);
+  await creator.locator("#kn-note-english").fill(noteCase.fileName);
+  await creator.getByRole("button", { name: "创建", exact: true }).click();
+  await creator.waitFor({ state: "detached", timeout: 15_000 });
+  const result = await page.evaluate(async () => {
+    const file = globalThis.app.workspace.getActiveFile();
+    return file ? { path: file.path, text: await globalThis.app.vault.read(file) } : null;
+  });
+  assert(result?.path === `${noteCase.folder}/${noteCase.fileName}.md`, `${noteCase.id} was routed incorrectly: ${result?.path}`);
+  assert(result.text.includes(`  - ${JSON.stringify(noteCase.title)}`), `${noteCase.id} lost its Chinese alias`);
+  assert(result.text.includes(noteCase.heading), `${noteCase.id} did not expand the expected template`);
+  await page.evaluate(async (path) => {
+    const file = globalThis.app.vault.getFileByPath(path);
+    if (file) await globalThis.app.vault.delete(file, true);
+  }, result.path);
+}
 
 await openFile("06 Templates/Inbox Template.md");
 await page.evaluate(() => {

@@ -10,22 +10,22 @@ duration:
 
 # <% tp.file.title %>
 
-## Learning goal
+## 学习目标
 
 
 
-## Timestamped notes
+## 时间戳笔记
 
 <!-- kn-format: off -->
 - `00:00`
 <!-- kn-format: on -->
 
-## Claims to verify
+## 待验证主张
 
 
 
-## My explanation
+## 我的解释
 
 
 
-## Practice and review cards
+## 练习与复习卡片

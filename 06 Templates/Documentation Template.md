@@ -10,24 +10,24 @@ version:
 
 # <% tp.file.title %>
 
-## Problem answered
+## 要解决的问题
 
 
 
-## Version and environment
+## 版本与环境
 
 
 
-## Verified procedure
+## 已验证的步骤
 
 1.
 
-## Result
+## 结果
 
 
 
-## Failure modes
+## 失败模式
 
 
 
-## Source excerpts and links
+## 原文摘录与链接

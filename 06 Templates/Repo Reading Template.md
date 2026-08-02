@@ -10,24 +10,24 @@ revision:
 
 # <% tp.file.title %>
 
-## Purpose and boundaries
+## 目标与边界
 
 
 
-## Entry points
+## 入口
 
 
 
-## Architecture
+## 架构
 
 
 
-## Data flow
+## 数据流
 
 
 
-## Local reproduction
+## 本地复现
 
 
 
-## Questions and verified answers
+## 问题与已验证答案

@@ -8,6 +8,9 @@ export interface NoteBlueprint {
 export const NOTE_BLUEPRINTS: readonly NoteBlueprint[] = [
   { id: "inbox", label: "Inbox 快速记录", folder: "00 Inbox", template: "06 Templates/Inbox Template.md" },
   { id: "concept", label: "编程概念", folder: "01 Programming/Concepts", template: "06 Templates/Concept Template.md" },
+  { id: "language", label: "编程语言", folder: "01 Programming/Languages", template: "06 Templates/Programming Language Template.md" },
+  { id: "tool", label: "开发工具", folder: "01 Programming/Tools", template: "06 Templates/Tool Template.md" },
+  { id: "snippet", label: "代码片段", folder: "01 Programming/Snippets", template: "06 Templates/Code Snippet Template.md" },
   { id: "paper", label: "论文研究", folder: "02 Research/Papers", template: "06 Templates/Paper Template.md" },
   { id: "english", label: "英语学习", folder: "03 English/Notes", template: "06 Templates/English Learning Template.md" },
   { id: "word", label: "英语单词", folder: "03 English/Vocabulary", template: "06 Templates/Word Card Template.md" },

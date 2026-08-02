@@ -11,24 +11,24 @@ authors: []
 
 # <% tp.file.title %>
 
-## Reading purpose
+## 阅读目标
 
 
 
-## Structure
+## 结构
 
 
 
-## Chapter notes
+## 章节笔记
 
 
 
-## Claims and evidence
+## 论点与证据
 
 
 
-## My synthesis
+## 我的综合理解
 
 
 
-## Actions and review cards
+## 行动与复习卡片

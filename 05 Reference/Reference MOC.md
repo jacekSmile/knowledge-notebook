@@ -12,7 +12,7 @@ cssclasses:
 
 # Reference MOC
 
-## Books
+## 书籍
 
 ```dataview
 TABLE WITHOUT ID file.link AS "书", aliases[0] AS "中文", authors AS "作者", status AS "状态", source AS "来源", file.mtime AS "更新"
@@ -20,7 +20,7 @@ FROM "05 Reference/Books"
 SORT file.mtime DESC
 ```
 
-## Documentation
+## 文档
 
 ```dataview
 TABLE WITHOUT ID file.link AS "文档", aliases[0] AS "中文", version AS "版本", source AS "来源", file.mtime AS "更新"

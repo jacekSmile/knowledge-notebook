@@ -8,18 +8,18 @@ created: <% tp.date.now("YYYY-MM-DD") %>
 
 # <% tp.date.now("YYYY-MM-DD") %>
 
-## Focus
+## 今日重点
 
 - [ ]
 
-## Capture
+## 捕获
 
 
 
-## Learning evidence
+## 学习证据
 
 
 
-## Next actions
+## 下一步行动
 
 - [ ]

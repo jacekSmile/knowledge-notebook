@@ -12,7 +12,7 @@ cssclasses:
 
 # English MOC
 
-## Vocabulary
+## 词汇
 
 ```dataview
 TABLE WITHOUT ID file.link AS "单词", aliases[0] AS "中文", source AS "来源", file.mtime AS "更新"
@@ -21,7 +21,7 @@ SORT file.mtime DESC
 LIMIT 50
 ```
 
-## Grammar
+## 语法
 
 ```dataview
 TABLE WITHOUT ID file.link AS "语法", aliases[0] AS "中文", file.mtime AS "更新"
@@ -29,7 +29,7 @@ FROM "03 English/Grammar"
 SORT file.mtime DESC
 ```
 
-## Reading
+## 阅读
 
 ```dataview
 TABLE WITHOUT ID file.link AS "材料", aliases[0] AS "中文", source AS "来源", file.mtime AS "更新"
@@ -37,7 +37,7 @@ FROM "03 English/Reading"
 SORT file.mtime DESC
 ```
 
-## Notes
+## 学习笔记
 
 ```dataview
 TABLE WITHOUT ID file.link AS "笔记", aliases[0] AS "中文", file.mtime AS "更新"

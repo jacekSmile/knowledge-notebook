@@ -122,9 +122,9 @@ for (const page of ["Home.md", "01 Programming/Programming MOC.md", "02 Research
 }
 const home = await readFile(resolve(vault, "Home.md"), "utf8");
 for (const excludedType of ["moc", "dashboard", "system"]) if (!home.includes(`type != "${excludedType}"`)) throw new Error(`Home recently-modified query does not exclude ${excludedType}`);
-const navigation = home.match(/^## Navigation\s*\n([\s\S]*?)(?=^## )/mu)?.[1] ?? "";
-if (/^\|/mu.test(navigation)) throw new Error("Home Navigation must be a bullet list, not a table");
-if ((navigation.match(/^-\s+\[\[[^\]]+\]\]\s*$/gmu) ?? []).length !== 7) throw new Error("Home Navigation must contain seven wiki-link bullets");
+const navigation = home.match(/^## 导航\s*\n([\s\S]*?)(?=^## )/mu)?.[1] ?? "";
+if (/^\|/mu.test(navigation)) throw new Error("Home 导航 must be a bullet list, not a table");
+if ((navigation.match(/^-\s+\[\[[^\]]+\]\]\s*$/gmu) ?? []).length !== 7) throw new Error("Home 导航 must contain seven wiki-link bullets");
 for (const page of ["01 Programming/Programming MOC.md", "02 Research/Research MOC.md", "03 English/English MOC.md", "04 Projects/Projects MOC.md", "05 Reference/Reference MOC.md", "09 Review/Review Hub.md", "11 Blog/Blog MOC.md"]) {
   if (!/^type: moc$/mu.test(await readFile(resolve(vault, page), "utf8"))) throw new Error(`MOC is missing type: moc: ${page}`);
 }
@@ -142,12 +142,13 @@ for (const dataPath of [".obsidian/plugins/quickadd/data.json", ".obsidian-mobil
   for (const choice of data.choices) if (choice.templatePath && !paths.includes(choice.templatePath)) throw new Error(`missing QuickAdd template: ${choice.templatePath}`);
   if (data.choices.map((choice) => choice.id).join(",") !== "kn-daily,kn-weekly,kn-capture") throw new Error(`${dataPath}: QuickAdd must only own the journal workflow`);
   const daily = data.choices.find((choice) => choice.id === "kn-daily");
-  if (daily?.folder?.folders?.[0] !== "08 Journal/Daily" || daily?.fileNameFormat?.format !== "{{DATE:YYYY}}/{{DATE:MM}}/{{DATE:YYYY-MM-DD}}" || daily?.fileExistsBehavior?.mode !== "doNothing") throw new Error(`${dataPath}: daily journal routing mismatch`);
+  if (daily?.folder?.enabled !== false || daily?.folder?.folders?.length !== 0 || daily?.fileNameFormat?.format !== "08 Journal/Daily/{{DATE:YYYY}}/{{DATE:MM}}/{{DATE:YYYY-MM-DD}}" || daily?.fileExistsBehavior?.mode !== "doNothing") throw new Error(`${dataPath}: daily journal routing mismatch`);
   const weekly = data.choices.find((choice) => choice.id === "kn-weekly");
-  if (weekly?.folder?.folders?.[0] !== "08 Journal/Weekly" || weekly?.fileNameFormat?.format !== "{{DATE:gggg}}/{{DATE:gggg-[W]ww}}" || weekly?.fileExistsBehavior?.mode !== "doNothing") throw new Error(`${dataPath}: weekly journal routing mismatch`);
+  if (weekly?.folder?.enabled !== false || weekly?.folder?.folders?.length !== 0 || weekly?.fileNameFormat?.format !== "08 Journal/Weekly/{{DATE:gggg}}/{{DATE:gggg-[W]ww}}" || weekly?.fileExistsBehavior?.mode !== "doNothing") throw new Error(`${dataPath}: weekly journal routing mismatch`);
   const dailyCapture = data.choices.find((choice) => choice.id === "kn-capture");
   if (dailyCapture?.createFileIfItDoesntExist?.template !== "06 Templates/Daily Note Template.md") throw new Error(`${dataPath}: daily capture template mismatch`);
   if (dailyCapture?.captureTo !== "08 Journal/Daily/{{DATE:YYYY}}/{{DATE:MM}}/{{DATE:YYYY-MM-DD}}.md") throw new Error(`${dataPath}: daily capture path mismatch`);
+  if (dailyCapture?.insertAfter?.after !== "## 捕获") throw new Error(`${dataPath}: daily capture heading mismatch`);
 }
 
 const dailyTemplate = await readFile(resolve(vault, "06 Templates/Daily Note Template.md"), "utf8");

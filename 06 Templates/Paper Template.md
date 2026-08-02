@@ -13,34 +13,34 @@ year:
 
 # <% tp.file.title %>
 
-## Research question
+## 研究问题
 
 
 
-## Claimed contribution
+## 主要贡献
 
 
 
-## Method and assumptions
+## 方法与假设
 
 
 
-## Evidence
+## 证据
 
 
 
-## Results
+## 结果
 
 
 
-## Limitations and threats
+## 局限与威胁
 
 
 
-## Reproduction
+## 复现
 
-## My synthesis
+## 我的综合理解
 
 
 
-## Review cards
+## 复习卡片

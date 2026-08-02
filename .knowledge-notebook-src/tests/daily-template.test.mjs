@@ -23,19 +23,22 @@ test("QuickAdd routes journals and Templater renders their content", async () =>
 
     const daily = quickAdd.choices.find((choice) => choice.id === "kn-daily");
     assert.equal(daily.templatePath, "06 Templates/Daily Note Template.md");
-    assert.equal(daily.folder.folders[0], "08 Journal/Daily");
-    assert.equal(daily.fileNameFormat.format, "{{DATE:YYYY}}/{{DATE:MM}}/{{DATE:YYYY-MM-DD}}");
+    assert.equal(daily.folder.enabled, false);
+    assert.deepEqual(daily.folder.folders, []);
+    assert.equal(daily.fileNameFormat.format, "08 Journal/Daily/{{DATE:YYYY}}/{{DATE:MM}}/{{DATE:YYYY-MM-DD}}");
     assert.deepEqual(daily.fileExistsBehavior, { kind: "apply", mode: "doNothing" });
 
     const weekly = quickAdd.choices.find((choice) => choice.id === "kn-weekly");
     assert.equal(weekly.templatePath, "06 Templates/Weekly Review Template.md");
-    assert.equal(weekly.folder.folders[0], "08 Journal/Weekly");
-    assert.equal(weekly.fileNameFormat.format, "{{DATE:gggg}}/{{DATE:gggg-[W]ww}}");
+    assert.equal(weekly.folder.enabled, false);
+    assert.deepEqual(weekly.folder.folders, []);
+    assert.equal(weekly.fileNameFormat.format, "08 Journal/Weekly/{{DATE:gggg}}/{{DATE:gggg-[W]ww}}");
     assert.deepEqual(weekly.fileExistsBehavior, { kind: "apply", mode: "doNothing" });
 
     const capture = quickAdd.choices.find((choice) => choice.id === "kn-capture");
     assert.equal(capture.captureTo, "08 Journal/Daily/{{DATE:YYYY}}/{{DATE:MM}}/{{DATE:YYYY-MM-DD}}.md");
     assert.equal(capture.createFileIfItDoesntExist.template, daily.templatePath);
+    assert.equal(capture.insertAfter.after, "## 捕获");
 
     const templater = JSON.parse(await readFile(resolve(vault, configDir, "plugins", "templater-obsidian", "data.json"), "utf8"));
     assert.equal(templater.trigger_on_file_creation, false);

@@ -10,23 +10,23 @@ source:
 
 # <% tp.file.title %>
 
-## Pronunciation
+## 发音
 
 
 
-## Meaning in context
+## 语境中的含义
 
 
 
-## Grammar and forms
+## 语法与词形
 
 
 
-## Examples from approved sources
+## 可靠来源例句
 
 
 
-## Recall cards
+## 回忆卡片
 
 ```kn-quiz
 type: text

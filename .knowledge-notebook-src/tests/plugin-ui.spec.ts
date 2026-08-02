@@ -12,7 +12,7 @@ const baseCss = `
 `;
 
 function fixture(): string {
-  const options = ["Inbox", "Concept", "Paper", "English", "Word", "Project", "Book", "Documentation", "Repository", "Article", "Video", "Blog"];
+  const options = ["Inbox", "Concept", "Language", "Tool", "Snippet", "Paper", "English", "Word", "Project", "Book", "Documentation", "Repository", "Article", "Video", "Blog"];
   return `<!doctype html><meta charset="utf-8"><style>${baseCss}${pluginCss}</style>
     <div class="modal kn-note-creator-modal"><div class="modal-content"><div class="kn-note-creator">
       <h2>中文标题创建笔记</h2><div class="kn-note-creator__form">
@@ -27,7 +27,7 @@ function fixture(): string {
 
 test("note type and every creator control remain fully visible", async ({ page }) => {
   await page.setContent(fixture());
-  await expect(page.locator("#type option")).toHaveCount(12);
+  await expect(page.locator("#type option")).toHaveCount(15);
   for (const selector of ["#type", "#zh", "#en"]) {
     const box = await page.locator(selector).boundingBox();
     expect(box, selector).not.toBeNull();

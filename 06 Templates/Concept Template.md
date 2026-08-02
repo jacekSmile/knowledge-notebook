@@ -11,33 +11,33 @@ source:
 
 # <% tp.file.title %>
 
-## One-sentence definition
+## 一句话定义
 
 
 
-## Mental model
+## 心智模型
 
 
 
-## Mechanism
+## 工作机制
 
 
 
-## Minimal example
+## 最小示例
 
 ```text
 
 ```
 
-## Boundaries and counterexamples
+## 边界与反例
 
 
 
-## Connections
+## 关联
 
 -
 
-## Review cards
+## 复习卡片
 
 ```kn-quiz
 type: true-false

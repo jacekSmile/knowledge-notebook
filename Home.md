@@ -12,7 +12,7 @@ cssclasses:
 
 # Knowledge Notebook
 
-## Navigation
+## 导航
 
 - [[Programming MOC|编程]]
 - [[Research MOC|论文研究]]
@@ -22,7 +22,7 @@ cssclasses:
 - [[Blog MOC|博客输出]]
 - [[Review Hub|复习]]
 
-## Recent journal
+## 最近日志
 
 ```dataview
 TABLE WITHOUT ID file.link AS "日期", file.mtime AS "最后修改"
@@ -31,7 +31,7 @@ SORT file.name DESC
 LIMIT 5
 ```
 
-## Inbox
+## 收件箱
 
 ```dataview
 TABLE WITHOUT ID file.link AS "笔记", aliases[0] AS "中文", source AS "来源", created AS "创建日期"
@@ -40,7 +40,7 @@ SORT file.ctime ASC
 LIMIT 30
 ```
 
-## Active projects
+## 进行中的项目
 
 ```dataview
 TABLE WITHOUT ID file.link AS "项目", aliases[0] AS "中文", next_action AS "下一步", file.mtime AS "更新"
@@ -50,7 +50,7 @@ SORT file.mtime DESC
 LIMIT 15
 ```
 
-## Blog drafts
+## 博客草稿
 
 ```dataview
 TABLE WITHOUT ID file.link AS "文章", aliases[0] AS "中文", file.mtime AS "更新"
@@ -59,7 +59,7 @@ SORT file.mtime DESC
 LIMIT 15
 ```
 
-## Recently modified
+## 最近修改
 
 ```dataview
 TABLE WITHOUT ID file.link AS "笔记", aliases[0] AS "中文", file.mtime AS "修改时间"

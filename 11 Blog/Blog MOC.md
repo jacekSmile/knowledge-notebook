@@ -12,7 +12,7 @@ cssclasses:
 
 # Blog MOC
 
-## Drafts
+## 草稿
 
 ```dataview
 TABLE WITHOUT ID file.link AS "文章", aliases[0] AS "中文", status AS "状态", published_url AS "发布地址", file.mtime AS "更新"
@@ -20,7 +20,7 @@ FROM "11 Blog/Drafts"
 SORT file.mtime DESC
 ```
 
-## Published
+## 已发布
 
 ```dataview
 TABLE WITHOUT ID file.link AS "文章", aliases[0] AS "中文", published_url AS "发布地址", file.mtime AS "更新"

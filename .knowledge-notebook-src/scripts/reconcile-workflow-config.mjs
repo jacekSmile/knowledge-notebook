@@ -11,11 +11,11 @@ const daily = {
   templatePath: "06 Templates/Daily Note Template.md",
   fileNameFormat: {
     enabled: true,
-    format: "{{DATE:YYYY}}/{{DATE:MM}}/{{DATE:YYYY-MM-DD}}",
+    format: "08 Journal/Daily/{{DATE:YYYY}}/{{DATE:MM}}/{{DATE:YYYY-MM-DD}}",
   },
   folder: {
-    enabled: true,
-    folders: ["08 Journal/Daily"],
+    enabled: false,
+    folders: [],
     chooseWhenCreatingNote: false,
     createInSameFolderAsActiveFile: false,
     chooseFromSubfolders: false,
@@ -42,11 +42,11 @@ const weekly = {
   templatePath: "06 Templates/Weekly Review Template.md",
   fileNameFormat: {
     enabled: true,
-    format: "{{DATE:gggg}}/{{DATE:gggg-[W]ww}}",
+    format: "08 Journal/Weekly/{{DATE:gggg}}/{{DATE:gggg-[W]ww}}",
   },
   folder: {
-    enabled: true,
-    folders: ["08 Journal/Weekly"],
+    enabled: false,
+    folders: [],
     chooseWhenCreatingNote: false,
     createInSameFolderAsActiveFile: false,
     chooseFromSubfolders: false,
@@ -83,7 +83,7 @@ const capture = {
   },
   insertAfter: {
     enabled: true,
-    after: "## Capture",
+    after: "## 捕获",
     insertAtEnd: true,
     considerSubsections: false,
     createIfNotFound: true,

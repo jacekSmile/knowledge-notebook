@@ -11,25 +11,25 @@ repository:
 
 # <% tp.file.title %>
 
-## Outcome and done definition
+## 目标与完成标准
 
 
 
-## Constraints
+## 约束
 
 
 
-## Plan
+## 计划
 
 - [ ]
 
-## Decision log
+## 决策记录
 
 | Date | Decision | Evidence | Consequence |
 | --- | --- | --- | --- |
 
-## Verification evidence
+## 验证证据
 
 
 
-## Retrospective
+## 复盘
