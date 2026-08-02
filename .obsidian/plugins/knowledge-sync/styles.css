@@ -1,4 +1,7 @@
-.knowledge-sync-status{display:flex;align-items:center;min-height:var(--status-bar-height);padding-inline:8px;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.knowledge-sync-status{display:flex;align-items:center;gap:7px;min-height:var(--status-bar-height);padding-inline:8px;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.knowledge-sync-status__label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.knowledge-sync-status__track{width:72px;height:4px;overflow:hidden;border-radius:999px;background:var(--background-modifier-border)}
+.knowledge-sync-status__fill{height:100%;border-radius:inherit;background:var(--interactive-accent);transition:width 120ms linear}
 .knowledge-sync-status[data-state="已保护"]{color:var(--text-success)}
 .knowledge-sync-status[data-state="待保护"],.knowledge-sync-status[data-state="正在保护"],.knowledge-sync-status[data-state="待 Push"]{color:var(--text-accent)}
 .knowledge-sync-status[data-state="离线"],.knowledge-sync-status[data-state="冲突"],.knowledge-sync-status[data-state="错误"]{color:var(--text-error)}
@@ -46,6 +49,11 @@
 .knowledge-sync-toolbar .clickable-icon{display:grid;place-items:center;width:30px;height:30px;padding:5px}
 .knowledge-sync-source-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0;color:var(--text-muted);font-size:var(--font-ui-smaller)}
 .knowledge-sync-source-summary span{min-width:0;padding:7px 8px;background:var(--background-secondary);border-radius:var(--radius-s);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.knowledge-sync-progress{margin:8px 0;padding:9px 10px;border:1px solid var(--background-modifier-border);border-radius:var(--radius-m);background:var(--background-secondary)}
+.knowledge-sync-progress__header{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:var(--font-ui-small);font-weight:650;font-variant-numeric:tabular-nums}
+.knowledge-sync-progress__track{height:7px;margin-top:7px;overflow:hidden;border-radius:999px;background:var(--background-modifier-border)}
+.knowledge-sync-progress__fill{height:100%;border-radius:inherit;background:var(--interactive-accent);transition:width 120ms linear}
+.knowledge-sync-progress__detail{margin-top:6px;color:var(--text-muted);font-family:var(--font-monospace);font-size:var(--font-ui-smaller);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .knowledge-sync-commit-box{margin:10px 0 14px;padding:8px;border:1px solid var(--background-modifier-border);border-radius:var(--radius-m);background:var(--background-secondary)}
 .knowledge-sync-commit-box textarea{box-sizing:border-box;width:100%;min-height:54px;resize:vertical}
 .knowledge-sync-commit-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
