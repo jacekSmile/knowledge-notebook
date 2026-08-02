@@ -44,6 +44,8 @@ curl --proxy socks5h://127.0.0.1:1080 -fsSL https://raw.githubusercontent.com/ja
 
 安装时只需指定一个受管根目录，例如 `/data/knowledge-sync`。程序会自动在其下建立 root 专属的 `admin/`、只读 `bin/`，以及服务专属的 `config/`、`notebook/`、`state/`；二进制、服务器身份、配置、Git/SQLite/CAS 数据与运行状态全部集中在这里，不需要 bind mount。安装后运行 `sudo knowledge-sync-manager`，可升级、查看状态/日志、启停、修改 DDNS/端口、签发邀请、列出或吊销客户端、查看容量、迁移完整受管根目录与安全卸载。公网 IP 改变但 DDNS 域名不变时无需轮换任何密钥；域名或端口改变时，管理器保留身份并提示同步修改各 Obsidian 客户端地址。
 
+Base 内置的 Knowledge Sync v0.3.0 会把大量文件的内容定义分块、去重并压缩成少量块包上传，按服务器建议的速率自动调节并显示字节进度。大 Vault 的 Commit/Pull 清单也会压缩传输。Pull 时服务器始终是唯一版本权威；满足条件时可同时从服务器和最多两台处于同一版本的在线设备取得已验哈希数据块，设备不可达、返回无效数据或网络不允许直连时逐块自动退回服务器。客户端不需要 Git、SSH、Rust、Node.js、命令行或常驻伴随程序。
+
 ## 文档入口
 
 - [在线完整手册](https://jaceksmile.github.io/knowledge-notebook/)：新手课程、Markdown/Obsidian 语法百科、LaTeX、Mermaid、模板、检索、复习、查词、同步、跨平台、备份、恢复和故障排查。
@@ -87,7 +89,7 @@ npm run verify
 生成经过解压回验的 Base：
 
 ```powershell
-pwsh -File scripts/package-base.ps1 -Version 3.1.0
+pwsh -File scripts/package-base.ps1 -Version 3.2.0
 ```
 
 每个版本标签都会由 GitHub Actions 重新构建、验证、打包并发布 ZIP、HTML 与 SHA-256 文件；发布资产不是手工压缩上传的文件。
