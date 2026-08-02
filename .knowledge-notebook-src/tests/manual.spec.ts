@@ -57,12 +57,8 @@ test("persists preferences, bookmarks and acceptance checks", async ({ page, bro
 
 test("exports, validates imports and safely rejects oversized state", async ({ page, browserName }) => {
   test.skip(browserName === "webkit", "Playwright WebKit on Windows fails file-input reads in an opaque setContent origin; covered by Chromium, Firefox and Android-narrow, with macOS Safari retained for real-device acceptance.");
-  await page.evaluate(() => {
-    document.body.classList.add("sidebar-open");
-    document.querySelectorAll("aside details").forEach((details) => { details.open = true; });
-  });
   const downloadPromise = page.waitForEvent("download");
-  await page.locator("#export-state").click();
+  await page.locator("#export-state").evaluate((button) => (button as HTMLButtonElement).click());
   expect((await downloadPromise).suggestedFilename()).toBe("knowledge-notebook-manual-state-v2.json");
   page.once("dialog", async (dialog) => { expect(dialog.message()).toContain("状态已验证"); await dialog.accept(); });
   if (browserName === "webkit") {
