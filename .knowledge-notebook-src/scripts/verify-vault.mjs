@@ -140,21 +140,45 @@ for (const file of markdown) {
 for (const dataPath of [".obsidian/plugins/quickadd/data.json", ".obsidian-mobile/plugins/quickadd/data.json"]) {
   const data = JSON.parse(await readFile(resolve(vault, dataPath), "utf8"));
   for (const choice of data.choices) if (choice.templatePath && !paths.includes(choice.templatePath)) throw new Error(`missing QuickAdd template: ${choice.templatePath}`);
+  if (data.choices.map((choice) => choice.id).join(",") !== "kn-daily,kn-weekly,kn-capture") throw new Error(`${dataPath}: QuickAdd must only own the journal workflow`);
+  const daily = data.choices.find((choice) => choice.id === "kn-daily");
+  if (daily?.folder?.folders?.[0] !== "08 Journal/Daily" || daily?.fileNameFormat?.format !== "{{DATE:YYYY}}/{{DATE:MM}}/{{DATE:YYYY-MM-DD}}" || daily?.fileExistsBehavior?.mode !== "doNothing") throw new Error(`${dataPath}: daily journal routing mismatch`);
+  const weekly = data.choices.find((choice) => choice.id === "kn-weekly");
+  if (weekly?.folder?.folders?.[0] !== "08 Journal/Weekly" || weekly?.fileNameFormat?.format !== "{{DATE:gggg}}/{{DATE:gggg-[W]ww}}" || weekly?.fileExistsBehavior?.mode !== "doNothing") throw new Error(`${dataPath}: weekly journal routing mismatch`);
   const dailyCapture = data.choices.find((choice) => choice.id === "kn-capture");
   if (dailyCapture?.createFileIfItDoesntExist?.template !== "06 Templates/Daily Note Template.md") throw new Error(`${dataPath}: daily capture template mismatch`);
+  if (dailyCapture?.captureTo !== "08 Journal/Daily/{{DATE:YYYY}}/{{DATE:MM}}/{{DATE:YYYY-MM-DD}}.md") throw new Error(`${dataPath}: daily capture path mismatch`);
 }
 
 const dailyTemplate = await readFile(resolve(vault, "06 Templates/Daily Note Template.md"), "utf8");
-if (dailyTemplate.includes("<%")) throw new Error("Daily Note template must use native Daily Notes variables, not Templater syntax");
-for (const token of ["{{date:YYYY年MM月DD日}}", "{{date:YYYY-MM-DD}}"]) {
-  if (!dailyTemplate.includes(token)) throw new Error(`Daily Note native date variable missing: ${token}`);
-}
+for (const token of ['<% tp.date.now("YYYY年MM月DD日") %>', '<% tp.date.now("YYYY-MM-DD") %>']) if (!dailyTemplate.includes(token)) throw new Error(`Daily Note Templater variable missing: ${token}`);
 for (const configDir of [".obsidian", ".obsidian-mobile"]) {
-  const dailyNotes = JSON.parse(await readFile(resolve(vault, configDir, "daily-notes.json"), "utf8"));
-  if (dailyNotes.template !== "06 Templates/Daily Note Template.md" || dailyNotes.folder !== "08 Journal/Daily" || dailyNotes.format !== "YYYY/YYYY-MM-DD") throw new Error(`${configDir}: Daily Notes routing mismatch`);
+  const core = JSON.parse(await readFile(resolve(vault, configDir, "core-plugins.json"), "utf8"));
+  if (core["daily-notes"] !== false || core.templates !== false) throw new Error(`${configDir}: overlapping core Daily Notes/Templates must be disabled`);
+  try {
+    await readFile(resolve(vault, configDir, "daily-notes.json"), "utf8");
+    throw new Error(`${configDir}: disabled Daily Notes must not retain routing configuration`);
+  } catch (error) {
+    if (!error || typeof error !== "object" || error.code !== "ENOENT") throw error;
+  }
+  const app = JSON.parse(await readFile(resolve(vault, configDir, "app.json"), "utf8"));
+  if (app.vimMode !== true) throw new Error(`${configDir}: Vim mode must be enabled in Base`);
   const templater = JSON.parse(await readFile(resolve(vault, configDir, "plugins/templater-obsidian/data.json"), "utf8"));
   if (templater.trigger_on_file_creation !== false) throw new Error(`${configDir}: Templater must not process every newly created file`);
 }
+
+const hotkeys = JSON.parse(await readFile(resolve(vault, ".obsidian/hotkeys.json"), "utf8"));
+const assignedHotkeys = new Map();
+for (const [command, bindings] of Object.entries(hotkeys)) for (const binding of bindings) {
+  const combo = [...binding.modifiers, binding.key].join("+");
+  if (assignedHotkeys.has(combo)) throw new Error(`duplicate desktop hotkey ${combo}: ${assignedHotkeys.get(combo)} and ${command}`);
+  assignedHotkeys.set(combo, command);
+}
+for (const command of ["file-explorer:new-file", "file-explorer:new-file-in-new-pane", "templater-obsidian:insert-templater", "templater-obsidian:replace-in-file-templater", "templater-obsidian:jump-to-next-cursor-location", "templater-obsidian:create-new-note-from-template"]) {
+  if (!Array.isArray(hotkeys[command]) || hotkeys[command].length !== 0) throw new Error(`${command}: default shortcut must be disabled`);
+}
+if (hotkeys["knowledge-notebook-tools:lookup-word"]?.[0]?.key !== "K") throw new Error("dictionary shortcut must avoid the core Mod+Shift+W close-window conflict");
+if (!hotkeys["quickadd:choice:kn-daily"] || !hotkeys["quickadd:choice:kn-weekly"]) throw new Error("daily and weekly journals must have dedicated shortcuts");
 
 const customRuntime = await readFile(resolve(vault, ".obsidian/plugins/knowledge-notebook-tools/main.js"), "utf8");
 if (/require\(["'](?:fs|electron|child_process)["']\)/u.test(customRuntime)) throw new Error("custom plugin contains desktop-only runtime dependency");

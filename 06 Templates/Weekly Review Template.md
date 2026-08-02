@@ -1,6 +1,6 @@
 ---
 aliases:
-  - 每周复盘
+  - <% tp.date.now("gggg年第ww周复盘") %>
 tags:
   - journal/weekly
 created: <% tp.date.now("YYYY-MM-DD") %>

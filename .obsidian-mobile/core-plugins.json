@@ -10,7 +10,7 @@
   "footnotes": true,
   "properties": true,
   "page-preview": false,
-  "daily-notes": true,
+  "daily-notes": false,
   "templates": false,
   "note-composer": true,
   "command-palette": true,

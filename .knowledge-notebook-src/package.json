@@ -15,7 +15,8 @@
     "package:base": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-base.ps1",
     "test": "node --test tests/*.test.mjs",
     "test:browser": "playwright test",
-    "verify": "node scripts/verify-build.mjs && node scripts/verify-vault.mjs"
+    "verify": "node scripts/verify-build.mjs && node scripts/verify-vault.mjs",
+    "sync:workflow-config": "node scripts/reconcile-workflow-config.mjs"
   },
   "dependencies": {
     "@lezer/common": "1.5.2",

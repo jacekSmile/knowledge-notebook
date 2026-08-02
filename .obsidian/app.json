@@ -25,7 +25,7 @@
   "userIgnoreFilters": [
     "07 Attachments/"
   ],
-  "vimMode": false,
+  "vimMode": true,
   "showLineNumber": true,
   "propertiesInDocument": "visible"
 }

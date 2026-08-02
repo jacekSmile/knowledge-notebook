@@ -1,12 +1,12 @@
 ---
 aliases:
-  - {{date:YYYY年MM月DD日}}
+  - <% tp.date.now("YYYY年MM月DD日") %>
 tags:
   - journal/daily
-created: {{date:YYYY-MM-DD}}
+created: <% tp.date.now("YYYY-MM-DD") %>
 ---
 
-# {{date:YYYY-MM-DD}}
+# <% tp.date.now("YYYY-MM-DD") %>
 
 ## Focus
 

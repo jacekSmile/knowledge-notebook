@@ -39,22 +39,50 @@ await cleanupPreviousArtifacts();
 
 const dailyDate = await page.evaluate(() => window.moment().format("YYYY-MM-DD"));
 const dailyChineseDate = await page.evaluate(() => window.moment().format("YYYY年MM月DD日"));
-const dailyPath = `08 Journal/Daily/${dailyDate.slice(0, 4)}/${dailyDate}.md`;
+const dailyMonth = await page.evaluate(() => window.moment().format("MM"));
+const dailyPath = `08 Journal/Daily/${dailyDate.slice(0, 4)}/${dailyMonth}/${dailyDate}.md`;
+const journalRuntime = await page.evaluate(() => ({
+  dailyNotesEnabled: Boolean(globalThis.app.internalPlugins.getEnabledPluginById("daily-notes")),
+  vimMode: globalThis.app.vault.getConfig("vimMode"),
+}));
+assert(!journalRuntime.dailyNotesEnabled, "Core Daily Notes is still enabled");
+assert(journalRuntime.vimMode === true, "Vim mode is not enabled in Base");
 await page.evaluate(async (path) => {
   const existing = globalThis.app.vault.getFileByPath(path);
   if (existing) await globalThis.app.vault.delete(existing, true);
-  globalThis.app.commands.executeCommandById("daily-notes");
+  globalThis.app.commands.executeCommandById("quickadd:choice:kn-daily");
 }, dailyPath);
 await page.waitForFunction((path) => globalThis.app.workspace.getActiveFile()?.path === path, dailyPath, { timeout: 15_000 });
 const dailyText = await readVaultFile(dailyPath);
-assert(!/<%|\{\{date:/u.test(dailyText), `Daily Notes left an unresolved template variable: ${dailyText.slice(0, 300)}`);
-assert(dailyText.includes(`  - ${dailyChineseDate}`), "Daily Notes did not expand the Chinese date alias");
-assert(dailyText.includes(`created: ${dailyDate}`), "Daily Notes did not expand the created date");
-assert(dailyText.includes(`# ${dailyDate}`), "Daily Notes did not expand the heading date");
+assert(!/<%|\{\{date:/u.test(dailyText), `QuickAdd/Templater left an unresolved template variable: ${dailyText.slice(0, 300)}`);
+assert(dailyText.includes(`  - ${dailyChineseDate}`), "Templater did not expand the Chinese date alias");
+assert(dailyText.includes(`created: ${dailyDate}`), "Templater did not expand the created date");
+assert(dailyText.includes(`# ${dailyDate}`), "Templater did not expand the heading date");
+await page.evaluate(() => globalThis.app.commands.executeCommandById("quickadd:choice:kn-daily"));
+await page.waitForFunction((path) => globalThis.app.workspace.getActiveFile()?.path === path, dailyPath, { timeout: 15_000 });
+const dailyMatches = await page.evaluate((path) => globalThis.app.vault.getFiles().filter((file) => file.path === path).length, dailyPath);
+assert(dailyMatches === 1, "Opening today's journal created a duplicate file");
 await page.evaluate(async (path) => {
   const file = globalThis.app.vault.getFileByPath(path);
   if (file) await globalThis.app.vault.delete(file, true);
 }, dailyPath);
+
+const weeklyName = await page.evaluate(() => window.moment().format("gggg-[W]ww"));
+const weeklyYear = await page.evaluate(() => window.moment().format("gggg"));
+const weeklyPath = `08 Journal/Weekly/${weeklyYear}/${weeklyName}.md`;
+await page.evaluate(async (path) => {
+  const existing = globalThis.app.vault.getFileByPath(path);
+  if (existing) await globalThis.app.vault.delete(existing, true);
+  globalThis.app.commands.executeCommandById("quickadd:choice:kn-weekly");
+}, weeklyPath);
+await page.waitForFunction((path) => globalThis.app.workspace.getActiveFile()?.path === path, weeklyPath, { timeout: 15_000 });
+const weeklyText = await readVaultFile(weeklyPath);
+assert(!/<%|\{\{DATE:/u.test(weeklyText), `Weekly journal left an unresolved template variable: ${weeklyText.slice(0, 300)}`);
+assert(weeklyText.includes(`# ${weeklyName}`), "Weekly journal did not use the ISO week filename as its heading");
+await page.evaluate(async (path) => {
+  const file = globalThis.app.vault.getFileByPath(path);
+  if (file) await globalThis.app.vault.delete(file, true);
+}, weeklyPath);
 
 await openFile("Home.md", "preview");
 await page.locator(".markdown-preview-view").last().waitFor({ state: "visible" });
