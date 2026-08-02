@@ -28,6 +28,22 @@ Base 已包含固定版本的必要插件、桌面配置和 Android 配置，不
 | 部署跨设备同步 | [Knowledge Sync Release](https://github.com/jacekSmile/knowledge-sync/releases/latest) | Obsidian 插件和 Linux 服务端 |
 | 修改或贡献系统 | 本仓库源码 | 构建插件、手册、Base 与验证工具 |
 
+## Linux 同步服务器
+
+客户端仍然只需要 Obsidian 和 Base。Linux 服务器可用一行命令进入交互式安装与管理；脚本自动识别 x86_64/ARM64、下载对应 Release 并校验 SHA-256：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/jacekSmile/knowledge-sync/main/deploy/knowledge-sync-manager.sh | sudo bash
+```
+
+GitHub 下载需要 SOCKS5 时：
+
+```bash
+curl --proxy socks5h://127.0.0.1:1080 -fsSL https://raw.githubusercontent.com/jacekSmile/knowledge-sync/main/deploy/knowledge-sync-manager.sh | sudo bash -s -- --proxy socks5h://127.0.0.1:1080
+```
+
+数据可以直接放在 `/data/knowledge-sync/notebook` 等专用目录，不需要 bind mount。安装后运行 `sudo knowledge-sync-manager`，可升级、查看状态/日志、启停、修改 DDNS/端口、签发邀请、列出或吊销客户端、查看容量、迁移目录与安全卸载。公网 IP 改变但 DDNS 域名不变时无需轮换任何密钥；域名或端口改变时，管理器保留身份并提示同步修改各 Obsidian 客户端地址。
+
 ## 文档入口
 
 - [在线完整手册](https://jaceksmile.github.io/knowledge-notebook/)：新手课程、Markdown/Obsidian 语法百科、LaTeX、Mermaid、模板、检索、复习、查词、同步、跨平台、备份、恢复和故障排查。
@@ -71,7 +87,7 @@ npm run verify
 生成经过解压回验的 Base：
 
 ```powershell
-pwsh -File scripts/package-base.ps1 -Version 3.0.0
+pwsh -File scripts/package-base.ps1 -Version 3.0.1
 ```
 
 每个版本标签都会由 GitHub Actions 重新构建、验证、打包并发布 ZIP、HTML 与 SHA-256 文件；发布资产不是手工压缩上传的文件。

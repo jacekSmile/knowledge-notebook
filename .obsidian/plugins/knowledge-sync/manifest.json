@@ -1,7 +1,7 @@
 {
   "id": "knowledge-sync",
   "name": "Knowledge Sync",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "minAppVersion": "1.8.10",
   "description": "Encrypted background protection, explicit versioning, and cross-platform synchronization inside Obsidian.",
   "author": "Knowledge Sync contributors",
